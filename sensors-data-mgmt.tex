@@ -634,12 +634,12 @@ When a unit is raised to a power, we must raise the conversion factor to the sam
 \chapter{Measurements and Data Representation}
 \label{ch:data_representation}
 
-Suppose we have performed many measurements. How should we organise them into a dataset? How should we represent the data so that the relevant information is clear and interpretable? And how should we report and share the results? This chapter moves from the single measurement of Chapter~\ref{ch:metrology} to datasets and plots, and then to the mathematical functions we use to describe a dataset compactly: exponentials and logarithms, derivatives, curvature, and the risk of choosing a model that is too complex.
+Suppose we have done many measurements. How do we organise them into a dataset? How do we represent the data so that the important information is clear and easy to interpret? And how do we report and share the results? In this chapter we move from the single measurement of Chapter~\ref{ch:metrology} to datasets and plots. Then we look at the mathematical functions we use to describe a dataset in a compact way: exponentials and logarithms, derivatives, curvature, and the risk of choosing a model that is too complex.
 
-\section{From Measurements to Datasets}
+\section{Datasets and Metadata}
 \label{sec:datasets}
 
-Measurement results become useful only when they are organised, contextualised and accompanied by an account of their sources of error. The path from reality to knowledge is a chain (Figure~\ref{fig:data_to_knowledge_pipeline}): the measurement system produces signals; repeating the measurement many times gives a dataset; the dataset is represented, interpreted and turned into information and, eventually, scientific knowledge. Every arrow in this chain can introduce transformations, assumptions and uncertainty.
+Measurement results become useful only when we organise them, put them in context and describe their sources of error. The path from reality to knowledge is a chain (Figure~\ref{fig:data_to_knowledge_pipeline}). The measurement system produces signals; if we repeat the measurement many times we get a dataset; we then represent and interpret the dataset, and it becomes information and, in the end, scientific knowledge. Every arrow in this chain can introduce transformations, assumptions and uncertainty.
 
 \begin{figure}[!htbp]
 \centering
@@ -648,16 +648,16 @@ Measurement results become useful only when they are organised, contextualised a
 \label{fig:data_to_knowledge_pipeline}
 \end{figure}
 
-A dataset is more than a collection of measured values. It is made of three components. The \textbf{description of the variables} says \emph{what} was measured: the quantities or features recorded, such as fluorescence intensity, cell area, velocity, current or temperature. The \textbf{type of observations} says \emph{where} it was measured: the individual experimental units or cases, such as cells, tissues, animals or patients. The \textbf{conditions} say \emph{how} it was measured: all the information needed to interpret and reproduce the measurement, such as units, instrument settings, calibration, exposure time, batch and experiment day.
+A dataset is more than a list of measured values. It has three components. The \textbf{description of the variables} says \emph{what} we measured: the quantities or features we recorded, such as fluorescence intensity, cell area, velocity, current or temperature. The \textbf{type of observations} says \emph{where} we measured: the single experimental units or cases, such as cells, tissues, animals or patients. The \textbf{conditions} say \emph{how} we measured: all the information we need to interpret and reproduce the measurement, such as units, instrument settings, calibration, exposure time, batch and day of the experiment.
 
-This last kind of information is called \textbf{metadata}, and it is part of the measurement and of the dataset: it gives context to the numbers, and without it measurements may not be interpretable or comparable. Imagine we read a fluorescence intensity of $1\,250\text{ a.u.}$, with metadata ``GFP channel, exposure $= 100\text{ ms}$, gain $= 1$, cell \#23, experiment \#2''. Can we compare this value with another one if the exposure time or the detector gain were different? No: without the metadata, the number alone tells us very little.
+This last kind of information is called \textbf{metadata}, and it is part of the measurement and of the dataset. Metadata give context to the numbers; without them, we may not be able to interpret or compare the measurements. Imagine we read a fluorescence intensity of $1\,250\text{ a.u.}$, with the metadata ``GFP channel, exposure $= 100\text{ ms}$, gain $= 1$, cell \#23, experiment \#2''. Can we compare this value with another one taken with a different exposure time or detector gain? No. Without the metadata, the number alone tells us very little.
 
-\section{Representing Data}
+\section{Choosing the Right Plot}
 \label{sec:representation}
 
-The way a dataset is represented determines which patterns, differences and uncertainties become visible, and therefore influences the interpretation. A plot is part of the result and of the argument. A good representation must make the information \textbf{clear}, \textbf{honest}, \textbf{reproducible} and \textbf{interpretable}.
+The way we represent a dataset decides which patterns, differences and uncertainties become visible, and so it affects how we interpret the data. A plot is part of the result and of the argument. A good representation makes the information \textbf{clear}, \textbf{honest}, \textbf{reproducible} and \textbf{interpretable}.
 
-Before choosing a plot we should always ask: what is the main purpose of the figure? Do I want to compare groups, show a distribution, reveal a trend or a relationship, or display images? Different scientific questions require different representations of the same data, as summarised in Table~\ref{tab:graphical_paradigms}.
+Before we choose a plot, we should always ask: what is the main purpose of this figure? Do I want to compare groups, show a distribution, show a trend or a relationship, or display images? Different scientific questions need different representations of the same data. Table~\ref{tab:graphical_paradigms} summarises them.
 
 \begin{table}[!htbp]
 \centering
@@ -678,7 +678,7 @@ Find complex patterns & Heatmap & Multivariable structure, clusters and patterns
 
 \subsection{Box plots}
 
-A box plot summarises a distribution through its quartiles (Figure~\ref{fig:boxplot_anatomy}). The line inside the box is the \textbf{median} $Q_2$, the 50th percentile: half of the observations lie below it and half above. The bottom of the box is the \textbf{first quartile} $Q_1$ (25\% of the data fall below it) and the top is the \textbf{third quartile} $Q_3$ (75\% of the data fall below it). The mean is often marked as well. The whole box therefore spans the \textbf{interquartile range}, which measures the spread of the central 50\% of the data:
+A box plot summarises a distribution with its quartiles (Figure~\ref{fig:boxplot_anatomy}). The line inside the box is the \textbf{median} $Q_2$, the 50th percentile: half of the observations are below it and half are above. The bottom of the box is the \textbf{first quartile} $Q_1$ (25\% of the data are below it), and the top is the \textbf{third quartile} $Q_3$ (75\% of the data are below it). The mean is often shown as well. So the box covers the \textbf{interquartile range}, which measures the spread of the central 50\% of the data:
 \begin{equation}
 \boxed{\text{IQR} = Q_3 - Q_1}
 \label{eq:iqr_definition}
@@ -691,49 +691,49 @@ A box plot summarises a distribution through its quartiles (Figure~\ref{fig:boxp
 \label{fig:boxplot_anatomy}
 \end{figure}
 
-The whiskers extend from the box to the most extreme data points that are still within $1.5$ times the IQR from the box, that is, down to the lowest point above $Q_1 - 1.5 \times \text{IQR}$ and up to the highest point below $Q_3 + 1.5 \times \text{IQR}$:
+The whiskers go from the box to the most extreme data points that are still within $1.5$ times the IQR from the box. In other words, they go down to the lowest point above $Q_1 - 1.5 \times \text{IQR}$ and up to the highest point below $Q_3 + 1.5 \times \text{IQR}$:
 \begin{equation}
 \boxed{\text{limits} = Q_1 - 1.5\,\text{IQR}, \qquad Q_3 + 1.5\,\text{IQR}}
 \label{eq:upper_whisker}
 \end{equation}
-Any point beyond these limits is plotted individually as an \textbf{outlier}, instead of extending the whisker.
+Any point outside these limits is drawn on its own as an \textbf{outlier}; the whisker does not extend to it.
 
 \subsection{Histograms}
 
-A histogram is built in two steps (Figure~\ref{fig:histogram_construction}). First, \emph{binning}: the full range of observed values is divided into a series of intervals, called bins. Then, \emph{counting}: we count how many observations fall within each bin. The height of each bar represents the frequency (or count) of observations in that bin.
+We build a histogram in two steps (Figure~\ref{fig:histogram_construction}). First comes \emph{binning}: we divide the whole range of observed values into intervals, called bins. Then comes \emph{counting}: we count how many observations fall in each bin. The height of each bar is the frequency (or count) of observations in that bin.
 
 \begin{figure}[h]
 \centering
 \includegraphics[page=18, width=0.6\linewidth, keepaspectratio]{\pdf}
-\caption{Construction of a histogram: the range of values is divided into bins and the observations in each bin are counted.}
+\caption{Construction of a histogram: we divide the range of values into bins and count the observations in each bin.}
 \label{fig:histogram_construction}
 \end{figure}
 
 \subsection{Violin plots}
 
-A violin plot represents the distribution of numerical data with a smooth curve, the probability density estimated by \textbf{kernel density estimation} (KDE). Each data point contributes a small area around its value, whose shape is called the \textbf{kernel function} (often a normal kernel). Where the observations are more concentrated the estimated density is higher, and the violin is wider: the width of the curve corresponds to the estimated probability density in that region. The violin is simply a mirrored KDE (Figure~\ref{fig:violin_density}). How smooth it looks depends on the \textbf{bandwidth} of the kernel, just as the appearance of a histogram depends on the bin width.
+A violin plot shows the distribution of numerical data with a smooth curve: the probability density estimated by \textbf{kernel density estimation} (KDE). Each data point adds a small area around its value, and the shape of this area is the \textbf{kernel function} (often a normal kernel). Where the observations are more concentrated, the estimated density is higher and the violin is wider: the width of the curve is the estimated probability density in that region. The violin is just a mirrored KDE (Figure~\ref{fig:violin_density}). How smooth it looks depends on the \textbf{bandwidth} of the kernel, in the same way as the look of a histogram depends on the bin width.
 
 \clearpage
 \begin{figure}[h]
 \centering
 \includegraphics[page=19, width=0.5\linewidth, keepaspectratio]{\pdf}
-\caption{Principle of the violin plot: each observation contributes a kernel, and the sum of the kernels gives the estimated density, mirrored on both sides.}
+\caption{Principle of the violin plot: each observation adds a kernel, and the sum of the kernels gives the estimated density, mirrored on both sides.}
 \label{fig:violin_density}
 \end{figure}
 
-Individual observations can be overlaid on the violin as \textbf{jittered} points (Figure~\ref{fig:violin_jitter}): a small random horizontal displacement is added only to reduce the overlap between points. The horizontal position of a jittered point has no quantitative meaning.
+We can draw the single observations on top of the violin as \textbf{jittered} points (Figure~\ref{fig:violin_jitter}). Jitter is a small random horizontal shift, added only to reduce the overlap between points, so the horizontal position of a jittered point has no quantitative meaning.
 
 \begin{figure}[h]
 \centering
 \includegraphics[page=20, width=0.4\linewidth, keepaspectratio]{\pdf}
-\caption{Violin plot with jittered data points; the horizontal displacement only prevents the points from overlapping.}
+\caption{Violin plot with jittered data points; the horizontal shift only prevents the points from overlapping.}
 \label{fig:violin_jitter}
 \end{figure}
 
 \clearpage
 \subsection{Scatter plots}
 
-A scatter plot represents paired measurements of two quantitative variables: each point corresponds to one observation with coordinates $(x_1, x_2)$ (Figure~\ref{fig:scatter_plot_patterns}). It can reveal the direction of the relationship (positive or negative), the strength of the association, its form (linear or non-linear), clusters and outliers. But we must always remember that \emph{correlation does not imply causation}.
+A scatter plot shows paired measurements of two quantitative variables: each point is one observation with coordinates $(x_1, x_2)$ (Figure~\ref{fig:scatter_plot_patterns}). It can show the direction of the relationship (positive or negative), how strong the association is, its form (linear or non-linear), clusters and outliers. We must always remember, however, that \emph{correlation does not imply causation}.
 
 \begin{figure}[h]
     \centering
@@ -767,17 +767,17 @@ A scatter plot represents paired measurements of two quantitative variables: eac
         \caption{}
         \label{fig:scatter_e}
     \end{subfigure}
-    \caption{Different relationships revealed by scatter plots: positive and negative associations, no association, clusters and non-linear relationships.}
+    \caption{Different relationships shown by scatter plots: positive and negative associations, no association, clusters and non-linear relationships.}
     \label{fig:scatter_plot_patterns}
 \end{figure}
 
-\subsection{Choosing between plots}
+\subsection{Comparing the plots}
 
-It helps to compare these plots directly. A scatter plot involves two quantitative variables and focuses on their relationship or correlation, whereas a violin plot involves one categorical variable (the group) and one quantitative variable, and focuses on the distribution and on the comparison between groups. A histogram and a violin plot describe the same thing, the distribution of the data: the histogram divides the range into discrete bins, while the violin gives a smoothed estimate whose width is proportional to the density. Both the bin width and the KDE bandwidth affect the visual appearance. The violin plot is probably the best choice to compare distributions across several groups, but there is no fixed rule: the advice is to try.
+It helps to compare these plots directly. A scatter plot uses two quantitative variables and focuses on their relationship or correlation. A violin plot uses one categorical variable (the group) and one quantitative variable, and focuses on the distribution and on the comparison between groups. A histogram and a violin plot describe the same thing, the distribution of the data: the histogram divides the range into discrete bins, while the violin gives a smooth estimate whose width is proportional to the density. In both cases the choice of bin width or KDE bandwidth changes how the plot looks. The violin plot is probably the best choice to compare distributions across several groups, but there is no fixed rule: the advice is to try.
 
-A word of caution about \textbf{bar charts}, which present categorical data as rectangular bars with heights proportional to the values they represent, typically the mean. Two groups with the same mean do not necessarily tell the same story: the same summary statistic can hide very different datasets. For small samples, the individual data points are often the most important information, and they should be shown.
+Be careful with \textbf{bar charts}. They show categorical data as rectangular bars whose heights are proportional to the values they represent, usually the mean. Two groups with the same mean do not always tell the same story, because the same summary statistic can hide very different datasets. For small samples, the single data points are often the most important information, and we should show them.
 
-In general, a good plot should let the reader see the data with their units, the related errors, the statistical comparison, the groups or conditions, and the tendency and variability. ``See'' here means that this information must be accessible and clear. In particular, the reader should understand the structure of the dataset (groups, replicates): the number of independent observations, of technical measurements and of biological replicates, and what was used as $n$ in the statistical test. We should also ask ourselves what details the initial plot is hiding: are there outliers? Is there another type of plot that would show information we did not consider?
+In general, a good plot lets the reader see the data with their units, the related errors, the statistical comparison, the groups or conditions, and the trend and variability. ``See'' means that this information must be accessible and clear. In particular, the reader should understand the structure of the dataset (groups, replicates): how many independent observations, technical measurements and biological replicates there are, and what we used as $n$ in the statistical test. We should also ask ourselves which details the first plot is hiding. Are there outliers? Is there another type of plot that would show information we did not consider?
 
 \section{Error Bars, Replicates and Group Comparisons}
 \label{sec:error_bars_replicates}
@@ -785,40 +785,40 @@ In general, a good plot should let the reader see the data with their units, the
 \subsection{What error bars mean}
 \label{sec:sd_sem}
 
-Error bars appear in almost every plot, but they can mean different things. \textbf{Descriptive} error bars show the variation in the observed data, for example the standard deviation or the interquartile range. \textbf{Inferential} error bars show the uncertainty of an estimate, for example the standard error of the mean or a confidence interval. Here we only give a qualitative description; the quantitative treatment will come in Chapter~\ref{ch:errors}.
+Error bars appear in almost every plot, but they can mean different things. \textbf{Descriptive} error bars show the variation in the observed data, for example the standard deviation or the interquartile range. \textbf{Inferential} error bars show the uncertainty of an estimate, for example the standard error of the mean or a confidence interval. Here we only give a qualitative description; Chapter~\ref{ch:errors} gives the quantitative treatment.
 
-If we have the entire population of $N$ values, with true mean $\mu$, its \textbf{standard deviation} is
+If we have the whole population of $N$ values, with true mean $\mu$, its \textbf{standard deviation} is
 \begin{equation}
 \boxed{\text{SD}_p = \sigma = \sqrt{\frac{\sum_{i=1}^{N} (x_i - \mu)^2}{N}}}
 \label{eq:population_sd}
 \end{equation}
-In practice we usually have only a sample of $n$ values drawn from a larger population, and we compute the \textbf{sample standard deviation}
+In practice we usually have only a sample of $n$ values taken from a larger population, and we compute the \textbf{sample standard deviation}
 \begin{equation}
 \boxed{\text{SD}_s = s = \sqrt{\frac{\sum_{i=1}^{n} (x_i - \bar{x})^2}{n - 1}}}
 \label{eq:sample_sd}
 \end{equation}
-Note that the denominator is $n - 1$, not $n$. The correction is needed because the sample mean $\bar{x}$ is itself estimated from the same data; dividing by $n - 1$ compensates for the tendency to underestimate the variability of the underlying population.
+Note that the denominator is $n - 1$ and not $n$. We need this correction because we estimate the sample mean $\bar{x}$ from the same data. If we divided by $n$ we would tend to underestimate the variability of the population, and dividing by $n - 1$ compensates for this.
 
-The \textbf{standard error of the mean} is instead
+The \textbf{standard error of the mean} is
 \begin{equation}
 \boxed{\text{SEM} = \frac{\text{SD}}{\sqrt{n}}}
 \label{eq:sem_equation}
 \end{equation}
-The two quantities answer different questions. The SD describes the spread of the individual observations around their mean, and it does not shrink simply because $n$ increases. The SEM describes the precision of the estimated mean, and it shrinks as the sample size grows. So we use the SD when the goal is to describe the variability among observations, and the SEM (or a confidence interval) when the goal is the uncertainty of the mean. In any case, the type of error bar must always be stated.
+The two quantities answer different questions. The SD describes how the single observations spread around their mean, and it does not become smaller just because $n$ increases. The SEM describes how precise the estimated mean is, and it becomes smaller as the sample size grows. So we use the SD when we want to describe the variability among observations, and the SEM (or a confidence interval) when we want the uncertainty of the mean. In any case, we must always say which type of error bar we are using.
 
 \subsection{Experimental units and replicates}
 \label{sec:replicates}
 
-Biological data are often hierarchical, and to report $n$ correctly we need a precise vocabulary. A \textbf{measurement} is one recorded value, for example the fluorescence intensity of cell 1 at $10\text{ min}$. The \textbf{experimental unit} is the smallest unit that independently receives a treatment or condition, for example one independently treated well or dish containing the cells. An \textbf{independent observation} is a measurement coming from an experimental unit that is independent of the others, such as the mean fluorescence of one independently treated well.
+Biological data are often hierarchical. To report $n$ correctly we need precise words. A \textbf{measurement} is one recorded value, for example the fluorescence intensity of cell 1 at $10\text{ min}$. The \textbf{experimental unit} is the smallest unit that receives a treatment or condition independently, for example one independently treated well or dish with cells. An \textbf{independent observation} is a measurement that comes from an experimental unit independent of the others, such as the mean fluorescence of one independently treated well.
 
-Repetitions come in different flavours. A \textbf{biological replicate} is an independent repetition with a new biological sample or experimental unit, such as three independently prepared and treated cultures. A \textbf{technical replicate} is a repeated measurement of the same biological sample, for instance measuring the same well several times with the same instrument. A \textbf{repeated measurement} follows the same unit or entity over time, such as the fluorescence of the same cell at $0, 2, 4, 6, 8$ and $10\text{ min}$.
+There are also different kinds of repetition. A \textbf{biological replicate} is an independent repetition with a new biological sample or experimental unit, such as three cultures prepared and treated independently. A \textbf{technical replicate} is a repeated measurement of the same biological sample, for example measuring the same well several times with the same instrument. A \textbf{repeated measurement} follows the same unit over time, such as the fluorescence of the same cell at $0, 2, 4, 6, 8$ and $10\text{ min}$.
 
-Confusing these levels leads to \textbf{pseudoreplication}: treating non-independent measurements as if they were independent replicates. The classic example is measuring 30 cells from a single treated well and treating them as $n = 30$ independent replicates of the treatment. For hierarchical biological data we should show both the cell-level variability and the biological replicates.
+If we mix up these levels we get \textbf{pseudoreplication}: we treat measurements that are not independent as if they were independent replicates. The classic example is to measure 30 cells from a single treated well and to count them as $n = 30$ independent replicates of the treatment. For hierarchical biological data we should show both the variability between cells and the biological replicates.
 
 \subsection{Comparing two groups: a first look at the \texorpdfstring{$t$}{t}-test}
 \label{sec:welch_anticipation}
 
-Often we want to know whether two groups, say control and treated cells at $10\text{ min}$, really differ. More precisely: are the mean values of two independent groups different enough that the difference is unlikely to be explained by random sampling variability alone? Welch's $t$-test answers this question. Its \textbf{null hypothesis} is that the two means are equal,
+We often want to know whether two groups, for example control and treated cells at $10\text{ min}$, are really different. More precisely: are the mean values of two independent groups so different that random sampling variability alone is unlikely to explain the difference? Welch's $t$-test answers this question. Its \textbf{null hypothesis} is that the two means are equal,
 \begin{equation}
 H_0: \; \text{mean}_{\text{control}} = \text{mean}_{\text{treated}},
 \label{eq:null_hypothesis}
@@ -828,26 +828,26 @@ and it computes a $t$ statistic
 \boxed{t = \frac{\bar{x}_1 - \bar{x}_2}{\text{standard error of the difference}}}
 \label{eq:t_statistic_general}
 \end{equation}
-Intuitively, a small $t$ means that the group means are close compared with the variability, and a large $t$ that they are far apart compared with the variability. If the test gives $p < 0.05$, we usually say that the data provide evidence against $H_0$, i.e.\ that the group means are statistically different. This is only an anticipation: hypothesis tests will be treated properly in Chapter~\ref{ch:errors}. How to run the test in Excel and MATLAB is shown in Appendix~\ref{ex:data_representation}.
+Intuitively, a small $t$ means that the group means are close compared with the variability, and a large $t$ means that they are far apart compared with the variability. If the test gives $p < 0.05$, we usually say that the data give evidence against $H_0$, that is, the group means are statistically different. This is only a preview: Chapter~\ref{ch:errors} treats hypothesis tests properly. Appendix~\ref{ex:data_representation} shows how to run the test in Excel and MATLAB.
 
 \section{Approximating Data with Functions}
 \label{sec:why_approximate}
 
-Are we using the right mathematical representation for our data? Mathematical tools can reveal trends, rates of change, accumulated effects and periodic behaviour that may be hidden in the raw data. The derivative highlights the rate of change, the integral quantifies a total amount, a periodic function helps quantify correlated phenomena, and a logarithmic or exponential scale can reveal a hidden trend. We transform data to make patterns visible, extract useful parameters, compare datasets, correlate variables and predict how a physical quantity behaves. Two warnings, though: every transformation must be stated in the caption or in the methods, and a transformed scale changes how differences are perceived.
+Are we using the right mathematical representation for our data? Mathematical tools can show trends, rates of change, accumulated effects and periodic behaviour that may be hidden in the raw data. The derivative shows the rate of change; the integral gives a total amount; a periodic function helps to quantify correlated phenomena; a logarithmic or exponential scale can reveal a hidden trend. We transform data to make patterns visible, to extract useful parameters, to compare datasets, to correlate variables and to predict how a physical quantity behaves. There are two warnings, though. We must state every transformation in the caption or in the methods, and a transformed scale changes how we perceive differences.
 
 \subsection{Why approximate a dataset}
 
-A measurement dataset often consists of discrete pairs of values, for example an input $x$ and a measured response $y$. To extract useful information it is convenient to describe these observations with a compact mathematical relation, a function whose parameters summarise the behaviour of the data:
+A measurement dataset is often a set of discrete pairs of values, for example an input $x$ and a measured response $y$. To get useful information from it, we describe these observations with a compact mathematical relation: a function whose parameters summarise how the data behave,
 \begin{equation}
 \boxed{y_{\text{model}} = f(x;\, \theta_1, \theta_2, \dots)}
 \label{eq:general_model_form}
 \end{equation}
-This brings two advantages. First, the parameters $\theta_i$ characterise the relationship between the variables and the underlying trend: an intercept, a slope, a rate constant, an exponent. Second, the function gives a continuous representation of the data, so we can \textbf{interpolate}, i.e.\ estimate the value of the function at an input within the range of the data where no direct measurement was made. If the function is invertible we can also do the opposite, an \textbf{inverse prediction}: estimate an unknown input $x$ from a known output $y$ (Figure~\ref{fig:functional_approximation_concept}). This is exactly what we will do with calibration functions in Chapter~\ref{ch:sensors}.
+This has two advantages. First, the parameters $\theta_i$ describe the relationship between the variables and the underlying trend: an intercept, a slope, a rate constant, an exponent. Second, the function gives a continuous representation of the data. So we can \textbf{interpolate}, that is, estimate the value of the function at an input inside the range of the data where we made no direct measurement. If the function is invertible we can also do the opposite, an \textbf{inverse prediction}: we estimate an unknown input $x$ from a known output $y$ (Figure~\ref{fig:functional_approximation_concept}). We will do exactly this with calibration functions in Chapter~\ref{ch:sensors}.
 
 \begin{figure}[h]
 \centering
 \includegraphics[page=26, width=\linewidth, keepaspectratio]{\pdf}
-\caption{Interpolation (left): estimating the function at a point inside the range of the data. Inverse prediction (right): estimating the input $x$ that corresponds to a measured output $y$.}
+\caption{Interpolation (left): we estimate the function at a point inside the range of the data. Inverse prediction (right): we estimate the input $x$ that corresponds to a measured output $y$.}
 \label{fig:functional_approximation_concept}
 \end{figure}
 
@@ -859,12 +859,12 @@ When a dataset shows an approximately linear trend, the simplest approximation i
 \boxed{y = A + Bx}
 \label{eq:linear_standard_form}
 \end{equation}
-where $A$ is the intercept and $B$ the slope. If the data are referred to a convenient point $P(x_0, y_0)$, the same relation can be written as
+where $A$ is the intercept and $B$ the slope. If we refer the data to a convenient point $P(x_0, y_0)$, we can write the same relation as
 \begin{equation}
 \boxed{y = y_0 + m(x - x_0), \qquad m = f'(x_0)}
 \label{eq:linear_point_slope}
 \end{equation}
-When the trend is non-linear, several other functions can be used, depending on the relationship between the variables. The most common ones, together with their inverse functions (which let us solve the inverse problem: given a measured output $y$, find the corresponding input $x$, even if it was never measured directly), are collected in Table~\ref{tab:functional_models}.
+When the trend is non-linear, we can use other functions, depending on the relationship between the variables. Table~\ref{tab:functional_models} collects the most common ones with their inverse functions. The inverse functions solve the inverse problem: given a measured output $y$, find the corresponding input $x$, even if we never measured it directly.
 
 \begin{table}[h]
 \centering
@@ -882,12 +882,12 @@ Power & $y = A + B x^k$ & $x = \left(\dfrac{y - A}{B}\right)^{1/k}$ & $A$: offse
 \end{tabular*}
 \end{table}
 
-Sometimes a single logarithmic, exponential or power law does not reproduce the data well enough. A flexible alternative is a polynomial. Any sufficiently smooth function can be represented locally by a power series, the \textbf{Taylor expansion} around a reference point $x_0$:
+Sometimes a single logarithmic, exponential or power law does not reproduce the data well enough. A flexible alternative is a polynomial. Any smooth enough function can be written locally as a power series, the \textbf{Taylor expansion} around a reference point $x_0$:
 \begin{equation}
 \boxed{f(x) = f(x_0) + f'(x_0)(x - x_0) + \frac{f''(x_0)}{2!}(x - x_0)^2 + \frac{f'''(x_0)}{3!}(x - x_0)^3 + \dots}
 \label{eq:taylor_series_expansion}
 \end{equation}
-The expansion replaces a non-linear function, locally around $x_0$, with a polynomial whose coefficients are given by the derivatives of the function at $x_0$ (Figure~\ref{fig:taylor_reference_points}). In practice only the first few terms are kept.
+Near $x_0$, the expansion replaces a non-linear function with a polynomial whose coefficients are the derivatives of the function at $x_0$ (Figure~\ref{fig:taylor_reference_points}). In practice we keep only the first few terms.
 
 \begin{figure}[!htbp]
 \centering
@@ -896,58 +896,58 @@ The expansion replaces a non-linear function, locally around $x_0$, with a polyn
 \label{fig:taylor_reference_points}
 \end{figure}
 
-For example, the exponential $f(x) = Ae^{kx}$ can be approximated around $x = 0$ by truncating its series:
+For example, we can approximate the exponential $f(x) = Ae^{kx}$ around $x = 0$ by cutting its series after the third-order term:
 \begin{equation}
-Ae^{kx} = A\left(1 + kx + \frac{k^2x^2}{2!} + \frac{k^3x^3}{3!} + \dots\right) \approx A\left(1 + kx + \frac{k^2x^2}{2} + \frac{k^3x^3}{6}\right),
+Ae^{kx} = A\left(1 + kx + \frac{k^2x^2}{2!} + \frac{k^3x^3}{3!} + \dots\right) \approx A\left(1 + kx + \frac{k^2x^2}{2} + \frac{k^3x^3}{6}\right).
 \label{eq:exponential_series_expansion}
 \end{equation}
-retaining terms only up to the third order. This motivates the use of second- and third-degree polynomials as general fitting functions:
+This is why second- and third-degree polynomials are good general fitting functions:
 \begin{equation}
 y = ax^2 + bx + c, \qquad y = ax^3 + bx^2 + cx + d.
 \label{eq:polynomial_fitting_orders}
 \end{equation}
 
-\section{Exponential and Logarithmic Functions}
+\section{Exponentials, Logarithms and Logarithmic Scales}
 \label{sec:exp_log}
 
 \subsection{Euler's number}
 
-The base of the natural exponential is \textbf{Euler's number}, the irrational number $e = 2.7182\ldots$ (irrational means that it cannot be written as a fraction: its decimal representation is infinite and non-repeating). It can be defined through the remarkable limit
+The base of the natural exponential is \textbf{Euler's number}, the irrational number $e = 2.7182\ldots$ (irrational means that we cannot write it as a fraction: its decimal digits are infinite and do not repeat). We can define it through the remarkable limit
 \begin{equation}
 \boxed{\lim_{x \to \pm\infty}\left(1 + \frac{1}{x}\right)^x = e}
 \label{eq:euler_limit_definition}
 \end{equation}
-from which other remarkable limits follow:
+and other remarkable limits follow from it:
 \begin{equation}
 \lim_{x \to \pm\infty}\left(1 + \frac{k}{x}\right)^x = e^k, \qquad \lim_{x \to 0}\frac{e^x - 1}{x} = 1.
 \label{eq:euler_derived_limits}
 \end{equation}
 
-Euler's number appears also in the most important distribution of measurement theory. Suppose we have a sequence of independent random variables, all with the same distribution, expected value $\mu$ and finite variance $\sigma^2$. By the law of large numbers, the sample average converges to the expected value $\mu$ as $n \to \infty$; moreover, the distribution of the normalised sample mean (or of the sum) converges to a Gaussian, even if the original variables are not normally distributed. This is what the Galton box shows, and the Gaussian is an exponential,
+Euler's number also appears in the most important distribution of measurement theory. Take a sequence of independent random variables, all with the same distribution, expected value $\mu$ and finite variance $\sigma^2$. By the law of large numbers, the sample average tends to the expected value $\mu$ as $n \to \infty$. Moreover, the distribution of the normalised sample mean (or of the sum) tends to a Gaussian, even if the original variables are not normally distributed. The Galton box shows this, and the Gaussian is an exponential,
 \begin{equation}
 y \sim e^{-x^2}.
 \label{eq:gaussian_exponential_link}
 \end{equation}
-We will come back to this in Chapter~\ref{ch:errors}, where we will also meet the \textbf{true value}: the ideal, generally unknown value of the measurand that a perfect measurement would provide.
+We will come back to this in Chapter~\ref{ch:errors}, where we will also meet the \textbf{true value}: the ideal value of the measurand that a perfect measurement would give, which in general we do not know.
 
 \subsection{Exponential and logarithm}
 
-The exponential function $y = a^x$, with $a > 0$ and $a \neq 1$, is increasing for $a > 1$ and decreasing for $0 < a < 1$. Since $e > 1$, $y = e^x$ is a strictly increasing function. Be careful not to confuse the exponential $a^x$, where the variable is in the exponent, with the power $x^n$, where the variable is the base.
+The exponential function $y = a^x$, with $a > 0$ and $a \neq 1$, increases for $a > 1$ and decreases for $0 < a < 1$. Since $e > 1$, $y = e^x$ is a strictly increasing function. Do not confuse the exponential $a^x$, where the variable is in the exponent, with the power $x^n$, where the variable is the base.
 
-Given $a^x = b$, with $a > 0$, $b > 0$ and $a \neq 1$, the \textbf{logarithm} to base $a$ of $b$ is the exponent to which $a$ must be raised to obtain $b$; $b$ is called the argument:
+Given $a^x = b$, with $a > 0$, $b > 0$ and $a \neq 1$, the \textbf{logarithm} to base $a$ of $b$ is the exponent we must give to $a$ to get $b$; $b$ is called the argument:
 \begin{equation}
 \boxed{a^x = b \iff x = \log_a b}
 \label{eq:logarithm_formal_def}
 \end{equation}
-In particular $\log_a 1 = 0$ and $\log_a a = 1$. We write $\log_{10} x = \text{Log}\,x$ and $\log_e x = \ln x$. A useful observation is that the integer part of the logarithm of a number gives its order of magnitude. The main properties of logarithms (with $a > 0$, $a \neq 1$) are
+In particular $\log_a 1 = 0$ and $\log_a a = 1$. We write $\log_{10} x = \text{Log}\,x$ and $\log_e x = \ln x$. A useful remark: the integer part of the logarithm of a number gives its order of magnitude. The main properties of logarithms (with $a > 0$, $a \neq 1$) are
 \begin{gather}
 \log_a(bc) = \log_a b + \log_a c, \qquad \log_a\frac{b}{c} = \log_a b - \log_a c, \qquad \log_a b^c = c\log_a b, \nonumber \\
-k = \log_a a^k, \qquad k = a^{\log_a k} \;\; (k > 0),
+k = \log_a a^k, \qquad k = a^{\log_a k} \;\; (k > 0).
 \label{eq:log_properties}
 \end{gather}
-the last two telling us that any real number can be written as a logarithm, and any positive number as a power.
+The last two tell us that we can write any real number as a logarithm, and any positive number as a power.
 
-The logarithm is the inverse of the exponential, so its graph is the reflection of the exponential across the line $y = x$, the bisector of the first and third quadrants (Figure~\ref{fig:inverse_reflection_symmetry}). This holds in general: the graph of the inverse function $f^{-1}$ is obtained by swapping the $x$ and $y$ axes, that is, by reflecting the graph of $f$ across $y = x$. But careful: a function is invertible if and only if it is \textbf{bijective}, i.e.\ every element of the codomain is the image of exactly one element of the domain.
+The logarithm is the inverse of the exponential, so its graph is the mirror image of the exponential with respect to the line $y = x$, the bisector of the first and third quadrants (Figure~\ref{fig:inverse_reflection_symmetry}). This is true in general: we get the graph of the inverse function $f^{-1}$ by swapping the $x$ and $y$ axes, that is, by reflecting the graph of $f$ across $y = x$. But be careful: a function is invertible if and only if it is \textbf{bijective}, i.e.\ every element of the codomain is the image of exactly one element of the domain.
 
 \begin{figure}[h]
 \centering
@@ -965,12 +965,12 @@ For reference, the derivatives of these functions are
 \subsection{Exponential decay}
 \label{sec:exp_decay}
 
-An exponential decay is a function of the form $Q(t) = Q_0 e^{kt}$ with $k < 0$, where $Q_0$ is the value at $t = 0$ and $k$ is related to the rate of decay. A typical example is the concentration of a drug in the blood after a single dose,
+An exponential decay is a function $Q(t) = Q_0 e^{kt}$ with $k < 0$, where $Q_0$ is the value at $t = 0$ and $k$ is related to how fast the quantity decays. A typical example is the concentration of a drug in the blood after a single dose,
 \begin{equation}
 \boxed{C(t) = C_0 e^{-kt}, \qquad k > 0}
 \label{eq:exp_decay_integrated}
 \end{equation}
-where $C_0$ is the initial concentration and $k$ the elimination-rate constant: as time increases, the concentration decreases exponentially. The \textbf{half-life} $t_{1/2}$ is the time at which the concentration has decreased to half its initial value, $C(t_{1/2}) = C_0/2$. Substituting into the decay law and dividing by $C_0$ gives $1/2 = e^{-kt_{1/2}}$; taking the natural logarithm of both sides, and since $\ln(1/2) = -\ln 2$, we get $-\ln 2 = -kt_{1/2}$, hence
+where $C_0$ is the initial concentration and $k$ is the elimination-rate constant: as time goes on, the concentration decreases exponentially. The \textbf{half-life} $t_{1/2}$ is the time at which the concentration is half of its initial value, $C(t_{1/2}) = C_0/2$. If we substitute this into the decay law and divide by $C_0$, we get $1/2 = e^{-kt_{1/2}}$. Taking the natural logarithm of both sides, and using $\ln(1/2) = -\ln 2$, we get $-\ln 2 = -kt_{1/2}$, so
 \begin{equation}
 \boxed{t_{1/2} = \frac{\ln 2}{k}}
 \label{eq:halflife_final}
@@ -978,7 +978,7 @@ where $C_0$ is the initial concentration and $k$ the elimination-rate constant: 
 
 \subsection{Basic transformations of a function}
 
-Knowing how simple operations change a graph helps in recognising and adapting models. They are summarised in Table~\ref{tab:function_transformations}.
+If we know how simple operations change a graph, it is easier to recognise and adapt models. Table~\ref{tab:function_transformations} summarises them.
 
 \begin{table}[h]
 \centering
@@ -1000,24 +1000,22 @@ $y = f(|x|)$ & the part with $x \ge 0$ is unchanged and is reflected across the 
 \end{tabular*}
 \end{table}
 
-\section{Logarithmic Scales}
+\subsection{Semi-logarithmic scale}
 \label{sec:log_scales}
 
-A logarithmic scale is particularly useful for positive quantities that span several orders of magnitude, because it lets us display and compare values of very different size. It is also a powerful way to recognise a functional trend, because exponentials and power laws become straight lines.
-
-\subsection{Semi-logarithmic scale}
+A logarithmic scale is very useful for positive quantities that cover several orders of magnitude, because it lets us show and compare values of very different size. It is also a strong tool to recognise a functional trend, because exponentials and power laws become straight lines.
 
 Consider two quantities related by an exponential relationship,
 \begin{equation}
 y = k\,a^x, \qquad a > 0, \; k > 0.
 \label{eq:exponential_scaling_general}
 \end{equation}
-Taking the logarithm of both sides gives $\log y = \log k + x\log a$, and defining $Y = \log y$ we obtain a straight line in $x$:
+If we take the logarithm of both sides we get $\log y = \log k + x\log a$. Defining $Y = \log y$, we obtain a straight line in $x$:
 \begin{equation}
 \boxed{Y = \log k + x\log a}
 \label{eq:semi_log_linear_form}
 \end{equation}
-This is the \textbf{semi-logarithmic scale}: logarithmic on the $y$ axis, linear on the $x$ axis. The slope is positive or negative depending on whether $a > 1$ or $a < 1$.
+This is the \textbf{semi-logarithmic scale}: logarithmic on the $y$ axis and linear on the $x$ axis. The slope is positive if $a > 1$ and negative if $a < 1$.
 
 \subsection{Sum of two exponentials}
 
@@ -1026,66 +1024,66 @@ Many signals are better described by a \textbf{bi-exponential} relationship:
 \boxed{y = Ae^{-k_1x} + Be^{-k_2x}, \qquad A, B > 0, \quad k_1 > k_2 > 0}
 \label{eq:biexponential_decay_model}
 \end{equation}
-For low values of $x$ the fast-decaying component dominates, $Ae^{-k_1x} \gg Be^{-k_2x}$, so $y \approx Ae^{-k_1x}$, and on a semi-log scale the data follow approximately a straight line with slope proportional to $-k_1$:
+For small $x$ the fast component dominates, $Ae^{-k_1x} \gg Be^{-k_2x}$, so $y \approx Ae^{-k_1x}$. On a semi-log scale the data then follow approximately a straight line with slope proportional to $-k_1$:
 \begin{equation}
 Y \approx \log A - k_1 x\log e.
 \label{eq:fast_component_asymptote}
 \end{equation}
-For high values of $x$ the fast component has largely decayed and the slow one dominates, $Be^{-k_2x} \gg Ae^{-k_1x}$, so $y \approx Be^{-k_2x}$ and
+For large $x$ the fast component has mostly decayed and the slow one dominates, $Be^{-k_2x} \gg Ae^{-k_1x}$. So $y \approx Be^{-k_2x}$ and
 \begin{equation}
 Y \approx \log B - k_2 x\log e,
 \label{eq:slow_component_asymptote}
 \end{equation}
-a second straight line with slope proportional to $-k_2$. In between there is a transition region. In the example of Figure~\ref{fig:biexponential_semilog_decomposition}, $y = 90e^{-0.75x} + 18e^{-0.15x}$, the fast component dominates up to about $x \approx 2.7$, then there is the transition, and the slow component becomes clearly dominant only from about $x \gtrsim 5$.
+which is a second straight line with slope proportional to $-k_2$. Between the two there is a transition region. In the example of Figure~\ref{fig:biexponential_semilog_decomposition}, $y = 90e^{-0.75x} + 18e^{-0.15x}$, the fast component dominates up to about $x \approx 2.7$; then comes the transition, and the slow component clearly dominates only from about $x \gtrsim 5$.
 
 \begin{figure}[!htbp]
 \centering
 \includegraphics[page=29, width=\linewidth, keepaspectratio]{\pdf}
-\caption{The bi-exponential $f(x) = 90e^{-0.75x} + 18e^{-0.15x}$ (teal) and its logarithm $g(x) = \log_{10} f(x)$ (orange). On the logarithmic scale the curve is made of two approximately straight segments, one for the fast and one for the slow component, joined by a transition region.}
+\caption{The bi-exponential $f(x) = 90e^{-0.75x} + 18e^{-0.15x}$ (teal) and its logarithm $g(x) = \log_{10} f(x)$ (orange). On the logarithmic scale the curve is made of two almost straight segments, one for the fast and one for the slow component, joined by a transition region.}
 \label{fig:biexponential_semilog_decomposition}
 \end{figure}
 
 \subsection{Double-logarithmic scale}
 
-For quantities related by a \textbf{power law},
+Now take two quantities related by a \textbf{power law},
 \begin{equation}
-y = k\,x^n, \qquad k > 0,
+y = k\,x^n, \qquad k > 0.
 \label{eq:power_law_general}
 \end{equation}
-taking the logarithm gives $\log y = \log k + n\log x$. Defining both $Y = \log y$ and $X = \log x$, we get
+Taking the logarithm gives $\log y = \log k + n\log x$. If we define both $Y = \log y$ and $X = \log x$, we get
 \begin{equation}
 \boxed{Y = \log k + nX}
 \label{eq:log_log_linear_form}
 \end{equation}
 On a \textbf{log-log scale} a power law is a straight line, and the exponent becomes the slope. For example, $y = 2x^5$ gives $\log y = \log 2 + 5\log x$, i.e.\ $Y = \log 2 + 5X$, valid for $x > 0$.
 
-So, to identify the trend of a dataset, we can plot it on linear, semi-log and log-log axes and look for the representation in which it becomes a straight line. To compare candidate models quantitatively we look at the \textbf{residuals}, the differences between the measured values and the values predicted by the model,
+So, to find the trend of a dataset, we can plot it on linear, semi-log and log-log axes and look for the representation in which it becomes a straight line. To compare candidate models quantitatively we look at the \textbf{residuals}, the differences between the measured values and the values predicted by the model,
 \begin{equation}
 \boxed{R_i = y_{\text{measured},i} - y_{\text{model}}(x_i)}
 \label{eq:residuals_definition}
 \end{equation}
-plotted as a function of $x$: the most appropriate model is the one with the smallest residuals. Exercise~\ref{ex:functional_trend} applies this procedure to a real dataset.
+plotted as a function of $x$. The best model is the one with the smallest residuals. Exercise~\ref{ex:functional_trend} applies this procedure to a real dataset.
 
-\section{Derivatives: How Fast Does a Quantity Change?}
+\section{Derivatives and Curvature}
 \label{sec:derivatives}
 
-A function approximating a set of measurements gives us a continuous description of their trend. But knowing the value of a quantity is not always enough: we may want to understand how rapidly it changes. Consider a fluorescence signal measured over time. When does the fluorescence decrease most rapidly? Does the rate of decay remain constant? When does the signal approach a stable value? The derivative quantifies the local rate of change of a measured quantity.
+A function that approximates a set of measurements gives us a continuous description of their trend. But the value of a quantity is not always enough: we may also want to know how fast it changes. Take a fluorescence signal measured over time. When does the fluorescence decrease most quickly? Does the rate of decay stay constant? When does the signal reach a stable value? The derivative answers these questions: it measures the local rate of change of a measured quantity.
 
 \subsection{From the difference quotient to the derivative}
 
-Let $y = f(x)$ be defined on an interval $[a, b]$, and take two points $x_0$ and $x_0 + \Delta x$ (with $\Delta x \neq 0$) in this interval. The \textbf{difference quotient} of $f$ at $x_0$ is the ratio between the change of the function and the corresponding change $\Delta x$ of the variable:
+Let $y = f(x)$ be defined on an interval $[a, b]$, and take two points $x_0$ and $x_0 + \Delta x$ (with $\Delta x \neq 0$) in this interval. The \textbf{difference quotient} of $f$ at $x_0$ is the ratio between the change of the function and the change $\Delta x$ of the variable:
 \begin{equation}
 \boxed{\frac{\Delta f}{\Delta x} = \frac{f(x_0 + \Delta x) - f(x_0)}{\Delta x}}
 \label{eq:difference_quotient}
 \end{equation}
 Geometrically, it is the slope $m$ of the line through the points $A(x_0, f(x_0))$ and $B(x_0 + \Delta x, f(x_0 + \Delta x))$ of the graph.
 
-The \textbf{derivative} of $f$ at a point $x_0$ inside the interval is the limit, provided it exists and is finite, of the difference quotient as $\Delta x$ goes to zero:
+The \textbf{derivative} of $f$ at a point $x_0$ inside the interval is the limit of the difference quotient as $\Delta x$ goes to zero, if this limit exists and is finite:
 \begin{equation}
 \boxed{f'(x_0) = \lim_{\Delta x \to 0}\frac{f(x_0 + \Delta x) - f(x_0)}{\Delta x}}
 \label{eq:derivative_definition}
 \end{equation}
-A function is \textbf{differentiable} at $x_0$ if this derivative exists; it can be written $f'(x)$, $Df(x)$ or $dy/dx$. As $\Delta x \to 0$ the secant line rotates around $A$ and approaches a limiting position, which we identify with the \textbf{tangent line} (Figure~\ref{fig:derivative_secant_to_tangent}). The derivative at $x_0$ is therefore the slope of the tangent to the graph at that point, and the tangent line at $P(x_0, f(x_0))$ is
+A function is \textbf{differentiable} at $x_0$ if this derivative exists. We can write it as $f'(x)$, $Df(x)$ or $dy/dx$. As $\Delta x \to 0$, the secant line rotates around $A$ and approaches a limit position, which is the \textbf{tangent line} (Figure~\ref{fig:derivative_secant_to_tangent}). So the derivative at $x_0$ is the slope of the tangent to the graph at that point, and the tangent line at $P(x_0, f(x_0))$ is
 \begin{equation}
 \boxed{y - f(x_0) = f'(x_0)(x - x_0)}
 \label{eq:tangent_line_equation}
@@ -1100,14 +1098,14 @@ A function is \textbf{differentiable} at $x_0$ if this derivative exists; it can
 
 \subsection{What the derivatives tell us about the data}
 
-The first derivative tells us whether a function increases or decreases. If $f$ is increasing on an interval, the slopes of its tangents are positive (or zero), so $f'(x) = \tan\theta \ge 0$; conversely, if $f'(x) \ge 0$ for every $x$ in an interval $I$, then $f$ is increasing on $I$. In the same way, $f'(x) \le 0$ on $I$ means that $f$ is decreasing.
+The first derivative tells us whether a function increases or decreases. If $f$ increases on an interval, the slopes of its tangents are positive (or zero), so $f'(x) = \tan\theta \ge 0$. The other way round, if $f'(x) \ge 0$ for every $x$ in an interval $I$, then $f$ increases on $I$. In the same way, $f'(x) \le 0$ on $I$ means that $f$ decreases.
 
 Derivatives also tell us about the shape of a curve. A function differentiable on $I$ is \textbf{convex} if, for every $x \neq x_0$ in $I$, its graph lies above the tangent at $x_0$,
 \begin{equation}
 f(x) > f(x_0) + f'(x_0)(x - x_0),
 \label{eq:convexity_tangent_def}
 \end{equation}
-and \textbf{concave} if it lies below it, $f(x) < f(x_0) + f'(x_0)(x - x_0)$. If $f$ is twice differentiable, there is a simpler test based on the second derivative:
+and it is \textbf{concave} if its graph lies below the tangent, $f(x) < f(x_0) + f'(x_0)(x - x_0)$. If $f$ can be differentiated twice, there is a simpler test based on the second derivative:
 \begin{equation}
 \boxed{f''(x) \ge 0 \;\; \forall x \in I \iff f \text{ convex on } I, \qquad f''(x) \le 0 \;\; \forall x \in I \iff f \text{ concave on } I}
 \label{eq:second_derivative_convexity}
@@ -1115,20 +1113,18 @@ and \textbf{concave} if it lies below it, $f(x) < f(x_0) + f'(x_0)(x - x_0)$. If
 
 \subsection{Stationary points, maxima and minima}
 
-If $f'(x_0) = 0$, the point $P(x_0, f(x_0))$ is a \textbf{stationary point}, a point with a horizontal tangent $y = k$. To identify and classify stationary points we compute the derivative, find the points where it vanishes, and study its sign to the left and to the right of each of them. If $f' > 0$ on the left and $f' < 0$ on the right, the function increases and then decreases, and $x_0$ is a \textbf{local maximum}. If $f' < 0$ on the left and $f' > 0$ on the right, $x_0$ is a \textbf{local minimum}. If the sign is the same on both sides (both positive or both negative), $x_0$ is a \textbf{horizontal inflection point}.
+If $f'(x_0) = 0$, the point $P(x_0, f(x_0))$ is a \textbf{stationary point}: a point with a horizontal tangent $y = k$. To find and classify stationary points, we compute the derivative, find the points where it is zero, and study its sign on the left and on the right of each point. If $f' > 0$ on the left and $f' < 0$ on the right, the function increases and then decreases, and $x_0$ is a \textbf{local maximum}. If $f' < 0$ on the left and $f' > 0$ on the right, $x_0$ is a \textbf{local minimum}. If the sign is the same on both sides (both positive or both negative), $x_0$ is a \textbf{horizontal inflection point}.
 
-Be careful, though: a maximum or minimum does not always have a zero derivative. A function can have a local or absolute extremum where it is not differentiable, and possibly not even continuous; there the derivative is not zero, it simply does not exist. A corner point is the typical example: at $x = 1$ a function can be continuous but not differentiable, because the left and right derivatives exist but are different, and still have a local maximum there. Extrema can also sit at the boundary of the interval: a function can reach its absolute minimum at an endpoint $b$ where $f'(b)$ exists but is not zero, because Fermat's theorem ($f'(x_0) = 0$ at an extremum) applies only to interior points. So, to understand the trend of the data, we cannot simply look for the points where the derivative vanishes.
-
-\section{Geometric Approximation and Curvature}
-\label{sec:geometric_approximation}
+Be careful, though: a maximum or minimum does not always have a zero derivative. A function can have a local or absolute extremum at a point where it is not differentiable, and maybe not even continuous. There the derivative is not zero; it simply does not exist. A corner point is the typical example. At $x = 1$ a function can be continuous but not differentiable, because the left and right derivatives exist but are different, and still have a local maximum there. Extrema can also be at the boundary of the interval. A function can reach its absolute minimum at an endpoint $b$ where $f'(b)$ exists but is not zero, because Fermat's theorem ($f'(x_0) = 0$ at an extremum) holds only for interior points. So, to understand the trend of the data, we cannot just look for the points where the derivative is zero.
 
 \subsection{Arcs of conic sections}
+\label{sec:geometric_approximation}
 
-Instead of a functional model, a profile can sometimes be approximated geometrically. A complete conic section (a circle, an ellipse or a complete hyperbola) is not a function, because it fails the vertical line test: one value of $x$ may correspond to two values of $y$. However, a segment of a conic can satisfy the definition of a function $y = f(x)$. Typical examples are the parabolic arc $y = \sqrt{ax + b}$ ($a \neq 0$), the semicircumference $y = \sqrt{a^2 - x^2}$ ($a > 0$), the hyperbola branch $y = \sqrt{a^2 + x^2}$ ($a > 0$) and the positive branch of an equilateral hyperbola $y = \sqrt{x^2 - a^2}$ ($a > 0$).
+Instead of a functional model, we can sometimes approximate a profile geometrically. A complete conic section (a circle, an ellipse or a complete hyperbola) is not a function, because it fails the vertical line test: one value of $x$ can correspond to two values of $y$. However, a piece of a conic can satisfy the definition of a function $y = f(x)$. Typical examples are the parabolic arc $y = \sqrt{ax + b}$ ($a \neq 0$), the semicircumference $y = \sqrt{a^2 - x^2}$ ($a > 0$), the hyperbola branch $y = \sqrt{a^2 + x^2}$ ($a > 0$) and the positive branch of an equilateral hyperbola $y = \sqrt{x^2 - a^2}$ ($a > 0$).
 
 \subsection{Local approximation with circles}
 
-If what we care about is the local geometry, a measured profile can be approximated piecewise by arcs of circles fitted at different positions along the curve. Around a selected position, a small neighbourhood of points is fitted with a circle (Figure~\ref{fig:membrane_circle_fitting}),
+If we care about the local geometry, we can approximate a measured profile piece by piece with arcs of circles fitted at different positions along the curve. Around a chosen position, we fit a small neighbourhood of points with a circle (Figure~\ref{fig:membrane_circle_fitting}),
 \begin{equation}
 \boxed{(x - x_c)^2 + (y - y_c)^2 = R^2}
 \label{eq:circle_equation}
@@ -1138,7 +1134,7 @@ whose parameters are the centre coordinates $(x_c, y_c)$ and the radius $R$. The
 \boxed{\kappa = \frac{1}{R}}
 \label{eq:curvature_radius_relation}
 \end{equation}
-Moving the fitting window along the profile, a new circle is found at each position, which gives a sequence of radii $R_1, R_2, R_3, \dots$ and therefore a spatial map of the curvature.
+If we move the fitting window along the profile, we find a new circle at each position. This gives a sequence of radii $R_1, R_2, R_3, \dots$ and so a spatial map of the curvature.
 
 \begin{figure}[h]
 \centering
@@ -1149,12 +1145,12 @@ Moving the fitting window along the profile, a new circle is found at each posit
 
 \subsection{Curvature from derivatives}
 
-Imagine that your supervisor studies mitochondrial division and wants to know whether a mitochondrion starts to divide every time its membrane reaches a certain curvature. They give you the extracted membrane profile and ask: what is the curvature locally, at each point? First of all we need a mathematical definition. The \textbf{curvature} is the rate at which the angle $\theta$ of the tangent changes as we move along the curve by an arc length $s$:
+Imagine that your supervisor studies mitochondrial division. They want to know whether a mitochondrion starts to divide every time its membrane reaches a certain curvature. They give you the extracted membrane profile and ask: what is the local curvature at each point? First we need a mathematical definition. The \textbf{curvature} is the rate at which the angle $\theta$ of the tangent changes as we move along the curve by an arc length $s$:
 \begin{equation}
 \boxed{\kappa = \frac{d\theta}{ds}}
 \label{eq:curvature_fundamental_def}
 \end{equation}
-It measures how fast the tangent direction changes along the curve, and it is related to the radius of the local circle by $|\kappa| = 1/R$: higher curvature means a smaller radius.
+It measures how fast the direction of the tangent changes along the curve, and it is related to the radius of the local circle by $|\kappa| = 1/R$: a higher curvature means a smaller radius.
 
 \begin{figure}[h]
 \centering
@@ -1163,17 +1159,17 @@ It measures how fast the tangent direction changes along the curve, and it is re
 \label{fig:curvature_derivation_geometry}
 \end{figure}
 
-We can express $\kappa$ through the derivatives of $f$ (Figure~\ref{fig:curvature_derivation_geometry}). We start from what we know: the slope of the curve is $f'(x) = \tan\theta$, so the angle is obtained by inverting the tangent,
+We can write $\kappa$ using the derivatives of $f$ (Figure~\ref{fig:curvature_derivation_geometry}). We start from what we know: the slope of the curve is $f'(x) = \tan\theta$, so we get the angle by inverting the tangent,
 \begin{equation}
 \theta = \arctan\big(f'(x)\big).
 \label{eq:theta_arctan}
 \end{equation}
-Since we are interested in how this angle varies, we differentiate with respect to $x$. Recalling that $\frac{d}{dx}\arctan u(x) = \frac{u'(x)}{1 + u(x)^2}$, by the chain rule
+We want to know how this angle changes, so we differentiate with respect to $x$. Since $\frac{d}{dx}\arctan u(x) = \frac{u'(x)}{1 + u(x)^2}$, the chain rule gives
 \begin{equation}
 \frac{d\theta}{dx} = \frac{f''(x)}{1 + [f'(x)]^2}.
 \label{eq:dtheta_dx}
 \end{equation}
-Curvature, however, is defined per unit of arc length, not per unit of $x$. For a small displacement along the curve, by Pythagoras, $ds = \sqrt{dx^2 + dy^2}$, and since $dy = f'(x)\,dx$,
+Curvature, however, is defined per unit of arc length, not per unit of $x$. For a small displacement along the curve, Pythagoras gives $ds = \sqrt{dx^2 + dy^2}$, and since $dy = f'(x)\,dx$,
 \begin{equation}
 ds = \sqrt{dx^2 + [f'(x)\,dx]^2} = \sqrt{1 + [f'(x)]^2}\,dx \quad \Longrightarrow \quad \frac{ds}{dx} = \sqrt{1 + [f'(x)]^2}.
 \label{eq:ds_dx}
@@ -1187,33 +1183,33 @@ which gives the curvature of a curve $y = f(x)$:
 \boxed{\kappa(x) = \frac{f''(x)}{\left(1 + [f'(x)]^2\right)^{3/2}}}
 \label{eq:curvature_final_formula}
 \end{equation}
-Curvature is thus defined locally through the first and second derivatives of the model, another reason why derivatives are useful to understand the trend of the data. Exercise~\ref{ex:membrane_curvature} is the practical version of this problem.
+So the curvature is defined locally by the first and second derivatives of the model. This is one more reason why derivatives help us understand the trend of the data. Exercise~\ref{ex:membrane_curvature} is the practical version of this problem.
 
 \section{Model Complexity and Overfitting}
 \label{sec:overfitting}
 
-Does a more complex model always give a better description of the data? No. Physicists like to quote \emph{von Neumann's elephant}: ``with four parameters I can fit an elephant, and with five I can make him wiggle his trunk''. The expression describes a model with so many parameters that it is overfit: it will match any set of experimental data, and is therefore unfalsifiable and unscientific.
+Does a more complex model always describe the data better? No. Physicists like to quote \emph{von Neumann's elephant}: ``with four parameters I can fit an elephant, and with five I can make him wiggle his trunk''. The phrase describes a model with so many parameters that it is overfit: it will match any set of experimental data, so it cannot be falsified and it is not scientific.
 
 \begin{figure}[!htbp]
 \centering
 \includegraphics[page=33, width=0.7\linewidth, keepaspectratio]{\pdf}
-\caption{Overfitting. Noisy data following an approximately linear trend are fitted with a linear function (green) and a high-degree polynomial (red), which passes through all the points but oscillates unrealistically between them.}
+\caption{Overfitting. Noisy data with an approximately linear trend are fitted with a linear function (green) and with a high-degree polynomial (red), which passes through all the points but oscillates unrealistically between them.}
 \label{fig:overfitting_elephant_comparison}
 \end{figure}
 
-Figure~\ref{fig:overfitting_elephant_comparison} shows what happens. Noisy data with an approximately linear trend are fitted with a straight line and with a high-degree polynomial. The polynomial has enough free parameters to pass through all the points, giving an almost perfect fit to the training data, but it also captures the random fluctuations due to noise and produces large, unrealistic oscillations between the observations. This is \textbf{overfitting}: the model reproduces the training data very accurately but fails to capture the underlying physical relationship, and can give unreliable predictions for new observations. The simpler linear model does not fit every point, but it represents the overall trend better and is more likely to generalise. A model that fits the data perfectly does not necessarily describe the underlying process well.
+Figure~\ref{fig:overfitting_elephant_comparison} shows what happens. We fit noisy data with an approximately linear trend using a straight line and a high-degree polynomial. The polynomial has enough free parameters to pass through all the points, so it fits the training data almost perfectly. But it also follows the random fluctuations due to noise, and it oscillates in a large and unrealistic way between the observations. This is \textbf{overfitting}: the model reproduces the training data very accurately, but it misses the underlying physical relationship and can give unreliable predictions for new observations. The simpler linear model does not pass through every point, but it represents the overall trend better and is more likely to generalise. A model that fits the data perfectly does not always describe the underlying process well.
 
-To check whether the model complexity is close to optimal, we compare two errors. The \textbf{fitting (training) error} measures how well the model reproduces the observations used to estimate its parameters, for example through the mean squared error
+To check whether the complexity of the model is close to the optimum, we compare two errors. The \textbf{fitting (training) error} measures how well the model reproduces the observations we used to estimate its parameters, for example through the mean squared error
 \begin{equation}
 \boxed{\text{MSE}_{\text{train}} = \frac{1}{N_{\text{train}}}\sum_{i=1}^{N_{\text{train}}}(y_i - \hat{y}_i)^2}
 \label{eq:mse_training}
 \end{equation}
-where $y_i$ are the measured values and $\hat{y}_i$ the predictions of the fitted model. The \textbf{prediction (validation) error} measures how accurately the fitted model predicts independent observations that were not used to estimate the parameters:
+where $y_i$ are the measured values and $\hat{y}_i$ the predictions of the fitted model. The \textbf{prediction (validation) error} measures how well the fitted model predicts independent observations that we did not use to estimate the parameters:
 \begin{equation}
 \boxed{\text{MSE}_{\text{val}} = \frac{1}{N_{\text{val}}}\sum_{i=1}^{N_{\text{val}}}(y_i - \hat{y}_i)^2}
 \label{eq:mse_validation}
 \end{equation}
-Increasing the complexity generally reduces the fitting error. Beyond a certain point, however, the model starts to fit the noise rather than the underlying relationship, and the validation error increases (Figure~\ref{fig:bias_variance_sweet_spot}).
+A more complex model usually has a smaller fitting error. After a certain point, however, the model starts to fit the noise instead of the underlying relationship, and the validation error grows (Figure~\ref{fig:bias_variance_sweet_spot}).
 
 \begin{figure}[!htbp]
 \centering
@@ -1222,18 +1218,18 @@ Increasing the complexity generally reduces the fitting error. Beyond a certain 
 \label{fig:bias_variance_sweet_spot}
 \end{figure}
 
-In practice the check works as follows. We use part of the observations (for instance 50 training points) to fit the model and compute the fitting error. Then we randomly select a subset (say 20 observations) from the held-out measurements and compute the validation error; we shuffle the held-out dataset and repeat with different random subsets. Finally, we compare the average validation errors of models with different numbers of free parameters to identify an appropriate complexity and avoid overfitting. A good model should not only fit the training data, but also give consistently accurate predictions across different validation subsets.
+In practice the check works like this. We use part of the observations (for example 50 training points) to fit the model and compute the fitting error. Then we randomly pick a subset (say 20 observations) from the measurements we kept aside, and compute the validation error. We shuffle the kept-aside dataset and repeat with different random subsets. Finally, we compare the average validation errors of models with different numbers of free parameters, to find a suitable complexity and avoid overfitting. A good model should not only fit the training data; it should also give accurate predictions on all the different validation subsets.
 
 \section{Reporting the Result and Checking the Figures}
 \label{sec:reporting_result}
 
-The result of a series of measurements is the take-home message of the whole procedure. It may be a mean value with its unit and uncertainty, a percentage, or even a simple yes/no outcome. What matters is that it is clearly defined and accompanied by the information needed to interpret it: the measurement conditions, the unit and an estimate of the uncertainty. Take the thickness of a metal bar reported as
+The result of a series of measurements is the take-home message of the whole procedure. It can be a mean value with its unit and uncertainty, a percentage, or even a simple yes/no answer. What matters is that it is clearly defined and comes with the information we need to interpret it: the measurement conditions, the unit and an estimate of the uncertainty. Take the thickness of a metal bar reported as
 \begin{equation*}
 D = (2.50 \pm 0.03)\text{ mm}.
 \end{equation*}
-Here $2.50$ is the numerical value, $0.03$ the estimated uncertainty and mm the unit, but the result must be read together with the measurement information: it is the mean of 100 repeated measurements on the same sample under the same conditions, taken with a caliper of resolution $0.01\text{ mm}$ at room temperature.
+Here $2.50$ is the numerical value, $0.03$ the estimated uncertainty and mm the unit. But we must read the result together with the information about the measurement: it is the mean of 100 repeated measurements on the same sample under the same conditions, taken with a caliper of resolution $0.01\text{ mm}$ at room temperature.
 
-To sum up, when we prepare a figure we should check a few points. What is its main purpose: comparing categories, showing distributions, showing images? What is the structure of the dataset, and are the axis labels, legend and title clear? What information should the reader see, and what does the plot hide? Which mathematical tools could help us show what is happening or extract parameters, as discussed in Sections~\ref{sec:why_approximate}--\ref{sec:overfitting}? And does the final result have a clear value, unit and uncertainty, with a description of the underlying criteria? A figure is part of the scientific argument: we should show individual data whenever possible, especially for small $n$, because bar and line graphs can hide the distribution, the outliers and the pairing; every plot needs units, $n$ and the meaning of the error bars.
+To sum up, when we prepare a figure we should check a few points. What is its main purpose: comparing categories, showing distributions, showing images? What is the structure of the dataset, and are the axis labels, legend and title clear? What information should the reader see, and what does the plot hide? Which mathematical tools could help us show what is happening or extract parameters (Sections~\ref{sec:why_approximate}--\ref{sec:overfitting})? Does the final result have a clear value, unit and uncertainty, with a description of the criteria behind it? A figure is part of the scientific argument. We should show the single data points whenever possible, especially for small $n$, because bar and line graphs can hide the distribution, the outliers and the pairing. Every plot needs units, $n$ and the meaning of the error bars.
 
 % =============================================================================
 % CHAPTER 3: SENSORS AND MEASUREMENT SYSTEMS
