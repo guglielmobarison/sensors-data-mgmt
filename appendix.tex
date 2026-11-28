@@ -637,7 +637,7 @@ The $20\text{ Hz}$ component is much more strongly attenuated and has a larger n
 \begin{equation*}
 |H(f)| \approx \frac{1}{2\pi f\tau}, \qquad \lim_{f \to \infty}\phi(f) = -90^\circ,
 \end{equation*}
-so high-frequency fluctuations are strongly attenuated and increasingly delayed in phase. Rapid changes of intracellular calcium can produce fast fluorescence fluctuations: if they contain components above the cut-off frequency, the measured signal may underestimate the amplitude of the rapid changes, fast variations may be less visible, and a waveform with several frequency components may be distorted, because each component undergoes a different attenuation and phase shift. A sensor reproduces time-varying signals accurately only when its frequency response is sufficiently flat, with negligible phase distortion, over the relevant frequency range. With a cut-off of only $3.98\text{ Hz}$, this system is not suitable for fluctuations with significant components well above that frequency: the bandwidth of a measurement system limits its ability to follow rapid changes in the QUM.
+so high-frequency fluctuations are strongly attenuated and more and more delayed in phase. Rapid changes of intracellular calcium can give fast fluorescence fluctuations. If these contain components above the cut-off frequency, the measured signal may underestimate the amplitude of the rapid changes, and fast variations may be less visible. A waveform with several frequency components may also be distorted, because each component is attenuated and shifted in phase by a different amount. A sensor reproduces time-varying signals accurately only when its frequency response is flat enough, with negligible phase distortion, over the frequencies that matter. With a cut-off of only $3.98\text{ Hz}$, this system is not suitable for fluctuations with important components well above that frequency: the bandwidth of a measurement system limits how well it can follow rapid changes in the QUM.
 
 \subsection{Pt100 calibration, inverse measurement and resolution}
 \label{ex:pt100_calibration}
@@ -1303,6 +1303,203 @@ describes the uncertainty of the estimated mean. Using $N - 1$ gives an unbiased
 F_X(x) = P(X \le x) = \int_{-\infty}^{x}f(t)\,dt.
 \end{equation*}
 For $X \sim \mathcal{N}(\mu, \sigma^2)$, standardisation expresses deviations in units of $\sigma$ and gives the standard normal: $Z = 0$ means $X$ is at the mean, $Z = 1$ one standard deviation above it, $Z = -2$ two standard deviations below. About 68.3\%, 95.5\% and 99.7\% of the values lie within $\pm1\sigma$, $\pm2\sigma$ and $\pm3\sigma$ of the mean. For example, if repeated measurements follow a normal distribution with $\mu = 50$ and $\sigma = 2$, about 68\% fall between 48 and 52, 95\% between 46 and 54 and 99.7\% between 44 and 56.
+\subsection*{Second exercise sheet for Chapter 4}
+
+The following exercises come from the exercise sheet of Classes 12--13 (confidence intervals, hypothesis tests and indirect measurements), with the instructor's answer key. The notation for $\alpha$ is the one of Section~\ref{sec:confidence_intervals}. In a one-sided test, $\alpha$ is the probability in the single rejection tail. In a two-sided test each tail has probability $\alpha$, so the overall significance level is $2\alpha$, and a two-sided confidence interval has confidence level $1 - 2\alpha$. The critical values $z_\alpha$ and $t_{\nu,\alpha}$ have upper-tail probability $\alpha$: $P(Z > z_\alpha) = \alpha$ and $P(T_\nu > t_{\nu,\alpha}) = \alpha$ (Equations~\eqref{eq:z_alpha} and~\eqref{eq:t_critical}). Values are rounded to a sensible number of significant figures.
+
+\subsection{Confidence interval for a mean fluorescence with known \texorpdfstring{$\sigma$}{sigma}}
+\label{ex:ci_known_sigma_fluo}
+
+A calibrated fluorescence microscope measures the mean intensity of a cell population. An independent random sample of $N = 36$ cells has sample mean $\bar{x} = 52.4\text{ a.u.}$ Assume normally distributed measurements and a known population standard deviation $\sigma = 6.0\text{ a.u.}$
+\begin{enumerate}[label=(\alph*)]
+    \item Construct a two-sided 95\% confidence interval for the population mean $\mu$. Use $\alpha = 0.025$ in each tail and $z_{0.025} = 1.96$.
+    \item Calculate the cut-off (margin of error) $c$ and report the interval with its units.
+    \item Interpret the confidence level in terms of repeated sampling.
+\end{enumerate}
+
+\paragraph{Solution} \textbf{(a)} Since $\sigma$ is known, we use the interval of Equation~\eqref{eq:ci_known_sigma} (case 1 of Section~\ref{sec:confidence_intervals}). For a two-sided 95\% interval, $1 - 2\alpha = 0.95$, so $\alpha = 0.025$ in each tail and $z_{0.025} = 1.96$ (Table~\ref{tab:z_values}).
+
+\textbf{(b)} The standard error and the margin of error are
+\begin{equation*}
+\frac{\sigma}{\sqrt{N}} = \frac{6.0}{\sqrt{36}} = 1.0\text{ a.u.}, \qquad c = z_{0.025}\frac{\sigma}{\sqrt{N}} = 1.96 \times 1.0 = 1.96\text{ a.u.},
+\end{equation*}
+so the interval is
+\begin{equation*}
+\bar{x} \pm c = 52.4 \pm 1.96\text{ a.u.} = (50.44,\ 54.36)\text{ a.u.} \approx (50.4,\ 54.4)\text{ a.u.}
+\end{equation*}
+
+\textbf{(c)} If we took many samples of 36 cells and built an interval in this way each time, 95\% of the intervals would contain the fixed population mean $\mu$ (Equation~\eqref{eq:ci_definition}). It is not a 95\% probability statement about $\mu$ for this one interval, which we have already computed.
+
+\subsection{Confidence interval for a mean cell diameter with unknown \texorpdfstring{$\sigma$}{sigma}}
+\label{ex:ci_cell_diameter}
+
+An imaging pipeline measures cell diameters. For a random sample of 12 cells, the sample mean diameter is $\bar{x} = 8.42\;\mu\text{m}$ and the sample standard deviation is $s = 0.36\;\mu\text{m}$. Assume the population is approximately normal and $\sigma$ is unknown.
+\begin{enumerate}[label=(\alph*)]
+    \item Construct a two-sided 95\% confidence interval for $\mu$. Use $\alpha = 0.025$ in each tail and $t_{11,0.025} = 2.201$.
+    \item Calculate the standard error and the cut-off $c$.
+    \item State what the interval estimates.
+\end{enumerate}
+
+\paragraph{Solution} \textbf{(a)} Since $\sigma$ is unknown, we use Student's $t$ with $\nu = N - 1 = 11$ degrees of freedom (case 2 of Section~\ref{sec:confidence_intervals}, Equation~\eqref{eq:ci_unknown_sigma}). With the numbers of part (b), the 95\% confidence interval is
+\begin{equation*}
+8.42 \pm 0.229\;\mu\text{m} = (8.191,\ 8.649)\;\mu\text{m} \approx (8.19,\ 8.65)\;\mu\text{m}.
+\end{equation*}
+
+\textbf{(b)} The standard error and the margin of error are
+\begin{equation*}
+\frac{s}{\sqrt{N}} = \frac{0.36}{\sqrt{12}} = 0.1039\;\mu\text{m}, \qquad c = t_{11,0.025}\frac{s}{\sqrt{N}} = 2.201 \times 0.1039 = 0.229\;\mu\text{m}.
+\end{equation*}
+
+\textbf{(c)} The interval gives plausible values for the population mean diameter, under the model. A 95\% confidence procedure means that if we sampled 12 cells many times and built an interval each time with the same method, about 95\% of those intervals would contain $\mu$. For this particular sample, the interval either contains $\mu$ or it does not.
+
+\subsection{One-sided \texorpdfstring{$z$}{z} test for increased fluorescence}
+\label{ex:z_test_fluo}
+
+A treatment is expected to increase the mean fluorescence intensity above the untreated reference value of $100\text{ a.u.}$ For $N = 25$ independently selected treated cells, $\bar{x} = 104.0\text{ a.u.}$ The population standard deviation is known, $\sigma = 8.0\text{ a.u.}$, and the population is normal.
+\begin{enumerate}[label=(\alph*)]
+    \item State $H_0$ and $H_1$ to test whether the treatment increases the population mean.
+    \item At significance level $\alpha = 0.05$, calculate $z$ and compare it with the right-tail critical value $z_{0.05} = 1.645$. State the decision with the critical-region method.
+    \item Calculate or estimate the one-sided p-value and explain the conclusion.
+\end{enumerate}
+
+\paragraph{Solution} \textbf{(a)} $H_0\colon \mu \le 100\text{ a.u.}$; $H_1\colon \mu > 100\text{ a.u.}$ The test is right-tailed (Table~\ref{tab:one_two_sided}).
+
+\textbf{(b)} At the null boundary $\mu_0 = 100\text{ a.u.}$, with $\sigma$ known we use the $z$ statistic of Equation~\eqref{eq:z_test}:
+\begin{equation*}
+z = \frac{\bar{x} - \mu_0}{\sigma/\sqrt{N}} = \frac{104 - 100}{8/\sqrt{25}} = 2.50.
+\end{equation*}
+Since $2.50 > z_{0.05} = 1.645$, we reject $H_0$ at $\alpha = 0.05$.
+
+\textbf{(c)} The one-sided p-value is $P(Z \ge 2.50) = 1 - \Phi(2.50) \approx 0.0062$ (Equation~\eqref{eq:phi_cdf}). Since $p < 0.05$, the sample gives evidence that the treatment increases the mean fluorescence. This alone does not establish the biological mechanism.
+
+\subsection{One-sided \texorpdfstring{$t$}{t} test for reduced background signal}
+\label{ex:t_test_background}
+
+A microscopy protocol aims to keep the residual background fluorescence below an acceptance threshold of $10.0\text{ a.u.}$ A sample of $N = 10$ image regions gives $\bar{x} = 9.60\text{ a.u.}$ and $s = 0.50\text{ a.u.}$ Assume independent measurements from an approximately normal population, with unknown population standard deviation.
+\begin{enumerate}[label=(\alph*)]
+    \item State $H_0$ and $H_1$ to test whether the mean residual signal is below $10.0\text{ a.u.}$
+    \item At $\alpha = 0.05$, calculate the $t$ statistic and compare it with the left-tail critical value $-t_{9,0.05} = -1.833$.
+    \item Give the approximate p-value and state the conclusion.
+\end{enumerate}
+
+\paragraph{Solution} \textbf{(a)} $H_0\colon \mu \ge 10.0\text{ a.u.}$; $H_1\colon \mu < 10.0\text{ a.u.}$ The test is left-tailed (Table~\ref{tab:one_two_sided}).
+
+\textbf{(b)} At the boundary $\mu_0 = 10.0\text{ a.u.}$, with $\sigma$ unknown we use the $t$ statistic of Equation~\eqref{eq:t_test}, with $\nu = 9$:
+\begin{equation*}
+t = \frac{\bar{x} - \mu_0}{s/\sqrt{N}} = \frac{9.60 - 10.0}{0.50/\sqrt{10}} = -2.53.
+\end{equation*}
+Since $-2.53 < -t_{9,0.05} = -1.833$, we reject $H_0$ at $\alpha = 0.05$.
+
+\textbf{(c)} The left-tail p-value is approximately $0.016$. The measurements give evidence that the mean residual signal is below $10.0\text{ a.u.}$
+
+\subsection{Two-sided \texorpdfstring{$t$}{t} test for a calibration shift}
+\label{ex:t_test_calibration}
+
+A fluorescence-imaging system is calibrated to give a reference mean of $50.0\text{ a.u.}$ for a standard sample. After maintenance, 16 independent measurements have mean $\bar{x} = 54.2\text{ a.u.}$ and standard deviation $s = 6.0\text{ a.u.}$ Assume an approximately normal population with unknown $\sigma$.
+\begin{enumerate}[label=(\alph*)]
+    \item To test whether the mean reading of the system differs from the reference value, state $H_0$ and $H_1$.
+    \item Use $\alpha = 0.025$ in each tail (overall significance $2\alpha = 0.05$), $\text{df} = 15$ and $t_{15,0.025} = 2.131$. Calculate $t$ and apply the two-sided critical-region rule.
+    \item Estimate the two-sided p-value and interpret the result.
+\end{enumerate}
+
+\paragraph{Solution} \textbf{(a)} $H_0\colon \mu = 50.0\text{ a.u.}$; $H_1\colon \mu \neq 50.0\text{ a.u.}$
+
+\textbf{(b)} The standard error and the statistic of Equation~\eqref{eq:t_test} are
+\begin{equation*}
+\frac{s}{\sqrt{N}} = \frac{6.0}{4} = 1.50\text{ a.u.}, \qquad t = \frac{54.2 - 50.0}{1.50} = 2.80, \qquad \nu = 15.
+\end{equation*}
+Here $\alpha = 0.025$ in each tail, so the overall significance level is $2\alpha = 0.05$. Since $|t| = 2.80 > t_{15,0.025} = 2.131$, we reject $H_0$ (Table~\ref{tab:one_two_sided}).
+
+\textbf{(c)} The two-sided p-value (Equation~\eqref{eq:p_value_t}) is approximately $0.0135$. There is evidence, at the 5\% overall level, that the mean reading of the system differs from the reference.
+
+\subsection{Comparing two imaging methods with a pooled \texorpdfstring{$t$}{t} test}
+\label{ex:pooled_t_methods}
+
+Two independent image-analysis methods estimate the same cellular fluorescence quantity. Method A gives $n = 10$ measurements with $\bar{x}_A = 43.2\text{ a.u.}$ and $s_A = 4.0\text{ a.u.}$; method B gives $m = 12$ measurements with $\bar{x}_B = 38.1\text{ a.u.}$ and $s_B = 5.0\text{ a.u.}$ Assume normal populations with unknown but equal variances.
+\begin{enumerate}[label=(\alph*)]
+    \item State $H_0$ and $H_1$ for a two-sided comparison of the population means.
+    \item Calculate the pooled variance $s_p^2$ and the test statistic
+    \begin{equation*}
+    t = \frac{\bar{x}_A - \bar{x}_B}{s_p\sqrt{\dfrac{1}{n} + \dfrac{1}{m}}}.
+    \end{equation*}
+    Give the degrees of freedom.
+    \item At $\alpha = 0.025$ per tail, use $t_{20,0.025} = 2.086$ to decide whether the means differ. Estimate the two-sided p-value and state the conclusion.
+\end{enumerate}
+
+\paragraph{Solution} \textbf{(a)} $H_0\colon \mu_A = \mu_B$; $H_1\colon \mu_A \neq \mu_B$.
+
+\textbf{(b)} By Equation~\eqref{eq:pooled_variance}, the pooled variance is
+\begin{equation*}
+s_p^2 = \frac{(n - 1)s_A^2 + (m - 1)s_B^2}{n + m - 2} = \frac{9(16) + 11(25)}{20} = 20.95\text{ a.u.}^2, \qquad s_p = \sqrt{20.95} = 4.577\text{ a.u.}
+\end{equation*}
+The standard error of the difference is
+\begin{equation*}
+s_p\sqrt{\frac{1}{n} + \frac{1}{m}} = 4.577\sqrt{\frac{1}{10} + \frac{1}{12}} = 1.960\text{ a.u.},
+\end{equation*}
+and the statistic of Equation~\eqref{eq:two_sample_t} is
+\begin{equation*}
+t = \frac{43.2 - 38.1}{1.960} = 2.60, \qquad \nu = 10 + 12 - 2 = 20.
+\end{equation*}
+
+\textbf{(c)} At $\alpha = 0.025$ per tail, $|t| = 2.60 > t_{20,0.025} = 2.086$, so we reject $H_0$. The two-sided p-value is approximately $0.017$. Under the equal-variance assumption, the data support a difference in mean fluorescence between the two methods.
+
+\subsection{Indirect measurement: cell cross-sectional area}
+\label{ex:cell_cross_section}
+
+In a microscopy image a cell is approximated as a rectangle. Its measured length is $L = (12.0 \pm 0.3)\;\mu\text{m}$ and its width is $W = (8.0 \pm 0.2)\;\mu\text{m}$. Treat the stated uncertainties as independent standard uncertainties.
+\begin{enumerate}[label=(\alph*)]
+    \item Estimate the cross-sectional area $A = LW$.
+    \item Use first-order uncertainty propagation to calculate the standard uncertainty $s_A$. Report $A \pm s_A$ in $\mu\text{m}^2$.
+    \item Calculate the relative uncertainty of $A$ as a percentage.
+\end{enumerate}
+
+\paragraph{Solution} \textbf{(a)} The area is
+\begin{equation*}
+A = LW = (12.0\;\mu\text{m})(8.0\;\mu\text{m}) = 96.0\;\mu\text{m}^2.
+\end{equation*}
+
+\textbf{(b)} For a product of independent quantities, the relative standard uncertainties combine in quadrature (Equation~\eqref{eq:propagation_powers} and Table~\ref{tab:propagation_examples}):
+\begin{equation*}
+\left(\frac{s_A}{A}\right)^2 = \left(\frac{s_L}{L}\right)^2 + \left(\frac{s_W}{W}\right)^2 \quad \Longrightarrow \quad \frac{s_A}{A} = \sqrt{\left(\frac{0.3}{12.0}\right)^2 + \left(\frac{0.2}{8.0}\right)^2} = 0.0354.
+\end{equation*}
+The absolute standard uncertainty is
+\begin{equation*}
+s_A = A\,\frac{s_A}{A} = (96.0\;\mu\text{m}^2)(0.0354) = 3.39\;\mu\text{m}^2,
+\end{equation*}
+so $A = (96 \pm 3)\;\mu\text{m}^2$, or $(96.0 \pm 3.4)\;\mu\text{m}^2$, depending on the chosen rounding (Section~\ref{sec:reporting}).
+
+\textbf{(c)} The relative uncertainty is $s_A/A = 3.54\%$. (Compare with Exercise~\ref{ex:cell_area}, which treats the same problem with different numbers.)
+
+\subsection{Indirect measurement: microscope resolution}
+\label{ex:microscope_resolution}
+
+The lateral resolution of an imaging system is estimated as $d = \lambda/(2\,\text{NA})$, where $\lambda$ is the illumination wavelength and NA is the numerical aperture. Let $\lambda = (520 \pm 5)\text{ nm}$ and $\text{NA} = 0.80 \pm 0.02$. First treat the stated uncertainties as independent standard uncertainties.
+\begin{enumerate}[label=(\alph*)]
+    \item Calculate the estimated resolution $d$ and its standard uncertainty using first-order propagation.
+    \item Calculate the relative standard uncertainty as a percentage.
+    \item If the same $\pm$ values are instead maximum error bounds, estimate the first-order worst-case absolute bound on $d$ by adding the absolute relative contributions. Briefly explain how this bound differs from the standard uncertainty.
+\end{enumerate}
+
+\paragraph{Solution} \textbf{(a)} The estimated resolution is
+\begin{equation*}
+d = \frac{520}{2(0.80)} = 325\text{ nm}.
+\end{equation*}
+Since $d = \lambda(2\,\text{NA})^{-1}$ is a product of powers, for independent standard uncertainties Equation~\eqref{eq:propagation_powers} gives
+\begin{equation*}
+\left(\frac{s_d}{d}\right)^2 \approx \left(\frac{s_\lambda}{\lambda}\right)^2 + \left(\frac{s_{\text{NA}}}{\text{NA}}\right)^2 \quad \Longrightarrow \quad \frac{s_d}{d} = \sqrt{\left(\frac{5}{520}\right)^2 + \left(\frac{0.02}{0.80}\right)^2} = 0.0268,
+\end{equation*}
+and so
+\begin{equation*}
+s_d = d\,(0.0268) = (325\text{ nm})(0.0268) = 8.71\text{ nm} \approx 9\text{ nm}, \qquad d = (325 \pm 9)\text{ nm}.
+\end{equation*}
+
+\textbf{(b)} The relative standard uncertainty is $s_d/d = 2.68\%$.
+
+\textbf{(c)} If the $\pm$ values are maximum bounds, we use the maximum-error rule for products of powers, Equation~\eqref{eq:max_error_powers}:
+\begin{equation*}
+\frac{\Delta d}{|d|} \approx \frac{5}{520} + \frac{0.02}{0.80} = 0.0346 = 3.46\%, \qquad \Delta d \approx 325 \times 0.0346 = 11.3\text{ nm}.
+\end{equation*}
+This is a conservative worst-case bound: it adds the contributions directly, while independent standard uncertainties combine in quadrature (Section~\ref{sec:indirect}).
 
 
 % -----------------------------------------------------------------------------
