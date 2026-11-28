@@ -1237,35 +1237,35 @@ To sum up, when we prepare a figure we should check a few points. What is its ma
 \chapter{Sensors and Measurement Systems}
 \label{ch:sensors}
 
-Every measurement relies on some apparatus that interacts with the quantity we want to know and turns it into a readable value. In this chapter we first define the elements involved (instruments, transducers, sensors and measurement systems), then we describe the sensor response, first in static conditions and then when the input changes in time, and finally we go through the characteristics that specify the performance of a sensor.
+Every measurement needs some apparatus that interacts with the quantity we want to know and turns it into a value we can read. In this chapter we first define the elements involved: instruments, transducers, sensors and measurement systems. Then we describe the response of a sensor, first in static conditions and then when the input changes in time. Finally, we go through the characteristics that describe how well a sensor performs.
 
 \section{Instruments, Transducers and Sensors}
 \label{sec:instruments}
 
-A \textbf{measurement instrument} is a complete device, or an assembled set of devices, that converts the interaction with a \textbf{quantity under measurement} (QUM), such as a temperature, a pressure, a light intensity or a current, into a readable value, to which the user must associate a unit and an uncertainty according to a defined operating principle and calibration. A complete instrument may include mechanical, optical or electronic components, software, and a display or data-output system. Its behaviour is described by properties such as the type of response, the operating range, the sensitivity and the resolution, which we will define in Section~\ref{sec:sensor_characteristics}.
+A \textbf{measurement instrument} is a complete device, or a set of devices put together, that interacts with a \textbf{quantity under measurement} (QUM), such as a temperature, a pressure, a light intensity or a current, and converts this interaction into a readable value. The user must then give this value a unit and an uncertainty, according to a defined operating principle and calibration. A complete instrument may contain mechanical, optical or electronic parts, software, and a display or data-output system. We describe its behaviour with properties such as the type of response, the operating range, the sensitivity and the resolution, which we define in Section~\ref{sec:sensor_characteristics}.
 
-A \textbf{transducer} is a device that establishes a specified relation between input and output quantities and typically converts a signal from one form into another. A microphone is a good example: it converts sound waves (pressure) into an electrical signal (a voltage or a current), so it acts as an \emph{input} device that detects sound, i.e.\ as a \textbf{sensor}. A loudspeaker does the opposite: it converts an electrical signal into mechanical motion, so it is an \textbf{actuator} (Figure~\ref{fig:transducer_sensor_actuator}).
+A \textbf{transducer} is a device that sets a specified relation between input and output quantities; usually it converts a signal from one form into another. A microphone is a good example. It converts sound waves (pressure) into an electrical signal (a voltage or a current), so it is an \emph{input} device that detects sound, that is, a \textbf{sensor}. A loudspeaker does the opposite: it converts an electrical signal into mechanical motion, so it is an \textbf{actuator} (Figure~\ref{fig:transducer_sensor_actuator}).
 
 \begin{figure}[!htbp]
 \centering
 \includegraphics[page=35, width=\linewidth, keepaspectratio]{\pdf}
-\caption{A transducer converts a signal from one form into another. A microphone (input device) is a sensor, converting sound pressure into an electrical signal; a loudspeaker (output device) is an actuator, converting an electrical signal into mechanical motion.}
+\caption{A transducer converts a signal from one form into another. A microphone (input device) is a sensor: it converts sound pressure into an electrical signal. A loudspeaker (output device) is an actuator: it converts an electrical signal into mechanical motion.}
 \label{fig:transducer_sensor_actuator}
 \end{figure}
 
-There is no unique definition of a sensor. The VIM (International Vocabulary of Metrology) defines it as the element of a measuring system that is directly affected by the phenomenon, body or substance carrying the quantity being measured. More generally, a sensor is the input element of a measurement system: it interacts with the QUM and converts its changes (the information about it) into a signal that can be processed further, typically an electrical signal. Different input quantities mean different stimuli, and therefore different types of sensors. The sensor is often only the first element of a much larger instrument.
+There is no single definition of a sensor. The VIM (International Vocabulary of Metrology) defines it as the element of a measuring system that is directly affected by the phenomenon, body or substance that carries the quantity we measure. More generally, a sensor is the input element of a measurement system. It interacts with the QUM and converts its changes (the information about it) into a signal that we can process further, usually an electrical signal. Different input quantities mean different stimuli, and so different types of sensors. The sensor is often only the first element of a much larger instrument.
 
-These three concepts overlap without coinciding. A measurement instrument receives information related to a physical quantity and provides an output that can be interpreted as a measurement result; it may or may not contain a transducer. Sensors are a subset of transducers, those specifically used to detect or measure a physical quantity. Not all transducers are sensors: an incandescent lamp or a laser converts electrical energy into light, so it is a transducer but not a sensor, whereas a photodetector converts incident light into an electrical signal and is both a transducer and a sensor. Transducers can therefore be used both inside and outside measurement chains. When a transducer is part of an instrument, it converts the input quantity into another physical quantity or signal, often electrical, which can then be amplified, conditioned, digitised, processed, and displayed or stored: a transducer converts information.
+These three ideas overlap, but they are not the same. A measurement instrument receives information about a physical quantity and gives an output that we can read as a measurement result; it may or may not contain a transducer. Sensors are a subset of transducers: the ones we use specifically to detect or measure a physical quantity. Not all transducers are sensors. An incandescent lamp or a laser converts electrical energy into light, so it is a transducer but not a sensor. A photodetector converts incident light into an electrical signal, so it is both a transducer and a sensor. Transducers can therefore be used both inside and outside measurement chains. When a transducer is part of an instrument, it converts the input quantity into another physical quantity or signal, often electrical. This signal can then be amplified, conditioned, digitised, processed, and displayed or stored. In short, a transducer converts information.
 
 \subsection{Classifying sensors}
 
-Sensors can be classified according to whether they need an external excitation. A \textbf{passive} (self-generating) sensor produces an electrical output by drawing energy from the QUM itself, with no external excitation. The thermocouple is the classic example: a temperature difference between its two junctions generates a voltage, thanks to the presence of two different conductors, without any external source ($\Delta T \to V_{\text{thermocouple}}$). An \textbf{active} sensor, instead, requires an external excitation. A thermoresistance (RTD) changes its electrical resistance with temperature, but to measure that resistance we need, for instance, an excitation current $I_{\text{exc}}$: $T \to R(T)$, followed by $I_{\text{exc}} \times R(T) \to V_{\text{meas}}$. Note that in remote sensing the words have a different meaning: ``active'' means that the system emits a probing signal, ``passive'' that it only receives radiation or signals.
+We can classify sensors by whether they need an external excitation. A \textbf{passive} (self-generating) sensor produces an electrical output by taking energy from the QUM itself, with no external excitation. The thermocouple is the classic example: thanks to the two different conductors, a temperature difference between its two junctions generates a voltage without any external source ($\Delta T \to V_{\text{thermocouple}}$). An \textbf{active} sensor, instead, needs an external excitation. A thermoresistance (RTD) changes its electrical resistance with temperature, but to measure that resistance we need, for example, an excitation current $I_{\text{exc}}$: first $T \to R(T)$, then $I_{\text{exc}} \times R(T) \to V_{\text{meas}}$. Note that in remote sensing these words have a different meaning: ``active'' means that the system emits a probing signal, and ``passive'' that it only receives radiation or signals.
 
-Sensors also differ in the reference they use. An \textbf{absolute} measurement uses a defined physical reference or datum: in a thermistor, the resistance is directly related to the thermodynamic temperature of the sensor. A \textbf{relative} measurement determines a difference with respect to another value or reference state: in a thermocouple the voltage depends on the temperature gradient across the sensor, so we get no absolute information on the temperature, only on its difference. Absolute does not mean error-free or perfectly accurate; it only describes the reference convention. An absolute-pressure sensor still needs calibration and has uncertainty, drift, and so on.
+Sensors also differ in the reference they use. An \textbf{absolute} measurement uses a defined physical reference: in a thermistor, the resistance is directly related to the thermodynamic temperature of the sensor. A \textbf{relative} measurement gives a difference with respect to another value or reference state: in a thermocouple the voltage depends on the temperature gradient across the sensor, so we learn only the temperature difference and nothing about the absolute temperature. ``Absolute'' does not mean error-free or perfectly accurate; it only describes the reference convention. An absolute-pressure sensor still needs calibration and still has uncertainty, drift, and so on.
 
 \subsection{Measurement systems and measurement chains}
 
-A \textbf{measurement system} is the complete set of components that converts a stimulus related to a QUM into a usable measurement result. Most modern systems include a sensor, although it is not strictly required in every case. A typical system contains a sensor; a stage of signal pre-processing and conditioning (amplification, filtering, impedance matching, and any transformation needed to make the signal suitable for the next stage); an analogue-to-digital conversion; and digital processing and/or display. It may therefore combine physical sensing principles, mechanical and electronic components, and signal-processing elements.
+A \textbf{measurement system} is the complete set of components that converts a stimulus related to a QUM into a usable measurement result. Most modern systems contain a sensor, although it is not strictly needed in every case. A typical system has a sensor; a stage of signal pre-processing and conditioning (amplification, filtering, impedance matching, and any other transformation that makes the signal suitable for the next stage); an analogue-to-digital conversion; and digital processing and/or display. So it can combine physical sensing principles, mechanical and electronic components, and signal-processing elements.
 
 \begin{figure}[h]
 \centering
@@ -1274,87 +1274,87 @@ A \textbf{measurement system} is the complete set of components that converts a 
 \label{fig:measurement_chain_sequence}
 \end{figure}
 
-The \textbf{measurement chain} is the functional sequence of steps through which information about the input stimulus is transformed into a measurement result (Figure~\ref{fig:measurement_chain_sequence}): it describes how information flows through the system, from sensing to processing and final display. The VIM defines a measuring chain as the sequence of elements constituting a signal path from a sensor to an output element. In a real system the sensor is only one stage, and the chain may include excitation, multiple sensors, amplifier, filter, multiplexer, sample-and-hold circuit, ADC, digital register, scaling, compensation algorithms, display and storage. Calibration can be performed stage by stage, end to end, or both.
+The \textbf{measurement chain} is the functional sequence of steps that transforms the information about the input stimulus into a measurement result (Figure~\ref{fig:measurement_chain_sequence}). It describes how information flows through the system, from sensing to processing and final display. The VIM defines a measuring chain as the sequence of elements that form a signal path from a sensor to an output element. In a real system the sensor is only one stage. The chain may also include excitation, several sensors, amplifier, filter, multiplexer, sample-and-hold circuit, ADC, digital register, scaling, compensation algorithms, display and storage. We can calibrate the chain stage by stage, end to end, or both.
 
-\section{The Static Sensor Response}
+\section{Static Response, Transfer Function and Calibration}
 \label{sec:static_response}
 
-Let us now treat the sensor as a ``black box'' and consider only the relationship between its output electrical signal and the input stimulus, without looking at its internal working principle. Can we describe this relationship mathematically? We first need to distinguish two situations. The \textbf{ideal response} is the input--output relationship of an ideal, infinitely fast sensor, with no noise or other effects. The \textbf{dynamic response} describes how the output evolves in time when the input changes: a real sensor may not respond instantaneously, introducing delays, transients or distortions, and its output may keep changing even after the input has become constant. We start from the first, and deal with the second in Section~\ref{sec:lti}.
+Let us now treat the sensor as a ``black box''. We look only at the relationship between its output electrical signal and the input stimulus, without looking at how it works inside. Can we describe this relationship mathematically? First we must distinguish two situations. The \textbf{ideal response} is the input--output relationship of an ideal sensor that is infinitely fast, with no noise or other effects. The \textbf{dynamic response} describes how the output changes in time when the input changes. A real sensor may not respond instantly: it can introduce delays, transients or distortions, and its output may keep changing even after the input has become constant. We start with the ideal response here, and we deal with the dynamic one in Section~\ref{sec:lti}.
 
 \subsection{Transfer function and sensitivity}
 
-The input--output relationship is described by the \textbf{transfer function} (TF), a function
+The \textbf{transfer function} (TF) describes the input--output relationship. It is a function
 \begin{equation}
 \boxed{y = f(x)}
 \label{eq:static_transfer_function}
 \end{equation}
-where $x$ is the input quantity (the stimulus) and $y$ the output signal (a voltage, a current, digital counts\dots). The transfer function tells us how the output changes when the input changes, and knowing it allows us to estimate the unknown input from the measured output.
+where $x$ is the input quantity (the stimulus) and $y$ is the output signal (a voltage, a current, digital counts\dots). The transfer function tells us how the output changes when the input changes. If we know it, we can estimate the unknown input from the measured output.
 
-Transfer functions can be approximated by linear or non-linear analytical descriptions. Within an interval around a reference point $x_0$, the transfer function can be approximated linearly as
+We can approximate transfer functions with linear or non-linear analytical expressions. In an interval around a reference point $x_0$, the linear approximation is
 \begin{equation}
 \boxed{y = A + B(x - x_0)}
 \label{eq:taylor_linearization}
 \end{equation}
-where $A = f(x_0)$ is the output at the reference point and the slope $B$ encodes how much $y$ varies as a function of $x$. In this case the \textbf{sensitivity} is $B$, the first derivative of the transfer function:
+where $A = f(x_0)$ is the output at the reference point and the slope $B$ says how much $y$ changes with $x$. In this case the \textbf{sensitivity} is $B$, the first derivative of the transfer function:
 \begin{equation}
 \boxed{S = \frac{dy}{dx}}
 \label{eq:sensitivity_definition}
 \end{equation}
-But beware: the response of a sensor is not necessarily linear. Depending on the sensing mechanism, it may be described by the same logarithmic, exponential or power-law models of Table~\ref{tab:functional_models}, and for a non-linear relationship the sensitivity depends on the input, i.e.\ it is different at different points $x_i$.
+But be careful: the response of a sensor is not always linear. Depending on the sensing mechanism, it can follow the logarithmic, exponential or power-law models of Table~\ref{tab:functional_models}. For a non-linear relationship the sensitivity depends on the input, so it is different at different points $x_i$.
 
-A non-linear transfer function can also be simplified with a \textbf{piecewise-linear approximation}: its curved segments are replaced by straight lines joining a set of sample points, called \textbf{knots}. The number and spacing of the knots should be chosen to keep the approximation error $\delta$ within an acceptable limit; they do not need to be equally spaced, and should be closer to each other where the non-linearity is high and farther apart where it is small. A smoother alternative is the \textbf{spline approximation}: each segment between two knots is fitted with a low-degree polynomial, and all the pieces are ``glued'' together into a smooth curve. Spline interpolation fits low-degree polynomials to small subsets of the values, instead of fitting a single high-degree polynomial to all of them at once.
+We can also simplify a non-linear transfer function with a \textbf{piecewise-linear approximation}: we replace its curved segments with straight lines that join a set of sample points, called \textbf{knots}. We choose the number and spacing of the knots so that the approximation error $\delta$ stays within an acceptable limit. The knots do not need to be equally spaced: they should be closer to each other where the non-linearity is strong and farther apart where it is weak. A smoother alternative is the \textbf{spline approximation}. Here we fit each segment between two knots with a low-degree polynomial, and we ``glue'' all the pieces together into a smooth curve. So spline interpolation fits low-degree polynomials to small subsets of the values, instead of fitting one high-degree polynomial to all of them at once.
 
 \subsection{From the output back to the input}
 
-In a measurement, the stimulus $x$ is generally unknown, while the output $y$ can be measured. If the transfer function is known and invertible, we can estimate the input with the inverse function,
+In a measurement we usually do not know the stimulus $x$, but we can measure the output $y$. If the transfer function is known and invertible, we can estimate the input with the inverse function,
 \begin{equation}
 \boxed{x = f^{-1}(y)}
 \label{eq:inverse_transfer_function}
 \end{equation}
 using the inverse forms of Table~\ref{tab:functional_models}. An inverse transfer function exists only when the input--output relationship is one-to-one over the measurement range.
 
-Let us see an example. A Pt100 is a thermoresistance whose resistance $R$ depends on temperature $T$ approximately as
+Here is an example. A Pt100 is a thermoresistance whose resistance $R$ depends on the temperature $T$ approximately as
 \begin{equation}
 \boxed{R(T) = R_0\left[1 + \alpha(T - T_0)\right]}
 \label{eq:pt100_linear_model}
 \end{equation}
-with $R_0 = 100.00\,\Omega$, $T_0 = 0\;^\circ\text{C}$ and $\alpha \approx 0.00385\;^\circ\text{C}^{-1}$. If we measure $R = 119.25\,\Omega$, we recover the temperature by inverting the function: $R/R_0 = 1 + \alpha(T - T_0)$, so
+with $R_0 = 100.00\,\Omega$, $T_0 = 0\;^\circ\text{C}$ and $\alpha \approx 0.00385\;^\circ\text{C}^{-1}$. If we measure $R = 119.25\,\Omega$, we get the temperature by inverting the function: $R/R_0 = 1 + \alpha(T - T_0)$, so
 \begin{equation}
 \boxed{T = T_0 + \frac{R/R_0 - 1}{\alpha}}
 \label{eq:pt100_inversion}
 \end{equation}
-and $T = 0 + (119.25/100 - 1)/0.00385 = 50\;^\circ\text{C}$. Remember that a Pt100 is a resistive sensor and does not generate a voltage directly: the resistance must be measured with an excitation current or another circuit. Applying a constant current $I$, the voltage is $V(T) = IR_0[1 + \alpha(T - T_0)]$, and the actual chain is $T \to R(T)$ (Pt100) $\to V = IR(T)$ (conditioning) $\to T = f^{-1}(V)$ (estimated input).
+and $T = 0 + (119.25/100 - 1)/0.00385 = 50\;^\circ\text{C}$. Remember that a Pt100 is a resistive sensor and does not generate a voltage by itself: we must measure the resistance with an excitation current or another circuit. With a constant current $I$, the voltage is $V(T) = IR_0[1 + \alpha(T - T_0)]$, and the real chain is $T \to R(T)$ (Pt100) $\to V = IR(T)$ (conditioning) $\to T = f^{-1}(V)$ (estimated input).
 
 \subsection{Calibration}
 \label{sec:calibration}
 
-How do we determine the transfer function of a sensor in practice? Through \textbf{calibration}. Several known input stimuli are paired with the corresponding output responses over the whole span of the sensor, and each input--output pair defines a calibration point. These pairs are then fitted with a mathematical model of the transfer function to compute its parameters. Once the parameters are established and stored, the sensor is ready for use: the calibration function can compute any stimulus in the desired range, not only at the calibration points but anywhere in between. Calibration thus provides the experimental link between known inputs and sensor outputs, which allows us to estimate unknown inputs in future measurements. The two phases are mirror images of each other: during calibration we apply known reference inputs $x_i$, measure the outputs $y_i$ and establish $y = f(x)$; during measurement we measure the output $y$ and use $x = f^{-1}(y)$ to estimate the unknown input.
+How do we find the transfer function of a sensor in practice? With \textbf{calibration}. We apply several known input stimuli over the whole span of the sensor and record the corresponding outputs; each input--output pair is a calibration point. Then we fit these pairs with a mathematical model of the transfer function and compute its parameters. Once the parameters are found and stored, the sensor is ready to use. The calibration function can compute any stimulus in the desired range, not only at the calibration points but also anywhere between them. So calibration gives the experimental link between known inputs and sensor outputs, and this link lets us estimate unknown inputs in future measurements. The two phases mirror each other. During calibration we apply known reference inputs $x_i$, measure the outputs $y_i$ and find $y = f(x)$. During measurement we measure the output $y$ and use $x = f^{-1}(y)$ to estimate the unknown input.
 
 \begin{figure}[h]
 \centering
 \includegraphics[page=38, width=0.62\linewidth, keepaspectratio]{\pdf}
-\caption{Effect of a calibration error (from Fraden). The thick line is the real response, the thin line the calibrated one: the first calibration point is correct, but the second contains an output error $\Delta$, so the fitted line has the wrong slope and intercept.}
+\caption{Effect of a calibration error (from Fraden). The thick line is the real response and the thin line the calibrated one. The first calibration point is correct, but the second has an output error $\Delta$, so the fitted line has the wrong slope and intercept.}
 \label{fig:calibration_error_propagation}
 \end{figure}
 
-Even so, the estimated transfer function may be inaccurate, for three reasons. First, \emph{calibration errors}: the reference inputs and the measured outputs are themselves uncertain, and errors in the calibration points lead to wrong parameters. Second, the \emph{model approximation}: the chosen model must describe the response adequately over the intended range, otherwise it introduces systematic deviations. Third, \emph{operating conditions and validity}: a calibration is valid only within specified input ranges and conditions, and temperature changes, ageing and drift may alter the response over time. An error in the calibration propagates into the estimated transfer function and therefore into all subsequent measurements (Figure~\ref{fig:calibration_error_propagation}). For a linear calibration based on two points $s_1$ and $s_2$, if the second output is underestimated by $\Delta$, the estimated slope differs from the correct one by
+Even so, the estimated transfer function can be inaccurate, for three reasons. The first is \emph{calibration errors}: the reference inputs and the measured outputs are uncertain too, and errors in the calibration points give wrong parameters. The second is the \emph{model approximation}: the chosen model must describe the response well over the whole range we need, otherwise it introduces systematic deviations. The third is \emph{operating conditions and validity}: a calibration is valid only within specified input ranges and conditions, and temperature changes, ageing and drift can change the response over time. An error in the calibration goes into the estimated transfer function, and so into all later measurements (Figure~\ref{fig:calibration_error_propagation}). For a linear calibration based on two points $s_1$ and $s_2$, if the second output is underestimated by $\Delta$, the estimated slope differs from the correct one by
 \begin{equation}
 \boxed{\Delta m = -\frac{\Delta}{s_2 - s_1}}
 \label{eq:delta_m_error}
 \end{equation}
-Calibration still leaves room for calibration errors, which may be reported by the manufacturer. In most cases the mathematical models of transfer functions are smooth and monotonic; they very rarely contain singularities, and when they do, the singularities are the useful phenomena employed for sensing (an ionising particle detector is an example).
+So calibration can still contain errors, and the manufacturer may report them. In most cases the mathematical models of transfer functions are smooth and monotonic. They very rarely have singularities, and when they do, the singularities are the useful phenomena used for sensing (an ionising particle detector is an example).
 
-\section{Dynamic Response of Linear and Time-Invariant Sensors}
+\section{Dynamic Response of LTI Sensors}
 \label{sec:lti}
 
-All sensors need some time to respond to a stimulus. What happens if the input changes rapidly, and what does ``rapidly'' mean? A real sensor does not respond instantaneously: its output is delayed by its finite response time. To describe this dynamic behaviour we must consider both the input $x(t)$ and the output $y(t)$ as functions of time, and unlike the ideal response, the dynamic response depends on how fast the input varies.
+Every sensor needs some time to respond to a stimulus. What happens if the input changes quickly, and what does ``quickly'' mean? A real sensor does not respond instantly: its finite response time delays the output. To describe this dynamic behaviour we must treat both the input $x(t)$ and the output $y(t)$ as functions of time. Unlike the ideal response, the dynamic response depends on how fast the input changes.
 
-We restrict ourselves to \textbf{linear and time-invariant} (LTI) sensors, because only for these can the response be fully characterised by a transfer function. A sensor is \textbf{time-invariant} if its input--output behaviour does not depend on the time instant: delaying the input produces an equally delayed output, without changing its shape. If $x(t)$ produces $y(t)$, then
+We consider only \textbf{linear and time-invariant} (LTI) sensors, because only for these a transfer function can fully describe the response. A sensor is \textbf{time-invariant} if its input--output behaviour does not depend on the time instant: if we delay the input, the output is delayed by the same amount and keeps its shape. If $x(t)$ produces $y(t)$, then
 \begin{equation}
 \boxed{x(t - t_0) \longrightarrow y(t - t_0)}
 \label{eq:lti_time_invariance}
 \end{equation}
-The sensor responds in exactly the same way, regardless of when the stimulus is applied. Time-invariant does not mean static: input and output may both vary with time, giving a dynamic response; it only means that the behaviour does not depend explicitly on \emph{when} the input is applied. A sensor is \textbf{linear} if, for inputs $x_a(t)$ and $x_b(t)$ and a constant $k$,
+The sensor responds in exactly the same way, whenever we apply the stimulus. Time-invariant does not mean static: input and output can both change with time and give a dynamic response. It only means that the behaviour does not depend explicitly on \emph{when} we apply the input. A sensor is \textbf{linear} if, for inputs $x_a(t)$ and $x_b(t)$ and a constant $k$,
 \begin{equation}
 \boxed{y(x_a + x_b) = y(x_a) + y(x_b), \qquad y(kx) = k\,y(x)}
 \label{eq:lti_linearity}
@@ -1363,17 +1363,17 @@ Remember that a product such as $y(x_a)\cdot y(x_b)$ or $y(x_a \cdot x_b)$ is no
 
 \subsection{Zero-, first- and second-order sensors}
 
-Because of the finite response time, a sudden change of the stimulus requires a settling time before a stable reading is obtained. For an LTI sensor the relationship between input and output is described by a differential equation, whose order determines the order of the dynamic model (Figure~\ref{fig:zero_vs_first_order}). A \textbf{zero-order} sensor is an ideal sensor whose output is linked to the input by an algebraic relationship, with no differential terms: its output follows the input instantaneously,
+Because the response time is finite, after a sudden change of the stimulus we must wait a settling time before we get a stable reading. For an LTI sensor a differential equation links input and output, and its order gives the order of the dynamic model (Figure~\ref{fig:zero_vs_first_order}). A \textbf{zero-order} sensor is an ideal sensor whose output is linked to the input by an algebraic relationship, with no differential terms. Its output follows the input instantly:
 \begin{equation}
 \boxed{Ay(t) = x(t)}
 \label{eq:zero_order_sensor}
 \end{equation}
-A \textbf{first-order} sensor is described by a first-order differential equation and is typically characterised by a single time constant:
+A \textbf{first-order} sensor follows a first-order differential equation and usually has a single time constant:
 \begin{equation}
 \boxed{B\frac{dy(t)}{dt} + Ay(t) = x(t)}
 \label{eq:first_order_sensor_ode}
 \end{equation}
-More complex sensors may need higher-order models. A \textbf{second-order} sensor, for example, can show oscillations and damping when the input changes suddenly:
+More complex sensors may need higher-order models. A \textbf{second-order} sensor, for example, can oscillate and show damping when the input changes suddenly:
 \begin{equation}
 \boxed{C\frac{d^2y(t)}{dt^2} + B\frac{dy(t)}{dt} + Ay(t) = x(t)}
 \label{eq:second_order_sensor_ode}
@@ -1382,31 +1382,31 @@ More complex sensors may need higher-order models. A \textbf{second-order} senso
 \begin{figure}[h]
 \centering
 \includegraphics[page=39, width=\linewidth, keepaspectratio]{\pdf}
-\caption{Response to a sudden input change: a zero-order sensor responds instantaneously, a first-order sensor responds gradually.}
+\caption{Response to a sudden input change: a zero-order sensor responds instantly, a first-order sensor responds gradually.}
 \label{fig:zero_vs_first_order}
 \end{figure}
 
-To solve these equations easily and describe $y(t)$, we will move to the Laplace domain. Before that, let us see what we can already do with periodic signals.
+To solve these equations easily and find $y(t)$, we will move to the Laplace domain. Before that, let us see what we can already do with periodic signals.
 
 \subsection{Periodic signals and frequency response}
 
-Fourier tells us that any periodic signal, $f(x + P) = f(x)$ with $P$ a non-zero constant called the period (provided its integral exists and it is piecewise continuous, with reasonably smooth derivatives), can be approximated by a \textbf{Fourier series}, a superposition of sines and cosines with angular frequencies $\omega_n = n\omega_0$:
+Fourier tells us that we can approximate any periodic signal with a \textbf{Fourier series}, a sum of sines and cosines with angular frequencies $\omega_n = n\omega_0$. Periodic means $f(x + P) = f(x)$, with $P$ a non-zero constant called the period; we also need the integral of the signal to exist and the signal to be piecewise continuous, with reasonably smooth derivatives. The series is
 \begin{equation}
 \boxed{f(t) = \frac{a_0}{2} + \sum_{n=1}^{\infty}\left[a_n\cos(n\omega_0t) + b_n\sin(n\omega_0t)\right]}
 \label{eq:fourier_series_expansion}
 \end{equation}
 For example, a square wave of amplitude $\pm A$ and fundamental angular frequency $\omega_0 = 2\pi/T$ contains only odd sine harmonics,
 \begin{equation}
-f(t) = \frac{4A}{\pi}\sum_{n=0}^{\infty}\frac{\sin\big((2n+1)\omega_0t\big)}{2n+1},
+f(t) = \frac{4A}{\pi}\sum_{n=0}^{\infty}\frac{\sin\big((2n+1)\omega_0t\big)}{2n+1}.
 \label{eq:square_wave}
 \end{equation}
-and it is approximated better and better by adding the first harmonic $\frac{4A}{\pi}\sin\omega_0t$, then $\frac{4A}{\pi}\frac{\sin 3\omega_0t}{3}$, then $\frac{4A}{\pi}\frac{\sin 5\omega_0t}{5}$, and so on. Using $e^{i\theta} = \cos\theta + i\sin\theta$, so that $\cos\theta = (e^{i\theta} + e^{-i\theta})/2$ and $\sin\theta = (e^{i\theta} - e^{-i\theta})/2i$, the series can be written in complex form, $f(t) = \sum_{n=-\infty}^{+\infty}c_ne^{in\omega_0t}$. The \textbf{Fourier transform} and its inverse move a signal between the time domain and the frequency domain (its frequency spectrum):
+The approximation gets better and better as we add the first harmonic $\frac{4A}{\pi}\sin\omega_0t$, then $\frac{4A}{\pi}\frac{\sin 3\omega_0t}{3}$, then $\frac{4A}{\pi}\frac{\sin 5\omega_0t}{5}$, and so on. Using $e^{i\theta} = \cos\theta + i\sin\theta$, so that $\cos\theta = (e^{i\theta} + e^{-i\theta})/2$ and $\sin\theta = (e^{i\theta} - e^{-i\theta})/2i$, we can write the series in complex form, $f(t) = \sum_{n=-\infty}^{+\infty}c_ne^{in\omega_0t}$. The \textbf{Fourier transform} and its inverse take a signal from the time domain to the frequency domain (its frequency spectrum) and back:
 \begin{equation}
 \boxed{X(\omega) = \int_{-\infty}^{+\infty}x(t)e^{-i\omega t}\,dt, \qquad x(t) = \frac{1}{2\pi}\int_{-\infty}^{+\infty}X(\omega)e^{i\omega t}\,d\omega}
 \label{eq:fourier_transform_integral}
 \end{equation}
 
-Why is this interesting for sensors? Imagine applying a sinusoidal stimulus $x(t) = A_x\sin(2\pi ft)$, with amplitude $A_x$ and frequency $f$. After any initial transient has disappeared, a stable LTI sensor produces a sinusoidal output at the \emph{same frequency}, but generally with a different amplitude and phase (Figure~\ref{fig:sinusoidal_response}):
+Why is this useful for sensors? Imagine we apply a sinusoidal stimulus $x(t) = A_x\sin(2\pi ft)$, with amplitude $A_x$ and frequency $f$. After the initial transient has died out, a stable LTI sensor gives a sinusoidal output at the \emph{same frequency}, but usually with a different amplitude and phase (Figure~\ref{fig:sinusoidal_response}):
 \begin{equation}
 \boxed{y(t) = A_y\sin(2\pi ft + \phi)}
 \label{eq:steady_state_sinusoidal_response}
@@ -1420,37 +1420,37 @@ Why is this interesting for sensors? Imagine applying a sinusoidal stimulus $x(t
 \label{fig:sinusoidal_response}
 \end{figure}
 
-An RC filter, the basic example of an LTI system, shows this clearly: it attenuates and phase-shifts any input sine depending only on its frequency, and at higher frequencies the amplitude attenuation and the phase shift both grow. Since a periodic signal is simply the sum of many sines, an LTI system just changes the amplitude and phase of each sine component of a complex signal. The transfer function for periodic signals is therefore
+An RC filter, the basic example of an LTI system, shows this clearly. It attenuates and shifts in phase any input sine, depending only on its frequency, and at higher frequencies both the attenuation and the phase shift grow. A periodic signal is just a sum of many sines, so an LTI system only changes the amplitude and phase of each sine component of a complex signal. The transfer function for periodic signals is therefore
 \begin{equation}
 H(\omega) = \frac{Y(\omega)}{X(\omega)}, \qquad |H(\omega)| = \frac{A_{\text{out}}(\omega)}{A_{\text{in}}(\omega)}, \qquad \varphi(\omega) = \arg H(\omega) = \arctan\frac{\operatorname{Im}H(\omega)}{\operatorname{Re}H(\omega)},
 \label{eq:tf_periodic}
 \end{equation}
-where $X(\omega)$ and $Y(\omega)$ are the Fourier representations of input and output; for the RC filter, $H(\omega) = 1/(1 + i\omega RC)$, with $|H(\omega)| = 1/\sqrt{1 + (\omega RC)^2}$ and $\varphi(\omega) = -\arctan(\omega RC)$.
+where $X(\omega)$ and $Y(\omega)$ are the Fourier representations of input and output. For the RC filter, $H(\omega) = 1/(1 + i\omega RC)$, with $|H(\omega)| = 1/\sqrt{1 + (\omega RC)^2}$ and $\varphi(\omega) = -\arctan(\omega RC)$.
 
 \subsection{The Laplace transform and the transfer function}
 
-Can Fourier series describe even the simplest sensor responses? No: the response to a step (a Heaviside function) or to a pulse is \emph{non-periodic}. We need a set of functions able to describe both periodic and non-periodic signals. Combining the oscillating part $\sin(\omega t) = \operatorname{Im}e^{i\omega t}$ with a decaying exponential $e^{-\sigma t}$, as in $y(t) = A_0e^{-\sigma t}\sin(\omega t)$, gives a basis of functions $e^{-(\sigma + i\omega)t} = e^{-st}$ that depend on the complex variable $s = \sigma + i\omega$, called the \textbf{complex frequency}. The \textbf{Laplace transform} of a function $f(t)$ defined for $t \ge 0$ is
+Can Fourier series describe even the simplest sensor responses? No: the response to a step (a Heaviside function) or to a pulse is \emph{not periodic}. We need a set of functions that can describe both periodic and non-periodic signals. We combine the oscillating part $\sin(\omega t) = \operatorname{Im}e^{i\omega t}$ with a decaying exponential $e^{-\sigma t}$, as in $y(t) = A_0e^{-\sigma t}\sin(\omega t)$. This gives a basis of functions $e^{-(\sigma + i\omega)t} = e^{-st}$ that depend on the complex variable $s = \sigma + i\omega$, called the \textbf{complex frequency}. The \textbf{Laplace transform} of a function $f(t)$ defined for $t \ge 0$ is
 \begin{equation}
 \boxed{F(s) = \int_0^{\infty}f(t)\,e^{-st}\,dt}
 \label{eq:laplace_transform_def}
 \end{equation}
-and it converts the input $x(t)$ and the output $y(t)$ into functions $X(s)$ and $Y(s)$. Its main advantage is that differentiation and integration in the time domain become multiplication and division in the Laplace domain, so the differential equations describing the sensor become algebraic equations, which are much easier to solve. Assuming $y(0) = y'(0) = 0$, the first- and second-order equations become
+and it turns the input $x(t)$ and the output $y(t)$ into functions $X(s)$ and $Y(s)$. Its main advantage is that differentiation and integration in the time domain become multiplication and division in the Laplace domain. So the differential equations of the sensor become algebraic equations, which are much easier to solve. With $y(0) = y'(0) = 0$, the first- and second-order equations become
 \begin{equation}
 BsY(s) + AY(s) = X(s), \qquad Cs^2Y(s) + BsY(s) + AY(s) = X(s).
 \label{eq:laplace_odes}
 \end{equation}
 
-The \textbf{impulse response} $h(t)$ is the output of an LTI sensor in response to an ideal unit impulse (a Dirac delta $\delta(t)$), with zero initial conditions. Knowing it, we can predict the output for any input, because the output is the \textbf{convolution} of the input with $h$:
+The \textbf{impulse response} $h(t)$ is the output of an LTI sensor when the input is an ideal unit impulse (a Dirac delta $\delta(t)$), with zero initial conditions. If we know it, we can predict the output for any input, because the output is the \textbf{convolution} of the input with $h$:
 \begin{equation}
 \boxed{y(t) = h(t) * x(t) = \int_0^t h(t - u)\,x(u)\,du}
 \label{eq:convolution}
 \end{equation}
-The \textbf{transfer function} $H(s)$ of an LTI sensor is the Laplace transform of its impulse response. Since convolution in time becomes multiplication in the Laplace domain, the transfer function is also the ratio between the transforms of output and input, with zero initial conditions:
+The \textbf{transfer function} $H(s)$ of an LTI sensor is the Laplace transform of its impulse response. Convolution in time becomes multiplication in the Laplace domain, so the transfer function is also the ratio between the transforms of output and input, with zero initial conditions:
 \begin{equation}
 \boxed{H(s) = \mathcal{L}\{h(t)\} = \frac{Y(s)}{X(s)}}
 \label{eq:transfer_function_definition}
 \end{equation}
-The impulse response and the transfer function are two equivalent descriptions of an LTI sensor, one in the time domain and one in the Laplace domain. $H(s)$ describes the dynamic behaviour of the sensor independently of the particular input signal, and it contains all the information needed to describe how the sensor responds to time-varying inputs: not only how much the output changes with the input (the gain), but also transients and delays. Once $H(s)$ is known and the input is specified, we compute $Y(s) = H(s)X(s)$ and use the inverse Laplace transform to recover $y(t)$. The transform pair we will need most is
+The impulse response and the transfer function are two equivalent descriptions of an LTI sensor, one in the time domain and one in the Laplace domain. $H(s)$ describes the dynamic behaviour of the sensor whatever the input signal is. It contains all the information about how the sensor responds to inputs that change in time: not only how much the output changes with the input (the gain), but also transients and delays. Once we know $H(s)$ and the input, we compute $Y(s) = H(s)X(s)$ and use the inverse Laplace transform to get $y(t)$. The transform pair we will use most is
 \begin{equation}
 \mathcal{L}\{e^{-at}\} = \frac{1}{s + a}.
 \label{eq:laplace_pair_exp}
@@ -1466,53 +1466,53 @@ The impulse response and the transfer function are two equivalent descriptions o
 \label{fig:first_order_transient_responses}
 \end{figure}
 
-A low-pass RC filter obeys $V_{\text{in}}(t) = RC\,\frac{dV_{\text{out}}(t)}{dt} + V_{\text{out}}(t)$, which for a sensor with gain $A$ we write as $Ax(t) = RC\,\frac{dy(t)}{dt} + y(t)$. In the Laplace domain this becomes $RCsY(s) + Y(s) = AX(s)$, i.e.\ $Y(s)(RCs + 1) = AX(s)$, and with the time constant $\tau = RC$ the transfer function is
+A low-pass RC filter follows $V_{\text{in}}(t) = RC\,\frac{dV_{\text{out}}(t)}{dt} + V_{\text{out}}(t)$. For a sensor with gain $A$ we write this as $Ax(t) = RC\,\frac{dy(t)}{dt} + y(t)$. In the Laplace domain it becomes $RCsY(s) + Y(s) = AX(s)$, i.e.\ $Y(s)(RCs + 1) = AX(s)$, and with the time constant $\tau = RC$ the transfer function is
 \begin{equation}
 \boxed{H(s) = \frac{Y(s)}{X(s)} = \frac{A}{1 + s\tau}}
 \label{eq:first_order_transfer_function}
 \end{equation}
-Since $\frac{A}{1 + s\tau} = \frac{A/\tau}{s + 1/\tau}$, the pair~\eqref{eq:laplace_pair_exp} gives immediately the \textbf{impulse response}
+Since $\frac{A}{1 + s\tau} = \frac{A/\tau}{s + 1/\tau}$, the pair~\eqref{eq:laplace_pair_exp} gives directly the \textbf{impulse response}
 \begin{equation}
 \boxed{h(t) = \frac{A}{\tau}e^{-t/\tau}}
 \label{eq:impulse_response_first_order}
 \end{equation}
-Now suppose that at $t = 0$ the input suddenly increases by $\Delta x$ and then remains constant: this is a \textbf{step input}, $x(t) = \Delta x\,u(t)$, where $u(t)$ is $0$ for $t < 0$ and $1$ for $t \ge 0$. Its Laplace transform is $X(s) = \Delta x/s$. We know both the transfer function and the input, so
+Now suppose that at $t = 0$ the input suddenly increases by $\Delta x$ and then stays constant. This is a \textbf{step input}, $x(t) = \Delta x\,u(t)$, where $u(t)$ is $0$ for $t < 0$ and $1$ for $t \ge 0$. Its Laplace transform is $X(s) = \Delta x/s$. We know both the transfer function and the input, so
 \begin{equation}
 Y(s) = H(s)X(s) = \frac{A}{1 + \tau s}\cdot\frac{\Delta x}{s} = \frac{A\Delta x}{s(1 + \tau s)}.
 \end{equation}
-We decompose the fraction into two simpler terms, $\frac{1}{s(1 + \tau s)} = \frac{1}{s} - \frac{1}{s + 1/\tau}$, so that $Y(s) = A\Delta x\left(\frac{1}{s} - \frac{1}{s + 1/\tau}\right)$. Applying the inverse transforms we obtain the \textbf{step response}
+We split the fraction into two simpler terms, $\frac{1}{s(1 + \tau s)} = \frac{1}{s} - \frac{1}{s + 1/\tau}$, so that $Y(s) = A\Delta x\left(\frac{1}{s} - \frac{1}{s + 1/\tau}\right)$. With the inverse transforms we get the \textbf{step response}
 \begin{equation}
 \boxed{y(t) = A\Delta x\left(1 - e^{-t/\tau}\right), \qquad t \ge 0}
 \label{eq:first_order_step_response}
 \end{equation}
-The inverse Laplace transform allows us to predict the time response of the sensor to a known stimulus (Figure~\ref{fig:first_order_transient_responses}). Note that the shape of a transient response alone does not identify the device (low-pass or high-pass filter): the response depends both on the input waveform and on the transfer function.
+The inverse Laplace transform lets us predict the time response of the sensor to a known stimulus (Figure~\ref{fig:first_order_transient_responses}). Note that the shape of a transient response alone does not tell us which device we have (low-pass or high-pass filter): the response depends both on the input waveform and on the transfer function.
 
-Often we have the opposite problem: we know the output and want to reconstruct the unknown input. If the transfer function is known we can invert it, $X(s) = Y(s)/H(s)$. For a first-order sensor with $H(s) = A/(1 + \tau s)$ this gives $X(s) = \frac{1 + \tau s}{A}Y(s)$, and in the time domain, with the appropriate initial conditions,
+Often we have the opposite problem: we know the output and we want to reconstruct the unknown input. If the transfer function is known we can invert it, $X(s) = Y(s)/H(s)$. For a first-order sensor with $H(s) = A/(1 + \tau s)$ this gives $X(s) = \frac{1 + \tau s}{A}Y(s)$, and in the time domain, with the right initial conditions,
 \begin{equation}
 \boxed{x(t) = \frac{1}{A}\left[y(t) + \tau\frac{dy(t)}{dt}\right]}
 \label{eq:input_reconstruction}
 \end{equation}
-This general result shows how a changing input can be reconstructed from the sensor output and its rate of change, not only for a known step input. Ignoring the dynamics and using the ideal zero-order relation $x = y/A$ can lead to large errors: in the Pt100 example worked out in Exercise~\ref{ex:recover_input}, reading the sensor $2\text{ s}$ after a temperature step with the ideal relation underestimates the change by about 37\%. Knowing the ideal transfer characteristic is not enough when the input changes rapidly: the dynamic response must be taken into account.
+This general result shows how we can reconstruct a changing input from the sensor output and its rate of change, not only for a known step input. If we ignore the dynamics and use the ideal zero-order relation $x = y/A$, we can make large errors. In the Pt100 example of Exercise~\ref{ex:recover_input}, reading the sensor $2\text{ s}$ after a temperature step with the ideal relation underestimates the change by about 37\%. When the input changes quickly, the ideal transfer characteristic is not enough: we must take the dynamic response into account.
 
 \subsection{A second-order example: the mass--spring--damper force sensor}
 \label{sec:second_order}
 
-Consider a force sensor in which an applied force $F(t)$ (the input) causes the displacement $x(t)$ (the response) of a mass $M$ connected to a spring of stiffness $k$. The mass provides inertia, while the spring produces a restoring force, so the sensor can oscillate when the force changes suddenly; a damping element with coefficient $d$ dissipates mechanical energy and reduces these oscillations, helping the sensor reach a stable response. The equation of motion is
+Consider a force sensor in which an applied force $F(t)$ (the input) moves a mass $M$ connected to a spring of stiffness $k$, with displacement $x(t)$ (the response). The mass gives inertia and the spring gives a restoring force, so the sensor can oscillate when the force changes suddenly. A damping element with coefficient $d$ dissipates mechanical energy and reduces these oscillations, so that the sensor reaches a stable response. The equation of motion is
 \begin{equation}
 \boxed{F(t) = M\frac{d^2x}{dt^2} + d\frac{dx}{dt} + kx(t)}
 \label{eq:mass_spring_damper_ode}
 \end{equation}
-Taking the Laplace transform with zero initial conditions, $F(s) = (Ms^2 + ds + k)X(s)$, so the transfer function, which describes how the force is converted into displacement, is
+Taking the Laplace transform with zero initial conditions gives $F(s) = (Ms^2 + ds + k)X(s)$. So the transfer function, which describes how the force becomes a displacement, is
 \begin{equation}
 \boxed{H(s) = \frac{X(s)}{F(s)} = \frac{1}{Ms^2 + ds + k}}
 \label{eq:second_order_tf}
 \end{equation}
-The response is predicted by the roots of the characteristic equation $Ms^2 + ds + k = 0$,
+The roots of the characteristic equation $Ms^2 + ds + k = 0$ predict the response:
 \begin{equation}
 \boxed{s_{1,2} = \frac{-d \pm \sqrt{d^2 - 4Mk}}{2M}}
 \label{eq:characteristic_roots_second_order}
 \end{equation}
-whose nature determines the behaviour (Figure~\ref{fig:second_order_dynamics}). If $d^2 < 4Mk$ the roots are complex conjugate and the system is \textbf{underdamped}: the response oscillates with decaying amplitude before settling. If $d^2 = 4Mk$ there is a repeated negative real root and the system is \textbf{critically damped}: this is the fastest non-oscillatory response, reaching equilibrium rapidly without oscillations. If $d^2 > 4Mk$ there are two distinct negative real roots and the system is \textbf{overdamped}: it reaches equilibrium without oscillations, but more slowly than in the critical case.
+The type of roots decides the behaviour (Figure~\ref{fig:second_order_dynamics}). If $d^2 < 4Mk$ the roots are complex conjugate and the system is \textbf{underdamped}: the response oscillates with decreasing amplitude before it settles. If $d^2 = 4Mk$ there is one repeated negative real root and the system is \textbf{critically damped}: this is the fastest response without oscillations, and it reaches equilibrium quickly. If $d^2 > 4Mk$ there are two different negative real roots and the system is \textbf{overdamped}: it reaches equilibrium without oscillations, but more slowly than in the critical case.
 
 \begin{figure}[!htbp]
 \centering
@@ -1521,21 +1521,21 @@ whose nature determines the behaviour (Figure~\ref{fig:second_order_dynamics}). 
 \label{fig:second_order_dynamics}
 \end{figure}
 
-Can we determine the applied force from the measured displacement? At static equilibrium the force is balanced by the spring, $F = kx$. During a transient, however, inertia and damping also contribute, and the force must be reconstructed from displacement, velocity and acceleration, $F(t) = Mx''(t) + dx'(t) + kx(t)$. Suppose $M = 0.10\text{ kg}$, $d = 1.0\text{ N}\,\text{s/m}$, $k = 100\text{ N/m}$, and that at a given instant $x = 0.002\text{ m}$, $x' = 0.020\text{ m/s}$ and $x'' = 0.50\text{ m/s}^2$. Then
+Can we find the applied force from the measured displacement? At static equilibrium the spring balances the force, $F = kx$. During a transient, however, inertia and damping also contribute, and we must reconstruct the force from displacement, velocity and acceleration, $F(t) = Mx''(t) + dx'(t) + kx(t)$. Suppose $M = 0.10\text{ kg}$, $d = 1.0\text{ N}\,\text{s/m}$, $k = 100\text{ N/m}$, and that at a given instant $x = 0.002\text{ m}$, $x' = 0.020\text{ m/s}$ and $x'' = 0.50\text{ m/s}^2$. Then
 \begin{equation*}
 F = 0.10 \times 0.50 + 1.0 \times 0.020 + 100 \times 0.002 = 0.27\text{ N},
 \end{equation*}
-whereas the static, zero-order approximation would give $F_{\text{static}} = kx = 0.20\text{ N}$, underestimating the force by $0.07\text{ N}$. (The static estimate does not always underestimate the force: it depends on the signs of velocity and acceleration.)
+while the static, zero-order approximation would give $F_{\text{static}} = kx = 0.20\text{ N}$, which underestimates the force by $0.07\text{ N}$. (The static estimate does not always underestimate the force: it depends on the signs of velocity and acceleration.)
 
 \section{Frequency Response and Time Constant}
 \label{sec:frequency_response}
 
-The \textbf{frequency response} is the transfer function evaluated for sinusoidal signals of frequency $f$, i.e.\ at $s = i\omega = i2\pi f$:
+The \textbf{frequency response} is the transfer function evaluated for sinusoidal signals of frequency $f$, that is, at $s = i\omega = i2\pi f$:
 \begin{equation}
 \boxed{H(i\omega) = H(s)\big|_{s = i\omega}}
 \label{eq:freq_resp_sub}
 \end{equation}
-For an LTI sensor it is characterised by two quantities. The \textbf{gain} (amplitude response) $|H(i2\pi f)| = |Y(i2\pi f)|/|X(i2\pi f)|$ is the magnitude of the frequency response: how much the sensor amplifies or attenuates each frequency component. The \textbf{phase response} $\phi(f) = \arg H(i2\pi f) = \arctan\frac{\operatorname{Im}H}{\operatorname{Re}H}$ tells how much the output is shifted in phase relative to the input.
+For an LTI sensor two quantities describe it. The \textbf{gain} (amplitude response) $|H(i2\pi f)| = |Y(i2\pi f)|/|X(i2\pi f)|$ is the magnitude of the frequency response: it says how much the sensor amplifies or attenuates each frequency component. The \textbf{phase response} $\phi(f) = \arg H(i2\pi f) = \arctan\frac{\operatorname{Im}H}{\operatorname{Re}H}$ says how much the output is shifted in phase with respect to the input.
 
 For a first-order low-pass sensor with unit gain, $H(s) = 1/(1 + s\tau)$, so
 \begin{equation}
@@ -1550,14 +1550,14 @@ and, since $\omega = 2\pi f$,
 
 \subsection{Cut-off frequency}
 
-The \textbf{cut-off frequency} $f_c$ is conventionally defined as the frequency at which the amplitude response falls by $3\text{ dB}$ relative to its passband value:
+By convention, the \textbf{cut-off frequency} $f_c$ is the frequency at which the amplitude response falls by $3\text{ dB}$ with respect to its passband value:
 \begin{equation}
 \boxed{\frac{|H(f_c)|}{|H|_{\text{passband}}} = \frac{1}{\sqrt{2}} \approx 0.7}
 \label{eq:cutoff_magnitude}
 \end{equation}
-Depending on the sensor we may identify an \textbf{upper cut-off frequency} $f_H$, above which high-frequency components are increasingly attenuated, and a \textbf{lower cut-off frequency} $f_L$, below which low-frequency components are increasingly attenuated.
+Depending on the sensor, there can be an \textbf{upper cut-off frequency} $f_H$, above which high-frequency components are more and more attenuated, and a \textbf{lower cut-off frequency} $f_L$, below which low-frequency components are more and more attenuated.
 
-Why 3 dB? Power and intensity are proportional to the square of the amplitude, $P \propto A^2$, and a power ratio is expressed in decibels as $10\log_{10}(P_{\text{out}}/P_0)$. Let $P_0$ be the reference power in the passband and $H_0$ the corresponding amplitude gain. The cut-off frequency is defined as the frequency at which the output power is half of the reference power, $P(f_c)/P_0 = 0.5$. Since $P(f_c)/P_0 = (|H(f_c)|/H_0)^2$, half power corresponds to an amplitude ratio $|H(f_c)|/H_0 = 1/\sqrt{2} \approx 0.7$, and
+Why 3 dB? Power and intensity are proportional to the square of the amplitude, $P \propto A^2$, and we express a power ratio in decibels as $10\log_{10}(P_{\text{out}}/P_0)$. Let $P_0$ be the reference power in the passband and $H_0$ the corresponding amplitude gain. The cut-off frequency is the frequency at which the output power is half of the reference power, $P(f_c)/P_0 = 0.5$. Since $P(f_c)/P_0 = (|H(f_c)|/H_0)^2$, half power corresponds to an amplitude ratio $|H(f_c)|/H_0 = 1/\sqrt{2} \approx 0.7$, and
 \begin{equation}
 \boxed{10\log_{10}\frac{1}{2} = 20\log_{10}\frac{1}{\sqrt{2}} \approx -3.01\text{ dB}}
 \label{eq:minus_3db_derivation}
@@ -1566,38 +1566,38 @@ At the cut-off, the power is 50\% and the amplitude 71\% of the passband values.
 
 \subsection{Time constant and cut-off frequency}
 
-The dynamic response can also be described in the time domain. For a first-order low-pass sensor, with zero initial output and a constant input step, the response is
+We can also describe the dynamic response in the time domain. For a first-order low-pass sensor, with zero initial output and a constant input step, the response is
 \begin{equation}
 \boxed{y(t) = y_\infty\left(1 - e^{-t/\tau}\right)}
 \label{eq:step_response_yinf}
 \end{equation}
-and the time constant $\tau$ characterises how quickly the sensor approaches its steady state: at $t = \tau$ the output is at $1 - e^{-1} \approx 63.2\%$ of $y_\infty$, at $t = 2\tau$ at $86.5\%$, at $t = 3\tau$ at $95.0\%$, and it reaches $90.0\%$ at $t \approx 2.3\tau$. The time constant describes the response to a sudden input change, while the frequency response describes how the sensor attenuates and phase-shifts different frequency components. For a first-order low-pass sensor the two are connected through the upper cut-off frequency:
+The time constant $\tau$ tells us how quickly the sensor approaches its steady state. At $t = \tau$ the output is at $1 - e^{-1} \approx 63.2\%$ of $y_\infty$; at $t = 2\tau$ at $86.5\%$; at $t = 3\tau$ at $95.0\%$; and it reaches $90.0\%$ at $t \approx 2.3\tau$. The time constant describes the response to a sudden input change, while the frequency response describes how the sensor attenuates and shifts in phase the different frequency components. For a first-order low-pass sensor the upper cut-off frequency connects the two:
 \begin{equation}
 \boxed{f_c = \frac{1}{2\pi\tau} \approx \frac{0.159}{\tau}}
 \label{eq:cutoff_tau}
 \end{equation}
-A smaller time constant therefore means a higher cut-off frequency and a faster sensor.
+So a smaller time constant means a higher cut-off frequency and a faster sensor.
 
 \subsection{How the frequency response shapes the output}
 \label{sec:dynamic_error}
 
-A time-varying signal can be decomposed into frequency components. When a sensor has a limited frequency response, different components are attenuated and phase-shifted by different amounts, so the output may not reproduce the input waveform faithfully. Consider a sudden step in the stimulus. An \emph{ideal} response follows the input instantaneously. A \emph{low-pass} response attenuates the high frequencies and produces a gradual rise. A \emph{high-pass} response attenuates the low frequencies: the output responds to the change but then returns towards zero. A \emph{band-pass} response attenuates both, giving a transient that eventually returns towards zero.
+We can split a time-varying signal into frequency components. When a sensor has a limited frequency response, it attenuates and shifts in phase the different components by different amounts, so the output may not reproduce the input waveform faithfully. Take a sudden step in the stimulus. An \emph{ideal} response follows the input instantly. A \emph{low-pass} response attenuates the high frequencies and gives a gradual rise. A \emph{high-pass} response attenuates the low frequencies: the output reacts to the change but then goes back towards zero. A \emph{band-pass} response attenuates both, and gives a transient that finally goes back towards zero.
 
-Many sensors are the rate-limiting element of a measurement system. A sudden change in the QUM may require a settling time before a stable reading is obtained, and if the instrument is read too early we get a \emph{dynamic measurement error}, caused by the finite response of the system, which has nothing to do with a static calibration error. The transfer function describes how the sensor responds to time-varying inputs, and accounting for this behaviour is essential to reconstruct rapidly changing stimuli.
+In many measurement systems the sensor is the slowest element. After a sudden change in the QUM we may need to wait a settling time before we get a stable reading. If we read the instrument too early, we get a \emph{dynamic measurement error}. This error comes from the finite response of the system and has nothing to do with a static calibration error. The transfer function describes how the sensor responds to time-varying inputs, and we must take this behaviour into account to reconstruct stimuli that change quickly.
 
 \section{Sensor Characteristics and Specifications}
 \label{sec:sensor_characteristics}
 
-Beyond the transfer function, several characteristics are needed to describe the performance, operating limits and measurement quality of a sensor: its input/output range and full scale; threshold, saturation and dead band; sensitivity and resolution; repeatability and reliability; inaccuracy; hysteresis; and noise.
+Besides the transfer function, we need several other characteristics to describe the performance, the operating limits and the measurement quality of a sensor: its input/output range and full scale; threshold, saturation and dead band; sensitivity and resolution; repeatability and reliability; inaccuracy; hysteresis; and noise.
 
 \subsection{Range, span and full scale}
 
-The \textbf{input range} is the interval of stimulus values, $x_{\min} \le x \le x_{\max}$, over which a sensor can operate within its specified performance limits (Figure~\ref{fig:range_span_fso}). The \textbf{input span} is the difference between the maximum and minimum inputs, the \textbf{full-scale input} is the upper limit of the specified range (terminology varies between manufacturers), and the \textbf{full-scale output} (FSO) is the difference between the outputs corresponding to the maximum and minimum inputs:
+The \textbf{input range} is the interval of stimulus values, $x_{\min} \le x \le x_{\max}$, in which a sensor can work within its specified performance limits (Figure~\ref{fig:range_span_fso}). The \textbf{input span} is the difference between the maximum and minimum inputs. The \textbf{full-scale input} is the upper limit of the specified range (the terms vary between manufacturers). The \textbf{full-scale output} (FSO) is the difference between the outputs that correspond to the maximum and minimum inputs:
 \begin{equation}
 \boxed{\text{Input span} = x_{\max} - x_{\min}, \qquad \text{FSO} = y(x_{\max}) - y(x_{\min})}
 \label{eq:fso_def}
 \end{equation}
-The operating range defines which inputs can be measured, while span and FSO describe the extent of the input and output intervals.
+The operating range says which inputs we can measure, while span and FSO describe how wide the input and output intervals are.
 
 \begin{figure}[!htbp]
 \centering
@@ -1606,7 +1606,7 @@ The operating range defines which inputs can be measured, while span and FSO des
 \label{fig:range_span_fso}
 \end{figure}
 
-For sensors working over a very wide range, spanning several orders of magnitude, the full-scale input range can be characterised by the ratio $P_{\max}/P_{\min}$ expressed in decibels, the \textbf{dynamic range}. A photodetector measuring optical powers from $1\text{ nW}$ to $1\text{ mW}$, for example, has
+For sensors that work over a very wide range, over several orders of magnitude, we can describe the full-scale input range with the ratio $P_{\max}/P_{\min}$ in decibels: the \textbf{dynamic range}. For example, a photodetector that measures optical powers from $1\text{ nW}$ to $1\text{ mW}$ has
 \begin{equation}
 \boxed{\text{DR} = 10\log_{10}\frac{P_{\max}}{P_{\min}}} = 10\log_{10}\frac{10^{-3}}{10^{-9}} = 60\text{ dB}.
 \label{eq:dynamic_range_db_calc}
@@ -1614,43 +1614,45 @@ For sensors working over a very wide range, spanning several orders of magnitude
 
 \subsection{Threshold, saturation and dead band}
 
-A sensor cannot necessarily provide useful information for every input value (Figure~\ref{fig:saturation_and_deadband}). The \textbf{threshold} is the minimum input level, or change, needed to produce a specified detectable response. \textbf{Saturation} is the condition in which increasing the input no longer produces the expected increase in output. A \textbf{dead band} is an interval of input values over which the output remains essentially unchanged. For a sensor with a low-input threshold and high-input saturation, the useful operating region lies between these two limits: for the measurement to be meaningful, the sensor must produce a detectable response without reaching saturation. Saturation is very typical of imaging sensors: we increase the excitation power, but the recorded signal no longer increases. This is not a problem of the sensor, it means we are not operating in the right range, and usually we simply have to decrease the laser power. A dead band is rarer, but it can occur in an imaging system, for instance when a wavelength filter cuts some wavelengths: whatever we send within that range, the sensor does not respond.
+A sensor does not always give useful information for every input value (Figure~\ref{fig:saturation_and_deadband}). The \textbf{threshold} is the minimum input level, or change, needed to produce a specified detectable response. \textbf{Saturation} is the condition in which a larger input no longer gives the expected larger output. A \textbf{dead band} is an interval of input values in which the output stays essentially the same. For a sensor with a threshold at low input and saturation at high input, the useful operating region is between these two limits: for a meaningful measurement, the sensor must give a detectable response without reaching saturation.
+
+Saturation is very common in imaging sensors: we increase the excitation power, but the recorded signal does not increase any more. This is not a problem of the sensor. It means that we are not working in the right range, and usually we just have to lower the laser power. A dead band is rarer, but it can happen in an imaging system, for example when a wavelength filter cuts some wavelengths: whatever we send in that range, the sensor does not respond.
 
 \begin{figure}[!htbp]
 \centering
 \includegraphics[page=44, width=0.6\linewidth, keepaspectratio]{\pdf}
-\caption{Threshold and saturation delimit the responsive region of a sensor (top); a dead band is an interval in which the output does not change (bottom).}
+\caption{Threshold and saturation limit the responsive region of a sensor (top); a dead band is an interval in which the output does not change (bottom).}
 \label{fig:saturation_and_deadband}
 \end{figure}
 
 \subsection{Sensitivity and resolution}
 \label{sec:resolution}
 
-These two properties are often confused, but they are different (Figure~\ref{fig:sensitivity_vs_resolution}). \textbf{Sensitivity} describes how strongly the output changes in response to a change of the input; for a static characteristic $y = f(x)$ it is $S(x) = dy/dx$ (Equation~\eqref{eq:sensitivity_definition}). Only for a sensor with a linear response, $y = A + Bx$, in steady state, is the sensitivity constant over the input range, $S = B$. \textbf{Resolution} is the smallest change in the input that can be distinguished, given the smallest output increment $\Delta y_{\text{LSB}}$ (the least significant bit):
+People often confuse these two properties, but they are different (Figure~\ref{fig:sensitivity_vs_resolution}). \textbf{Sensitivity} describes how strongly the output changes when the input changes. For a static characteristic $y = f(x)$ it is $S(x) = dy/dx$ (Equation~\eqref{eq:sensitivity_definition}). The sensitivity is constant over the input range, $S = B$, only for a sensor with a linear response, $y = A + Bx$, in steady state. \textbf{Resolution} is the smallest change in the input that we can distinguish, given the smallest output step $\Delta y_{\text{LSB}}$ (the least significant bit):
 \begin{equation}
 \boxed{\Delta x_{\text{res}} \sim \frac{\Delta y_{\text{LSB}}}{S}}
 \label{eq:resolution_lsb_formula}
 \end{equation}
-The actual resolution may be worse, because of noise and other limitations. Sensitivity, then, says how strongly the output changes with the input, resolution says what is the smallest input change we can distinguish, and a highly sensitive sensor does not necessarily have a high resolution. In the real world every sensor has some imperfection, and its real transfer function may be neither linear nor monotonic.
+The real resolution can be worse, because of noise and other limits. To sum up: sensitivity says how strongly the output changes with the input; resolution says what is the smallest input change we can distinguish; and a very sensitive sensor does not necessarily have a high resolution. In the real world every sensor has some imperfection, and its real transfer function may be neither linear nor monotonic.
 
 \begin{figure}[!htbp]
 \centering
 \includegraphics[page=45, width=\linewidth, keepaspectratio]{\pdf}
-\caption{Sensitivity (the slope $S = \Delta y/\Delta x$ of the transfer function, left) versus finite resolution (the input step $\Delta x_{\text{res}} = \Delta y_{\text{LSB}}/S$ corresponding to one output quantisation step, right).}
+\caption{Sensitivity (the slope $S = \Delta y/\Delta x$ of the transfer function, left) versus finite resolution (the input step $\Delta x_{\text{res}} = \Delta y_{\text{LSB}}/S$ that corresponds to one output quantisation step, right).}
 \label{fig:sensitivity_vs_resolution}
 \end{figure}
 
-For example, a temperature sensor with $S = 10\text{ mV}/^\circ\text{C}$ read with $\Delta y_{\text{LSB}} = 1\text{ mV}$ has $\Delta x_{\text{LSB}} = 1\text{ mV}/(10\text{ mV}/^\circ\text{C}) = 0.1\;^\circ\text{C}$: a temperature change of $0.1\;^\circ\text{C}$ produces an output change of one digital step. This is the nominal input-equivalent quantisation step, not necessarily the actual resolution, since noise may make the smallest reliably distinguishable change larger.
+For example, a temperature sensor with $S = 10\text{ mV}/^\circ\text{C}$ read with $\Delta y_{\text{LSB}} = 1\text{ mV}$ has $\Delta x_{\text{LSB}} = 1\text{ mV}/(10\text{ mV}/^\circ\text{C}) = 0.1\;^\circ\text{C}$: a temperature change of $0.1\;^\circ\text{C}$ gives an output change of one digital step. This is the nominal quantisation step referred to the input. It is not always the real resolution, because noise can make the smallest change we can reliably distinguish larger.
 
 \subsection{Resolution and measurement uncertainty}
 \label{sec:resolution_uncertainty}
 
-How does a finite resolution contribute to the uncertainty? A digital sensor reports values in discrete steps, so even without noise the displayed value may differ slightly from the value before quantisation. If the instrument rounds to the nearest step, the quantisation error $e_q$ is bounded by half the resolution,
+How does a finite resolution add to the uncertainty? A digital sensor gives values in discrete steps, so even without noise the displayed value can be slightly different from the value before quantisation. If the instrument rounds to the nearest step, the quantisation error $e_q$ is at most half the resolution,
 \begin{equation}
 -\frac{\Delta x_{\text{res}}}{2} \le e_q \le +\frac{\Delta x_{\text{res}}}{2},
 \label{eq:quantization_bounds}
 \end{equation}
-so the maximum absolute rounding error is $\pm\Delta x_{\text{res}}/2$. We assume that the error is uniformly (rectangularly) distributed in this interval, and take as standard uncertainty due to resolution the standard deviation of this uniform distribution:
+so the maximum absolute rounding error is $\pm\Delta x_{\text{res}}/2$. We assume that the error is uniformly (rectangularly) distributed in this interval. As the standard uncertainty due to resolution we take the standard deviation of this uniform distribution:
 \begin{equation}
 \boxed{u_{\text{res}} = \frac{\Delta x_{\text{res}}}{\sqrt{12}} = \frac{\Delta y_{\text{LSB}}}{S\sqrt{12}}}
 \label{eq:standard_uncertainty_resolution_sqrt12}
@@ -1660,25 +1662,29 @@ Why $\sqrt{12}$? For a continuous random variable with mean $\mu$ and probabilit
 \sigma_e^2 = \frac{1}{\Delta x}\int_{-\Delta x/2}^{\Delta x/2}e^2\,de = \frac{1}{\Delta x}\left[\frac{e^3}{3}\right]_{-\Delta x/2}^{\Delta x/2} = \frac{\Delta x^2}{12},
 \label{eq:variance_uniform_proof}
 \end{equation}
-and the standard uncertainty is its square root, $u_{\text{res}} = \sigma_e = \Delta x_{\text{res}}/\sqrt{12}$. Keep in mind that instrument resolution is not the same as measurement uncertainty: resolution is one contribution to the uncertainty budget, together with noise, calibration uncertainty and other effects.
+and the standard uncertainty is its square root, $u_{\text{res}} = \sigma_e = \Delta x_{\text{res}}/\sqrt{12}$. Keep in mind that the resolution of an instrument is not the same as the measurement uncertainty. Resolution is only one contribution to the uncertainty budget, together with noise, calibration uncertainty and other effects.
 
 \subsection{Repeatability and reliability}
 
-\textbf{Repeatability} is the ability of a sensor to produce closely agreeing results when the same input is measured repeatedly under the same specified conditions: it describes consistency. \textbf{Reliability} is the ability of a sensor to keep performing its intended function without failure over a period of time and under specified operating conditions (it depends on the environment); it is often given as the \textbf{mean time between failures} (MTBF), which indicates statistically for how long the sensor works consistently. Good repeatability does not guarantee reliability: the sensor might still fail after prolonged operation or repeated thermal cycles. A typical example is an imaging experiment repeated in summer, when the room temperature changes a lot: the sensor may not respond as it did in winter, and the results are no longer reproducible. This is why microscopes are usually kept in temperature-controlled rooms, and why the stability of the sensor matters in very long acquisitions, such as super-resolution experiments lasting hours.
+\textbf{Repeatability} is the ability of a sensor to give very similar results when we measure the same input many times under the same specified conditions: it describes consistency. \textbf{Reliability} is the ability of a sensor to keep doing its job without failing over a period of time and under specified operating conditions (so it depends on the environment). It is often given as the \textbf{mean time between failures} (MTBF), which tells us statistically for how long the sensor works consistently. Good repeatability does not guarantee reliability: the sensor might still fail after long operation or after many thermal cycles. A typical example is an imaging experiment repeated in summer, when the room temperature changes a lot. The sensor may not respond as it did in winter, and the results are no longer reproducible. This is why microscopes are usually kept in temperature-controlled rooms, and why the stability of the sensor matters in very long acquisitions, such as super-resolution experiments that last hours.
 
 \subsection{Inaccuracy}
 \label{sec:inaccuracy}
 
-A very important characteristic of a sensor is its accuracy, which really means its \textbf{inaccuracy} (Figure~\ref{fig:sensor_inaccuracy_envelope}). The inaccuracy $\delta$ is measured as the highest deviation of the value represented by the sensor from the ideal or true value of the stimulus at its input. In other words, it is the discrepancy between the input value computed from the calibration curve and the actual input value, i.e.\ between the actual transfer function and the calibration curve. If we repeat the experiment over and over and every time observe an error of exactly $\delta$ over a certain span, we may say that the sensor has a \emph{systematic} inaccuracy $\delta$ over that span. The band $\Delta$ around the curve represents the manufacturing permissive limits. Inaccuracy can be quantified in several ways; for a thermistor measuring a temperature as a voltage, for instance: in terms of the measured value (e.g.\ $0.1\;^\circ\text{C}$), in absolute terms on the output signal (e.g.\ $0.1\text{ V}$), in relative terms on the full input scale (e.g.\ 1\% of $10\text{ V}$), or in relative terms on the input signal (e.g.\ 1\% of $S$).
+A very important characteristic of a sensor is its accuracy, which in practice means its \textbf{inaccuracy} (Figure~\ref{fig:sensor_inaccuracy_envelope}). The inaccuracy $\delta$ is the largest deviation between the value given by the sensor and the ideal or true value of the stimulus at its input. In other words, it is the difference between the input value computed from the calibration curve and the real input value, that is, between the real transfer function and the calibration curve. If we repeat the experiment again and again and every time we see an error of exactly $\delta$ over a certain span, we can say that the sensor has a \emph{systematic} inaccuracy $\delta$ over that span. The band $\Delta$ around the curve is the manufacturing tolerance (the permissive limits).
+
+We can express inaccuracy in several ways. For a thermistor that measures a temperature as a voltage, for example, we can give it as the measured value (e.g.\ $0.1\;^\circ\text{C}$), in absolute terms on the output signal (e.g.\ $0.1\text{ V}$), in relative terms on the full input scale (e.g.\ 1\% of $10\text{ V}$), or in relative terms on the input signal (e.g.\ 1\% of $S$).
 
 \begin{figure}[h]
 \centering
 \includegraphics[page=46, width=0.5\linewidth, keepaspectratio]{\pdf}
-\caption{Inaccuracy $\delta$ between the actual transfer function and the calibration curve, and manufacturing permissive limits $\pm\Delta$ (from Fraden).}
+\caption{Inaccuracy $\delta$ between the real transfer function and the calibration curve, and manufacturing permissive limits $\pm\Delta$ (from Fraden).}
 \label{fig:sensor_inaccuracy_envelope}
 \end{figure}
 
-The permissive limits exist partly because manufacturers usually do not calibrate every single sensor: relying on a very reproducible production, they calibrate a sample and derive the tolerance from it. Can we improve the inaccuracy of a sensor, then? Yes: instead of relying only on the nominal characteristics and tolerances declared by the manufacturer, we can calibrate each sensor individually under well-defined conditions, possibly repeating the calibration from day to day. With an \emph{individual calibration} we determine the actual input--output relationship using known references, and with a \emph{calibration correction} we use this curve to correct systematic deviations and obtain a more accurate estimate of the input. Does calibration eliminate the uncertainty, then? No. Even after calibration the result remains affected by the uncertainty of the calibration procedure, of the reference standards and of other sensor limitations, $u_{\text{cal}}$. The different contributions should not simply be added: if they are uncorrelated, the final uncertainty of the measurement is
+The permissive limits exist partly because manufacturers usually do not calibrate every single sensor. Their production is very reproducible, so they calibrate a sample and take the tolerance from it. Can we then improve the inaccuracy of a sensor? Yes. Instead of trusting only the nominal characteristics and tolerances given by the manufacturer, we can calibrate each sensor individually under well-defined conditions, and maybe repeat the calibration every day. With an \emph{individual calibration} we find the real input--output relationship using known references. With a \emph{calibration correction} we use this curve to correct systematic deviations and get a more accurate estimate of the input.
+
+Does calibration remove the uncertainty, then? No. Even after calibration, the result still has the uncertainty of the calibration procedure, of the reference standards and of other sensor limits, $u_{\text{cal}}$. We should not simply add the different contributions. If they are uncorrelated, the final uncertainty of the measurement is
 \begin{equation}
 \boxed{u_c = \sqrt{u_{\text{res}}^2 + u_{\text{cal}}^2 + u_A^2 + \dots}}
 \label{eq:combined_uncertainty_quadrature}
@@ -1687,16 +1693,16 @@ We will come back to this way of combining uncertainties in Chapter~\ref{ch:erro
 
 \subsection{Hysteresis}
 
-The response of a sensor can also depend on the direction from which the input is approached. It happens, for instance, with Hall-effect sensors. \textbf{Hysteresis} occurs when a sensor gives different outputs for the same input, depending on whether the input is reached from increasing or from decreasing values (Figure~\ref{fig:sensor_hysteresis_loop}). Consider, for instance, a displacement sensor with sensitivity $S = 10\text{ mV/mm}$ that, at $x = 10\text{ mm}$, gives $V_\uparrow = 100\text{ mV}$ for increasing displacement and $V_\downarrow = 120\text{ mV}$ for decreasing displacement. The hysteresis deviation in the output is $|V_\uparrow - V_\downarrow| = 20\text{ mV}$, which corresponds to an equivalent input displacement $\Delta x_{\text{hyst}} = \Delta V_{\text{hyst}}/S = 20\text{ mV}/(10\text{ mV/mm}) = 2\text{ mm}$: the same physical displacement gives two readings separated by the equivalent of $2\text{ mm}$. In such cases we may need two calibration curves, one for each direction.
+The response of a sensor can also depend on the direction from which we reach the input value. This happens, for example, with Hall-effect sensors. We have \textbf{hysteresis} when a sensor gives different outputs for the same input, depending on whether we reach that input from smaller or from larger values (Figure~\ref{fig:sensor_hysteresis_loop}). Take a displacement sensor with sensitivity $S = 10\text{ mV/mm}$. At $x = 10\text{ mm}$ it gives $V_\uparrow = 100\text{ mV}$ when the displacement increases and $V_\downarrow = 120\text{ mV}$ when it decreases. The hysteresis deviation in the output is $|V_\uparrow - V_\downarrow| = 20\text{ mV}$, which corresponds to an equivalent input displacement $\Delta x_{\text{hyst}} = \Delta V_{\text{hyst}}/S = 20\text{ mV}/(10\text{ mV/mm}) = 2\text{ mm}$. So the same physical displacement gives two readings that differ by the equivalent of $2\text{ mm}$. In such cases we may need two calibration curves, one for each direction.
 
 \begin{figure}[h]
 \centering
 \includegraphics[page=47, width=0.5\linewidth, keepaspectratio]{\pdf}
-\caption{Hysteresis loop: the output differs depending on whether the stimulus is increasing or decreasing (from Fraden).}
+\caption{Hysteresis loop: the output is different depending on whether the stimulus increases or decreases (from Fraden).}
 \label{fig:sensor_hysteresis_loop}
 \end{figure}
 
-The last characteristic in the list, \textbf{noise}, is postponed to the part of the course on imaging and positioning sensors, where we discuss it for CMOS cameras (Section~\ref{sec:cmos_characterization}).
+The last characteristic in the list, \textbf{noise}, is treated later, in the part of the course on imaging and positioning sensors, where we discuss it for CMOS cameras (Section~\ref{sec:cmos_characterization}).
 
 % =============================================================================
 % CHAPTER 4: MEASUREMENT ERRORS, UNCERTAINTY AND STATISTICS
