@@ -29,67 +29,71 @@
 \chapter{Metrology and SI Units}
 \label{ch:metrology}
 
-Metrology is the science of measurement. Looking at something through an instrument is not, by itself, a measurement: an observation acquires a quantitative meaning only when it is expressed through shared units, compared with recognised standards and accompanied by an estimate of its uncertainty. Whether we record the fluorescence of a cell under the microscope or the current flowing through a membrane channel, metrology is the common framework that lets measurements made in different laboratories be reproduced, compared and trusted.
+Metrology is the science of measurement. Looking at something through an instrument is not yet a measurement. An observation gets a quantitative meaning only when we express it with shared units, compare it with recognised standards and give an estimate of its uncertainty. This is true whether we record the fluorescence of a cell under the microscope or the current through a membrane channel. Metrology is the common framework that allows different laboratories to reproduce, compare and trust each other's measurements.
 
-\section{Physical Quantities and Measurement}
+\section{What Is a Measurement?}
 \label{sec:physical_quantities}
 
-A \textbf{physical quantity} is a property of a material body, of a system or of a physical phenomenon that can be characterised through the quantitative evaluation of one or more of its features. Some quantities are directly accessible, like the length of a cell or the temperature of an incubator; others belong to objects that cannot be observed directly, such as quarks, and are studied indirectly through the effects they produce on their surroundings.
+A \textbf{physical quantity} is a property of a body, of a system or of a physical phenomenon that we can describe by evaluating one or more of its features in a quantitative way. Some quantities are directly accessible, like the length of a cell or the temperature of an incubator. Others belong to objects that we cannot observe directly, such as quarks: we study them indirectly, through the effects they produce on their surroundings.
 
-When we plan a measurement we have to keep three things separate. The \textbf{target quantity} (the \textbf{measurand}) is the quantity we intend to measure, and answers the question \emph{``What do I want to know?''}. The \textbf{measurement} is the experimental process that produces information about the measurand, and answers \emph{``How do I determine it?''}. Finally, the \textbf{result} is the value we attribute to the measurand at the end of the process (Figure~\ref{fig:metrology_chain}).
+When we plan a measurement we must keep three things separate. The \textbf{target quantity} (or \textbf{measurand}) is the quantity we want to measure; it answers the question \emph{``What do I want to know?''}. The \textbf{measurement} is the experimental process that gives us information about the measurand; it answers \emph{``How do I determine it?''}. The \textbf{result} is the value we assign to the measurand at the end of the process (Figure~\ref{fig:metrology_chain}).
 
 \begin{figure}[h]
 \centering
 \includegraphics[page=1, width=0.7\linewidth, keepaspectratio]{\pdf}
-\caption{From the quantity of interest to the measurement result: the target quantity is measured by an instrument or system, which returns a value with its unit and uncertainty.}
+\caption{From the quantity of interest to the measurement result: an instrument or system measures the target quantity and returns a value with its unit and uncertainty.}
 \label{fig:metrology_chain}
 \end{figure}
 
-A measurement result is never a bare number. To be interpretable it must always contain three elements:
+A measurement result is never just a number. To be meaningful, it must always contain three elements:
 \begin{equation}
 \boxed{\text{Result} = \text{numerical value} + \text{unit} + \text{uncertainty}}
 \label{eq:measurement_result_triad}
 \end{equation}
-Saying that ``the concentration is $250$'' tells us nothing until we specify the unit (e.g.\ $\text{nM}$) and how uncertain that value is.
+If we say ``the concentration is $250$'', we say nothing useful until we give the unit (e.g.\ $\text{nM}$) and how uncertain that value is.
 
-A quantity can be obtained by \textbf{direct measurement}, when it is compared directly with a reference of the same kind (a length with a ruler, a mass with calibrated weights), or by \textbf{indirect measurement}, when it cannot be accessed directly and is reconstructed from other measured quantities through a physical or mathematical relation.
+We can obtain a quantity in two ways. In a \textbf{direct measurement} we compare it directly with a reference of the same kind: a length with a ruler, a mass with calibrated weights. In an \textbf{indirect measurement} we cannot access the quantity directly, so we reconstruct it from other measured quantities through a physical or mathematical relation.
 
 \subsection*{An example of indirect measurement: intracellular calcium}
 
-A typical indirect measurement in biology is the concentration of free calcium, $[\text{Ca}^{2+}]$, inside a neuron (Figure~\ref{fig:calcium_measurement}). Calcium is not detected directly: we load the cell with a fluorescent indicator that is sensitive to calcium. During neuronal activity $\text{Ca}^{2+}$ enters the cell and binds to the indicator, which changes its fluorescence intensity. The microscope collects this light and the camera records the photons as pixel values; through a calibration, the optical signal is finally converted into calcium dynamics, for instance an estimated concentration of $250\text{ nM}$.
+A typical indirect measurement in biology is the concentration of free calcium, $[\text{Ca}^{2+}]$, inside a neuron (Figure~\ref{fig:calcium_measurement}). We do not detect calcium directly. Instead, we load the cell with a fluorescent indicator that is sensitive to calcium. When the neuron is active, $\text{Ca}^{2+}$ enters the cell and binds to the indicator, and the fluorescence intensity of the indicator changes. The microscope collects this light and the camera records the photons as pixel values. Finally, a calibration converts the optical signal into calcium dynamics, for instance an estimated concentration of $250\text{ nM}$.
 
 \begin{figure}[!htbp]
 \centering
 \includegraphics[page=2, width=0.6\linewidth, keepaspectratio]{\pdf}
-\caption{Indirect measurement of the intracellular calcium concentration. Calcium entering the neuron binds a fluorescent indicator, the emitted fluorescence is collected by the microscope and recorded by the camera, and the pixel values are converted into a concentration through calibration.}
+\caption{Indirect measurement of the intracellular calcium concentration. Calcium enters the neuron and binds a fluorescent indicator; the microscope collects the emitted fluorescence, the camera records it, and a calibration converts the pixel values into a concentration.}
 \label{fig:calcium_measurement}
 \end{figure}
 
-In this chain the measurand is $[\text{Ca}^{2+}]$ inside the neuron, the signal is the fluorescence intensity (or a ratio of intensities), the measurement is the sequence indicator $\to$ fluorescence $\to$ microscope and detector, and the result is the estimated concentration, which we reconstruct from fluorescence and calibration without ever ``seeing'' the calcium.
+In this chain the measurand is $[\text{Ca}^{2+}]$ inside the neuron. The signal is the fluorescence intensity (or a ratio of intensities). The measurement is the sequence indicator $\to$ fluorescence $\to$ microscope and detector. The result is the estimated concentration. We reconstruct it from the fluorescence and the calibration, without ever ``seeing'' the calcium.
 
 \subsection*{What makes a measurement reliable}
 
-To quantify a physical quantity properly we need three ingredients. First, a shared \textbf{measurement language}: units, symbols, conventions and reference procedures that define how quantities are measured, compared, calibrated and reported, so that results obtained in different laboratories can be compared or reproduced. Second, a \textbf{documented measurement procedure}, carried out with a calibrated sensor or instrument under known conditions. Third, an \textbf{estimate of errors and uncertainty}, which identifies the sources of variability, quantifies their effect, and allows us to report the result as value, unit and uncertainty.
+To quantify a physical quantity properly we need three ingredients. The first is a shared \textbf{measurement language}: units, symbols, conventions and reference procedures that say how we measure, compare, calibrate and report quantities. With this language, results from different laboratories can be compared or reproduced. The second is a \textbf{documented measurement procedure}, carried out with a calibrated sensor or instrument under known conditions. The third is an \textbf{estimate of errors and uncertainty}: we identify the sources of variability, we quantify their effect, and we report the result as value, unit and uncertainty.
 
-\section{Metrology and Measurement Standards}
+\section{Metrology, Standards and Traceability}
 \label{sec:standards}
 
-Metrology establishes this common language of units and standards, gives us a degree of confidence in our results and connects measurements to standards, so that they can be reproduced and compared. A measurement is a \emph{comparison with an agreed reference}, and metrology is the framework that gives this comparison a meaning, well beyond the use of an instrument.
+Metrology gives us this common language of units and standards. It gives us a degree of confidence in our results, and it connects measurements to standards so that we can reproduce and compare them. In other words, a measurement is a \emph{comparison with an agreed reference}, and metrology is the framework that gives this comparison a meaning. Using an instrument is only one part of it.
 
-A \textbf{measurement standard} is a reference that allows us to define, reproduce or compare the value of a physical quantity. Standards are organised in levels. \textbf{International standards} provide the global reference framework (units and procedures) that makes measurements performed in different countries comparable. \textbf{National standards} are realised and preserved by the national metrology institutes within each country. \textbf{Working standards} are those used routinely in laboratories, hospitals, industry and research facilities to calibrate everyday instruments. The exact hierarchy depends on the quantity, but the principle is always the comparison with a recognised reference.
+A \textbf{measurement standard} is a reference that we use to define, reproduce or compare the value of a physical quantity. Standards are organised in levels:
+\textbf{international standards} give the global reference framework (units and procedures), so that measurements made in different countries are comparable;
+\textbf{national standards} are realised and kept by the national metrology institutes of each country;
+\textbf{working standards} are used every day in laboratories, hospitals, industry and research facilities to calibrate ordinary instruments.
+The exact hierarchy depends on the quantity, but the principle is always the same: we compare with a recognised reference.
 
 \subsection*{Who defines the international standards}
 
-The SI is global, and all countries realise the same definitions through a shared framework created by the \textbf{Metre Convention}. The \textbf{General Conference on Weights and Measures} (CGPM) is the highest policy body: it adopts the major decisions on the SI. The \textbf{International Committee for Weights and Measures} (CIPM) is the executive scientific body, which implements and supervises the work agreed by the member states. The \textbf{International Bureau of Weights and Measures} (BIPM) is the permanent organisation that acts as the technical and administrative hub for global measurement comparability.
+The SI is global: all countries realise the same definitions through a shared framework created by the \textbf{Metre Convention}. Three bodies work at the top. The \textbf{General Conference on Weights and Measures} (CGPM) is the highest policy body and takes the major decisions on the SI. The \textbf{International Committee for Weights and Measures} (CIPM) is the executive scientific body: it puts into practice and supervises the work agreed by the member states. The \textbf{International Bureau of Weights and Measures} (BIPM) is the permanent organisation, the technical and administrative centre that keeps measurements comparable all over the world.
 
-These bodies do not calibrate every instrument: they maintain the international framework that makes national standards comparable worldwide. Below them, \textbf{Regional Metrology Organisations} (EURAMET in Europe, SIM, APMP, AFRIMETS, \dots) coordinate the national institutes and organise comparisons; EURAMET, for example, does not define a ``European SI'', it makes sure that the national realisations of the SI are equivalent. The \textbf{National Metrology Institutes}, such as INRiM (\emph{Istituto Nazionale di Ricerca Metrologica}) in Italy and NIST (National Institute of Standards and Technology) in the United States, physically realise and maintain the national standards and guarantee traceability to the SI. This is why a measurement made in Padova can be compared with one made in the USA or in Japan.
+These bodies do not calibrate every instrument. They maintain the international framework that makes national standards comparable. Below them, \textbf{Regional Metrology Organisations} (EURAMET in Europe, SIM, APMP, AFRIMETS, \dots) coordinate the national institutes and organise comparisons. EURAMET, for example, does not define a ``European SI''; it checks that the national realisations of the SI are equivalent. The \textbf{National Metrology Institutes}, such as INRiM (\emph{Istituto Nazionale di Ricerca Metrologica}) in Italy and NIST (National Institute of Standards and Technology) in the United States, physically realise and maintain the national standards and guarantee traceability to the SI. This is why we can compare a measurement made in Padova with one made in the USA or in Japan.
 
-Why does all this matter? Suppose four laboratories report the room temperature as $23.4\;^\circ\text{C}$, $296.6\text{ K}$, $23\;^\circ\text{C}$ and $(23.4 \pm 0.1)\;^\circ\text{C}$. Are they using the same units? The same measurement conditions? Without a common language these values cannot be compared. A measurement becomes useful only when others can interpret, reproduce or compare it, and this need for reproducibility, comparability, quality control and safety is shared by science, industry and law.
+Why does all this matter? Imagine four laboratories that report the room temperature as $23.4\;^\circ\text{C}$, $296.6\text{ K}$, $23\;^\circ\text{C}$ and $(23.4 \pm 0.1)\;^\circ\text{C}$. Are they using the same units? The same measurement conditions? Without a common language we cannot compare these values. A measurement is useful only when other people can interpret, reproduce or compare it. Science, industry and law all share this need for reproducibility, comparability, quality control and safety.
 
 \subsection*{Metrological traceability}
 \label{sec:traceability}
 
-Adopting the SI is necessary, but it is not enough to obtain a reliable measurement. The result must also be \textbf{traceable}: it must be linked to a reference through an unbroken, documented chain of calibrations (Figure~\ref{fig:traceability_pyramid}).
+Using the SI is necessary, but it is not enough for a reliable measurement. The result must also be \textbf{traceable}: it must be linked to a reference through an unbroken, documented chain of calibrations (Figure~\ref{fig:traceability_pyramid}).
 
 \begin{figure}[!htbp]
 \centering
@@ -108,22 +112,22 @@ $\Downarrow$ \\
 \textbf{Measurement result} \\
 \bottomrule
 \end{tabular}
-\caption{The calibration chain that makes a measurement result traceable to the SI. Each calibration step contributes uncertainty.}
+\caption{The calibration chain that makes a measurement result traceable to the SI. Each calibration step adds uncertainty.}
 \label{fig:traceability_pyramid}
 \end{figure}
 
-A traceable measurement requires an unbroken chain, documented references, stated uncertainties and appropriate calibration intervals. Each calibration step adds its own uncertainty, so traceable does not mean ``error-free'': it means that the result is linked to a reference in a known, documented way.
+A traceable measurement needs an unbroken chain, documented references, stated uncertainties and suitable calibration intervals. Each calibration step adds its own uncertainty. So ``traceable'' does not mean ``error-free'': it means that the result is linked to a reference in a known and documented way.
 
 \section{The International System of Units (SI)}
 \label{sec:si}
 
-The \textbf{International System of Units} (SI) is the metric system we use to compare homogeneous physical quantities. It defines four things: the \textbf{7 base units}, corresponding to the fundamental quantities needed to describe the basic laws of physics; the \textbf{22 derived units} with special names and symbols; the \textbf{7 defining constants}; and a set of \textbf{24 prefixes} (multiplication factors).
+The \textbf{International System of Units} (SI) is the metric system we use to compare homogeneous physical quantities. It defines four things: the \textbf{7 base units}, one for each fundamental quantity needed to describe the basic laws of physics; the \textbf{22 derived units} with special names and symbols; the \textbf{7 defining constants}; and \textbf{24 prefixes} (multiplication factors).
 
 \subsection{From artefacts to defining constants}
 
-Historically, units were born from the need for reproducible standards. The first ones were taken from the human body (the cubit, already used by the ancient Egyptians, the foot, the width of the thumb): they were always available, but varied enormously from person to person. The next step was to build artificial standards. The metre, for instance, was defined as one forty-millionth of the Earth's meridian, and a standard metre bar was built from a very stable metal alloy; the kilogram was represented by a metal prototype.
+Units were born from the need for reproducible standards. The first ones came from the human body: the cubit (already used by the ancient Egyptians), the foot, the width of the thumb. They were always available, but they changed a lot from person to person. The next step was to build artificial standards. The metre, for example, was defined as one forty-millionth of the Earth's meridian, and a standard metre bar was built from a very stable metal alloy; the kilogram was a metal prototype.
 
-Physical artefacts, however, can change slightly over time. Since the \textbf{2019 revision}, the SI no longer defines base units through objects or specific experimental references. Instead, exact numerical values are assigned to seven carefully chosen constants (Table~\ref{tab:si_constants}), and the units are defined so that those values are exactly true. The aim is a system that is more stable, universal and reproducible. The principle is that \emph{fixing a constant fixes the size of the unit in which that constant is expressed}.
+Physical objects, however, can change slightly over time. For this reason, since the \textbf{2019 revision} the SI no longer defines the base units through objects or specific experimental references. Instead, it gives exact numerical values to seven carefully chosen constants (Table~\ref{tab:si_constants}), and it defines the units so that those values are exactly true. The goal is a system that is more stable, universal and reproducible. The key idea is simple: \emph{if we fix the value of a constant, we fix the size of the unit in which that constant is expressed}.
 
 \begin{table}[!htbp]
 \centering
@@ -144,18 +148,18 @@ Luminous efficacy at $540 \times 10^{12}\text{ Hz}$ & $K_{\text{cd}}$ & $683$ & 
 \end{tabular*}
 \end{table}
 
-The definitions are chained to each other, as shown in Figure~\ref{fig:si_dependencies}. The caesium frequency defines the second ($\Delta\nu_{\text{Cs}} \to \text{s}$); the speed of light together with the second defines the metre ($c + \text{s} \to \text{m}$); the Planck constant with metre and second defines the kilogram ($h + \text{m} + \text{s} \to \text{kg}$); the elementary charge with the second defines the ampere ($e + \text{s} \to \text{A}$); the Boltzmann constant with kilogram, metre and second defines the kelvin ($k_{\text{B}} + \text{kg} + \text{m} + \text{s} \to \text{K}$); the Avogadro constant alone defines the mole ($N_{\text{A}} \to \text{mol}$); and the luminous efficacy with kilogram, metre and second defines the candela ($K_{\text{cd}} + \text{kg} + \text{m} + \text{s} \to \text{cd}$).
+The definitions depend on each other, as Figure~\ref{fig:si_dependencies} shows. The caesium frequency defines the second ($\Delta\nu_{\text{Cs}} \to \text{s}$). The speed of light and the second define the metre ($c + \text{s} \to \text{m}$). The Planck constant, with metre and second, defines the kilogram ($h + \text{m} + \text{s} \to \text{kg}$). The elementary charge and the second define the ampere ($e + \text{s} \to \text{A}$). The Boltzmann constant, with kilogram, metre and second, defines the kelvin ($k_{\text{B}} + \text{kg} + \text{m} + \text{s} \to \text{K}$). The Avogadro constant alone defines the mole ($N_{\text{A}} \to \text{mol}$). Finally, the luminous efficacy, with kilogram, metre and second, defines the candela ($K_{\text{cd}} + \text{kg} + \text{m} + \text{s} \to \text{cd}$).
 
 \begin{figure}[!htbp]
 \centering
 \includegraphics[page=3, width=0.55\linewidth, keepaspectratio]{\pdf}
-\caption{Dependencies among the SI base units after the 2019 revision. The arrows trace how the definitions propagate from the fixed constants to the units (the kelvin, for example, depends on $k_{\text{B}}$ and on the joule, which in turn depends on $c$, $\Delta\nu_{\text{Cs}}$ and $h$).}
+\caption{Dependencies among the SI base units after the 2019 revision. The arrows show how the definitions go from the fixed constants to the units (the kelvin, for example, depends on $k_{\text{B}}$ and on the joule, which in turn depends on $c$, $\Delta\nu_{\text{Cs}}$ and $h$).}
 \label{fig:si_dependencies}
 \end{figure}
 
 \subsection{Base quantities and writing conventions}
 
-The seven base quantities, with their dimensions and units, are listed in Table~\ref{tab:si_base_units}.
+Table~\ref{tab:si_base_units} lists the seven base quantities with their dimensions and units.
 
 \begin{table}[!htbp]
 \centering
@@ -176,19 +180,19 @@ Luminous intensity & $\text{J}$ & candela & $\text{cd}$ \\
 \end{tabular*}
 \end{table}
 
-A quantity, its numerical value and its unit are three different things. In $D = 2.50\text{ mm}$, $D$ is the quantity symbol, $2.50$ the numerical value and $\text{mm}$ the unit, and we should keep the three concepts separate. A few writing rules follow: we leave a space between the number and the unit ($2.50\text{ mm}$); unit symbols are never pluralised ($5\text{ kg}$, not $5\text{ kgs}$); quantity symbols are written in italic, unit symbols in upright type.
+A quantity, its numerical value and its unit are three different things. In $D = 2.50\text{ mm}$, $D$ is the quantity symbol, $2.50$ is the numerical value and $\text{mm}$ is the unit. Some writing rules follow from this. We leave a space between the number and the unit ($2.50\text{ mm}$). Unit symbols have no plural ($5\text{ kg}$, not $5\text{ kgs}$). Quantity symbols are written in italic, unit symbols in upright type.
 
 \section{Light as an Electromagnetic Wave}
 \label{sec:light}
 
-Before going through the base units one by one, it is useful to recall how light is described, since many of our sensors (cameras, microscopes, photodetectors) work with light and several unit definitions rely on electromagnetic radiation.
+Before we look at the base units one by one, it helps to recall how we describe light. Many of our sensors (cameras, microscopes, photodetectors) work with light, and several unit definitions use electromagnetic radiation.
 
-An electromagnetic wave is the coupled oscillation of an electric field $\mathbf{E}$ and a magnetic field $\mathbf{B}$ in two mutually perpendicular planes, propagating in space and evolving periodically in time along the direction $\mathbf{k}$:
+An electromagnetic wave is made of an electric field $\mathbf{E}$ and a magnetic field $\mathbf{B}$ that oscillate together. The two fields lie in two perpendicular planes, and the wave travels in space along the direction $\mathbf{k}$ while it changes periodically in time:
 \begin{equation}
 \mathbf{E} \perp \mathbf{B} \perp \mathbf{k}.
 \label{eq:orthogonality_condition}
 \end{equation}
-The main properties of light are its intensity, propagation direction, frequency and wavelength, and polarisation. Light also has a corpuscular behaviour, so it can be described either as a wave or as a stream of discrete particles (quanta) carrying a certain energy. We usually focus on $\mathbf{E}$ because, for ordinary matter at optical frequencies, the dominant light--matter interaction is the electric-dipole interaction.
+The main properties of light are its intensity, its direction of propagation, its frequency and wavelength, and its polarisation. Light also behaves like a particle, so we can describe it either as a wave or as a stream of discrete particles (quanta), each carrying a certain energy. We usually look only at $\mathbf{E}$, because for ordinary matter at optical frequencies the main interaction between light and matter is the electric-dipole interaction.
 
 \begin{figure}[h]
     \centering
@@ -217,45 +221,45 @@ The electric field of a sinusoidal wave travelling along $x$ is
 \boxed{E(x,t) = E_0 \cos(kx - \omega t + \phi)}
 \label{eq:wave_harmonics}
 \end{equation}
-where $E_0$ is the amplitude and $\phi$ the phase. The \textbf{wave number} $k$ and the \textbf{angular frequency} $\omega$ are
+where $E_0$ is the amplitude and $\phi$ is the phase. The \textbf{wave number} $k$ and the \textbf{angular frequency} $\omega$ are
 \begin{equation}
 \boxed{k = \frac{2\pi}{\lambda}, \qquad \omega = 2\pi f = \frac{2\pi}{T}}
 \label{eq:wavenumber_eq}
 \end{equation}
-We can look at this wave in two ways (Figure~\ref{fig:em_wave_orthogonality}). If we fix the position, $E(t) = E_0\cos(\omega t + \phi)$ oscillates in time with period $T$, the time interval between two successive points with the same phase; the frequency $f$ (or $\nu$) is the number of oscillations in one second, measured in hertz. If instead we freeze time, $E(x) = E_0\cos(kx + \phi)$ oscillates in space with wavelength $\lambda$, the distance between two successive points with the same phase. In other words, $E(t + T) = E(t)$ at a fixed position and $E(x + \lambda) = E(x)$ at a fixed time.
+We can look at this wave in two ways (Figure~\ref{fig:em_wave_orthogonality}). If we stay at a fixed position, $E(t) = E_0\cos(\omega t + \phi)$ oscillates in time with period $T$, the time between two successive points with the same phase. The frequency $f$ (or $\nu$) is the number of oscillations in one second, and we measure it in hertz. If instead we freeze time, $E(x) = E_0\cos(kx + \phi)$ oscillates in space with wavelength $\lambda$, the distance between two successive points with the same phase. In short, $E(t + T) = E(t)$ at a fixed position and $E(x + \lambda) = E(x)$ at a fixed time.
 
 \subsection{Light in a medium and the dispersion relation}
 
-In vacuum light travels at $c$, and the \textbf{phase velocity} is $v_{\text{p}} = c = \lambda_0 f$, where $\lambda_0$ is the vacuum wavelength. In a material with refractive index $n$ the dispersion relation becomes
+In vacuum light travels at $c$, and the \textbf{phase velocity} is $v_{\text{p}} = c = \lambda_0 f$, where $\lambda_0$ is the wavelength in vacuum. In a material with refractive index $n$ the dispersion relation becomes
 \begin{equation}
 \boxed{k(\omega) = \frac{n(\omega)\,\omega}{c}}
 \label{eq:dispersion_general}
 \end{equation}
-At the interface between two media the frequency does not change, whereas speed and wavelength do:
+When light passes from one medium to another, the frequency stays the same, while the speed and the wavelength change:
 \begin{equation}
 \boxed{v_{\text{p}} = \frac{\omega}{k} = \frac{c}{n}, \qquad \lambda = \frac{\lambda_0}{n}}
 \label{eq:phase_velocity}
 \end{equation}
-The dispersion relation tells us how wavelength and phase velocity change with frequency. If the medium is \textbf{non-dispersive}, $n$ is roughly constant with frequency, the relation between $\omega$ and $k$ is linear ($\omega = ck/n$), and the \textbf{group velocity} coincides with the phase velocity:
+The dispersion relation tells us how wavelength and phase velocity change with frequency. In a \textbf{non-dispersive} medium $n$ is almost constant with frequency, so $\omega$ and $k$ are linearly related ($\omega = ck/n$), and the \textbf{group velocity} is equal to the phase velocity:
 \begin{equation}
 v_{\text{g}} = \frac{d\omega}{dk} = \frac{\omega}{k} = \frac{c}{n} = v_{\text{p}}.
 \label{eq:group_velocity_nondisp}
 \end{equation}
-If the medium is \textbf{dispersive}, $n = n(\omega)$, the relation is no longer linear and different frequencies travel with different phase velocities. The group velocity then becomes
+In a \textbf{dispersive} medium $n = n(\omega)$. The relation is no longer linear, and different frequencies travel with different phase velocities. The group velocity becomes
 \begin{equation}
 \boxed{v_{\text{g}} = \frac{d\omega}{dk} = \frac{c}{n + \omega \dfrac{dn}{d\omega}}}
 \label{eq:group_velocity_disp}
 \end{equation}
-The everyday evidence of dispersion is the prism: because $n$ depends on the wavelength, Snell's law $n_1(\lambda)\sin\theta_1 = n_2(\lambda)\sin\theta_2$ bends different colours by different angles. In vacuum the speed of light is related to the dielectric and magnetic permeabilities of vacuum by $c = 1/\sqrt{\varepsilon_0\mu_0} \approx 3 \times 10^8\text{ m/s}$, while in a medium $v = c/n(\lambda)$.
+The prism is the everyday example of dispersion. Since $n$ depends on the wavelength, Snell's law $n_1(\lambda)\sin\theta_1 = n_2(\lambda)\sin\theta_2$ bends different colours by different angles. In vacuum the speed of light depends on the permittivity and permeability of vacuum, $c = 1/\sqrt{\varepsilon_0\mu_0} \approx 3 \times 10^8\text{ m/s}$, while in a medium $v = c/n(\lambda)$.
 
 \subsection{Light in bioimaging}
 
-Colour is associated with wavelength. In bioimaging we mostly use visible and near-infrared light, between about $380$ and $1000\text{ nm}$ (Figure~\ref{fig:bioimaging_spectrum}). Since $\nu = c/\lambda$, shorter wavelengths correspond to higher frequencies and longer wavelengths to lower ones. In fluorescence microscopy the dyes are chosen so that their emission bands match the filters and detector channels (Table~\ref{tab:bioimaging_dyes}).
+Colour depends on wavelength. In bioimaging we mostly use visible and near-infrared light, between about $380$ and $1000\text{ nm}$ (Figure~\ref{fig:bioimaging_spectrum}). Since $\nu = c/\lambda$, shorter wavelengths have higher frequencies and longer wavelengths have lower ones. In fluorescence microscopy we choose the dyes so that their emission bands match the filters and the detector channels (Table~\ref{tab:bioimaging_dyes}).
 
 \begin{figure}[!htbp]
     \centering
     \includegraphics[page=15, width=\linewidth, keepaspectratio]{\pdf}
-    \caption{Visible and near-infrared light in bioimaging, with the excitation and emission wavelengths of common fluorophores. Moving to longer wavelengths, the frequency decreases.}
+    \caption{Visible and near-infrared light in bioimaging, with the excitation and emission wavelengths of common fluorophores. At longer wavelengths the frequency is lower.}
     \label{fig:bioimaging_spectrum}
 \end{figure}
 
@@ -281,7 +285,7 @@ ICG / NIR dyes & near-infrared & $790\text{ nm}$ & $820\text{ nm}$ \\
 \section{The Seven Base Units}
 \label{sec:base_units}
 
-For each base unit the logic is the same: a constant is fixed exactly, and the unit is realised so that this exact value is true.
+The logic is the same for every base unit: we fix a constant exactly, and we realise the unit so that this exact value is true.
 
 \subsection{The second}
 
@@ -290,20 +294,22 @@ The second is defined by fixing the caesium-133 hyperfine transition frequency:
 \boxed{\Delta \nu_{\text{Cs}} = 9\,192\,631\,770\text{ Hz}}
 \label{eq:second_def}
 \end{equation}
-The Cs-133 atom has two hyperfine levels in its ground state, $F = 3$ and $F = 4$. The electromagnetic radiation resonant with the transition between them oscillates at this frequency, so one second is the duration of $9\,192\,631\,770$ cycles of a microwave radiation at $\Delta\nu \approx 9.19\text{ GHz}$. One period lasts $T = 1/f \approx 1.09 \times 10^{-10}\text{ s}$, and the corresponding wavelength in vacuum is $\lambda \approx 3.26\text{ cm}$.
+In its ground state the Cs-133 atom has two hyperfine levels, $F = 3$ and $F = 4$. The electromagnetic radiation that is resonant with the transition between them oscillates at this frequency. So one second is the duration of $9\,192\,631\,770$ cycles of microwave radiation at $\Delta\nu \approx 9.19\text{ GHz}$. One period lasts $T = 1/f \approx 1.09 \times 10^{-10}\text{ s}$, and the corresponding wavelength in vacuum is $\lambda \approx 3.26\text{ cm}$.
 
-The two levels exist even without an external magnetic field. They come from the hyperfine interaction between the angular momentum of the outer $6s$ electron and the nuclear spin of Cs-133, $\mathbf{F} = \mathbf{I} + \mathbf{J}$, with $I = 7/2$ and $J = 1/2$: the allowed total angular momenta are $F = I + J = 4$ and $F = I - J = 3$, separated by an energy corresponding to $\Delta\nu_{\text{Cs}} \approx 9 \times 10^9\text{ Hz}$.
+The two levels exist even without an external magnetic field. They come from the hyperfine interaction between the angular momentum of the outer $6s$ electron and the nuclear spin of Cs-133, $\mathbf{F} = \mathbf{I} + \mathbf{J}$, with $I = 7/2$ and $J = 1/2$. The allowed total angular momenta are $F = I + J = 4$ and $F = I - J = 3$, and their energy difference corresponds to $\Delta\nu_{\text{Cs}} \approx 9 \times 10^9\text{ Hz}$.
 
-Why caesium? Because it is a practical atomic reference: accessible, reproducible and measurable. It is \emph{accessible} because Cs-133 is the only stable naturally occurring isotope of caesium, so the same isotope can be used by laboratories all over the world. It is \emph{reproducible} because, as an alkali atom with a single valence electron, it has a relatively simple ground-state hyperfine structure; the clock transition $|F = 3, m_F = 0\rangle \to |F = 4, m_F = 0\rangle$ is well defined and, near zero field, insensitive at first order to the magnetic field. Finally, the frequency is \emph{measurable}: the transition lies in the microwave region, where electronics can scan, lock and stabilise an oscillator, and the locked signal can be divided down to $1\text{ Hz}$ with high quality.
+Why caesium? Because it is a practical atomic reference: it is accessible, reproducible and measurable. It is \emph{accessible} because Cs-133 is the only stable isotope of caesium found in nature, so laboratories all over the world can use the same isotope. It is \emph{reproducible} because it is an alkali atom with a single valence electron, so its ground-state hyperfine structure is relatively simple. The clock transition $|F = 3, m_F = 0\rangle \to |F = 4, m_F = 0\rangle$ is well defined and, near zero field, it is insensitive (at first order) to the magnetic field. Finally, the frequency is \emph{measurable}: the transition is in the microwave region, where electronics can scan, lock and stabilise an oscillator, and we can divide the locked signal down to $1\text{ Hz}$ with high quality.
 
 \begin{figure}[h]
 \centering
 \includegraphics[page=4, width=0.58\linewidth, keepaspectratio]{\pdf}
-\caption{Principle of a caesium atomic clock. A microwave oscillator drives the $F=3 \to F=4$ transition; when its frequency matches the resonance the transition probability is maximal, a feedback loop locks the oscillator, and a frequency divider produces a $1\text{ Hz}$ output.}
+\caption{Principle of a caesium atomic clock. A microwave oscillator drives the $F=3 \to F=4$ transition. When its frequency matches the resonance, the transition probability is maximal; a feedback loop locks the oscillator, and a frequency divider produces a $1\text{ Hz}$ output.}
 \label{fig:cesium_clock}
 \end{figure}
 
-This is exactly how a caesium clock works (Figure~\ref{fig:cesium_clock}). A microwave oscillator irradiates the atoms and drives the transition between the two hyperfine levels. When the microwave frequency matches the resonance at $9\,192\,631\,770\text{ Hz}$, the transition probability is maximised; a feedback loop locks the oscillator to this resonance, and divider and counter electronics convert the stabilised frequency into usable time signals, such as one pulse per second. The atoms, in other words, tell us whether the oscillator has the correct frequency. Caesium itself is not easy to handle: it is a soft, highly reactive alkali metal that melts just above room temperature, and it must be kept away from air and moisture because it reacts very rapidly with oxygen and, especially, with water, releasing heat and hydrogen gas, which can ignite and make the reaction violent or even explosive.
+This is how a caesium clock works (Figure~\ref{fig:cesium_clock}). A microwave oscillator sends radiation on the atoms and drives the transition between the two hyperfine levels. When the microwave frequency matches the resonance at $9\,192\,631\,770\text{ Hz}$, the transition probability is maximal. A feedback loop locks the oscillator to this resonance, and divider and counter electronics turn the stable frequency into usable time signals, such as one pulse per second. In practice, the atoms tell us whether the oscillator has the correct frequency.
+
+Caesium itself is not easy to handle. It is a soft and very reactive alkali metal that melts just above room temperature. We must keep it away from air and moisture, because it reacts very quickly with oxygen and especially with water. The reaction releases heat and hydrogen gas, which can catch fire and make the reaction violent or even explosive.
 
 \subsection{The metre}
 
@@ -312,12 +318,12 @@ The metre is defined by fixing the speed of light in vacuum:
 \boxed{c = 299\,792\,458\text{ m}\,\text{s}^{-1}}
 \label{eq:speed_of_light_def}
 \end{equation}
-Once the second is fixed, length is defined through the distance travelled by light in a known time: the metre is the distance light travels in vacuum in $1/299\,792\,458\text{ s}$,
+Once the second is fixed, we define length through the distance that light travels in a known time. The metre is the distance travelled by light in vacuum in $1/299\,792\,458\text{ s}$:
 \begin{equation}
 1\text{ m} = \frac{c}{299\,792\,458} \times \text{s}.
 \label{eq:metre_realization}
 \end{equation}
-The same unit, with its prefixes, describes objects at completely different scales, from viruses to planets (Figure~\ref{fig:dimensional_scaling}).
+With its prefixes, the same unit describes objects at very different scales, from viruses to planets (Figure~\ref{fig:dimensional_scaling}).
 
 \begin{figure}[!htbp]
     \centering
@@ -351,34 +357,34 @@ The same unit, with its prefixes, describes objects at completely different scal
         \label{fig:scale_mm}
     \end{subfigure}
 
-    \caption{The metre and its multiples describe phenomena across very different scales.}
+    \caption{The metre and its multiples describe phenomena at very different scales.}
     \label{fig:dimensional_scaling}
 \end{figure}
 
 \subsection{The ampere}
 
-Before 2019 the ampere was defined through the magnetic force between two straight, infinite, parallel conductors placed at a distance $r = 1\text{ m}$ and carrying currents $I_1 = I_2 = 1\text{ A}$. The force per unit length is
+Before 2019 the ampere was defined through the magnetic force between two straight, infinite, parallel wires at a distance $r = 1\text{ m}$, each carrying a current $I_1 = I_2 = 1\text{ A}$. The force per unit length is
 \begin{equation}
-\frac{F}{L} = \frac{\mu_0 I_1 I_2}{2\pi r} = 2 \times 10^{-7}\text{ N}\,\text{m}^{-1},
+\frac{F}{L} = \frac{\mu_0 I_1 I_2}{2\pi r} = 2 \times 10^{-7}\text{ N}\,\text{m}^{-1}.
 \label{eq:ampere_historical}
 \end{equation}
-and this definition made the vacuum permeability exact, $\mu_0 = 4\pi \times 10^{-7}\text{ N}\,\text{A}^{-2}$, while the elementary charge had to be measured experimentally.
+With this definition the vacuum permeability was exact, $\mu_0 = 4\pi \times 10^{-7}\text{ N}\,\text{A}^{-2}$, and the elementary charge had to be measured experimentally.
 
-Today it is the elementary charge, the magnitude of the charge of the electron, that is fixed:
+Today we fix the elementary charge, that is, the size of the charge of the electron:
 \begin{equation}
 \boxed{e = 1.602\,176\,634 \times 10^{-19}\text{ C}}
 \label{eq:elementary_charge_def}
 \end{equation}
-Electric current is the amount of charge flowing per unit time, $i = Q/t$, so $1\text{ A} = 1\text{ C/s}$: with the second already fixed, the elementary charge fixes the coulomb and therefore the ampere. Since now $e$, $h$ and $c$ are all exact, $\mu_0$ is no longer exact but is related to the experimentally determined fine-structure constant $\alpha$:
+Electric current is the amount of charge that flows per unit time, $i = Q/t$, so $1\text{ A} = 1\text{ C/s}$. Since the second is already fixed, the elementary charge fixes the coulomb and therefore the ampere. Now $e$, $h$ and $c$ are all exact, so $\mu_0$ is no longer exact. It is related to the fine-structure constant $\alpha$, which is determined experimentally:
 \begin{equation}
 \alpha = \frac{\mu_0 e^2 c}{2h} \quad \Longrightarrow \quad \mu_0 = \frac{2\alpha h}{e^2 c},
 \label{eq:mu0_derivation}
 \end{equation}
-and the uncertainty on $\mu_0$ comes entirely from the uncertainty on $\alpha$.
+and all the uncertainty on $\mu_0$ comes from the uncertainty on $\alpha$.
 
 \subsubsection*{The Millikan oil-drop experiment}
 
-How do we know that charge comes in discrete units? This was the question of Millikan's oil-drop experiment (1910): is electric charge continuous, or made of identical discrete units? The idea was to measure the charge $q$ carried by tiny oil droplets (Figure~\ref{fig:millikan_complete}). The droplets were charged by ionising radiation and entered the region between two plates, where a voltage $V$ across the distance $d$ created an electric field $E = V/d$.
+How do we know that charge comes in discrete units? This was the question behind Millikan's oil-drop experiment (1910): is electric charge continuous, or is it made of identical discrete units? The idea was to measure the charge $q$ carried by tiny oil droplets (Figure~\ref{fig:millikan_complete}). Ionising radiation charged the droplets, which then entered the region between two plates. A voltage $V$ across the distance $d$ between the plates created an electric field $E = V/d$.
 
 \begin{figure}[h]
     \centering
@@ -408,45 +414,45 @@ How do we know that charge comes in discrete units? This was the question of Mil
     \begin{subfigure}[t]{0.48\linewidth}
         \centering
         \includegraphics[page=12, width=\linewidth, keepaspectratio]{\pdf}
-        \caption{Number of droplets as a function of charge: values cluster at $e, 2e, 3e, \dots$}
+        \caption{Number of droplets as a function of charge: the values cluster at $e, 2e, 3e, \dots$}
         \label{fig:millikan_clusters}
     \end{subfigure}
 
-    \caption{The Millikan oil-drop experiment: idea (A), force balance (B) and the key result, the quantisation of charge (C, D).}
+    \caption{The Millikan oil-drop experiment: idea (A), force balance (B) and the main result, the quantisation of charge (C, D).}
     \label{fig:millikan_complete}
 \end{figure}
 
-The charge is obtained by balancing the forces acting on a single droplet and observing its motion. With the field \emph{off}, the droplet falls at terminal velocity, and the viscous drag allows us to infer its radius $r$ (and therefore its weight) from the falling speed. With the field \emph{on}, the voltage is adjusted until the motion changes: at balance, the electric force cancels the effective weight, and
+We get the charge by balancing the forces on a single droplet and watching how it moves. With the field \emph{off}, the droplet falls at its terminal velocity. From the falling speed, thanks to the viscous drag, we find its radius $r$ and therefore its weight. With the field \emph{on}, we adjust the voltage until the motion changes. At balance the electric force cancels the effective weight, and
 \begin{equation}
 q = \frac{F_e}{E}, \qquad E = \frac{V}{d}.
 \label{eq:millikan_balance}
 \end{equation}
-The key result is that different droplets carry different charges, but the values always cluster at integer multiples of one elementary charge, $q = ne$ with $n = 1, 2, 3, \dots$ (Figures~\ref{fig:millikan_discrete} and~\ref{fig:millikan_clusters}). Charge comes in packets, and the size of the packet is the elementary charge, which is directly connected to the definition of the ampere.
+The main result is that different droplets carry different charges, but the values always cluster at integer multiples of one elementary charge, $q = ne$ with $n = 1, 2, 3, \dots$ (Figures~\ref{fig:millikan_discrete} and~\ref{fig:millikan_clusters}). Charge comes in packets, and the size of one packet is the elementary charge, which is directly connected to the definition of the ampere.
 
-This famous measurement also teaches two lessons about how to report data. The first concerns \emph{precision}: a highly precise experiment can still contain a systematic error. Millikan's value of $e$ was slightly displaced from the modern one, despite the precision he reported, mainly because the value he used for the viscosity of air was inaccurate; once the viscosity was corrected, his observations became consistent with later determinations. The final result depends not only on the measured quantities but also on the external constants used in the analysis. The second lesson concerns \emph{data rejection}. The 1913 paper presented 58 oil drops as the data set used to determine $e$, but the laboratory notebooks show that more drops were observed and some runs were not included, possibly because the droplets were too large or too small, the observations incomplete, or the Brownian motion too strong. Rejecting data can be scientifically legitimate, so the controversy is about the criteria: they must be clear, justified, defined before the analysis and reported transparently.
+This famous measurement also teaches us two lessons about reporting data. The first is about \emph{precision}: a very precise experiment can still contain a systematic error. Millikan's value of $e$ was slightly different from the modern one, even with the precision he reported. The main reason was that the value he used for the viscosity of air was wrong; with the corrected viscosity, his observations agree with later measurements. So the final result depends not only on the measured quantities, but also on the external constants used in the analysis. The second lesson is about \emph{data rejection}. The 1913 paper presented 58 oil drops as the data set used to find $e$. The laboratory notebooks, however, show that Millikan observed more drops and left some runs out, maybe because the droplets were too large or too small, the observations were incomplete, or the Brownian motion was too strong. Rejecting data can be scientifically correct, so the problem is about the criteria: they must be clear, justified, defined before the analysis and reported openly.
 
 \subsection{The mole}
 
-Before 2019 the Avogadro number was the number of atoms in $12\text{ g}$ of carbon-12, so that $1\text{ g} = N_{\text{A}}\,\text{u}$, where the atomic mass unit $\text{u}$ (or dalton, Da) is one twelfth of the mass of a carbon-12 atom. Now the Avogadro constant is fixed exactly (by definition it is not rounded):
+Before 2019 the Avogadro number was the number of atoms in $12\text{ g}$ of carbon-12, so that $1\text{ g} = N_{\text{A}}\,\text{u}$. Here the atomic mass unit $\text{u}$ (or dalton, Da) is one twelfth of the mass of a carbon-12 atom. Now the Avogadro constant is fixed exactly (by definition it is not rounded):
 \begin{equation}
 \boxed{N_{\text{A}} = 6.022\,140\,76 \times 10^{23}\text{ mol}^{-1}}
 \label{eq:avogadro_def}
 \end{equation}
-and one mole of a substance contains exactly $N_{\text{A}}$ specified elementary entities. The definition of the dalton has not changed, $1\text{ u} \approx 1.66 \times 10^{-27}\text{ kg}$, so $12\text{ g}$ of carbon-12 no longer contain exactly an Avogadro number of atoms, but slightly more, and $1\text{ g} \neq N_{\text{A}}\,\text{u}$. Note also that atomic masses are not simple integers: hydrogen weighs $1.0078\text{ Da}$ and $^4$He $4.0026\text{ Da}$, because the mass is affected by binding energies and by the electron mass.
+and one mole of a substance contains exactly $N_{\text{A}}$ specified elementary entities. The definition of the dalton has not changed, $1\text{ u} \approx 1.66 \times 10^{-27}\text{ kg}$. As a result, $12\text{ g}$ of carbon-12 no longer contain exactly an Avogadro number of atoms but slightly more, and $1\text{ g} \neq N_{\text{A}}\,\text{u}$. Note also that atomic masses are not simple integers: hydrogen weighs $1.0078\text{ Da}$ and $^4$He weighs $4.0026\text{ Da}$, because binding energies and the electron mass affect the mass.
 
 \subsection{The kilogram}
 
-The kilogram, for more than a century represented by a metal prototype, is now defined by fixing the Planck constant:
+For more than a century the kilogram was a metal prototype. Now it is defined by fixing the Planck constant:
 \begin{equation}
 \boxed{h = 6.626\,070\,15 \times 10^{-34}\text{ J}\,\text{s} = 6.626\,070\,15 \times 10^{-34}\text{ kg}\,\text{m}^2\,\text{s}^{-1}}
 \label{eq:planck_def}
 \end{equation}
-Planck introduced this constant to solve the \emph{ultraviolet catastrophe}, the nonsensical divergence predicted by classical physics for the radiation emitted by a black body at short wavelengths. He postulated that electromagnetic energy at a given frequency can only be emitted in discrete amounts, or quanta, with energy proportional to $h$:
+Planck introduced this constant to solve the \emph{ultraviolet catastrophe}: classical physics predicted that the radiation emitted by a black body at short wavelengths should diverge, which makes no sense. Planck assumed that electromagnetic energy at a given frequency can only be emitted in discrete amounts, or quanta, with energy proportional to $h$:
 \begin{equation}
 \boxed{E = h\nu}
 \label{eq:planck_energy_quantum}
 \end{equation}
-This is light seen as a particle. Since the metre and the second are already defined, fixing $h$ fixes the kilogram scale, and mass is defined through a constant rather than a physical artefact:
+This is light seen as a particle. Since the metre and the second are already defined, fixing $h$ fixes the kilogram. Mass is now defined through a constant and not through a physical object:
 \begin{equation}
 1\text{ kg} = \frac{h}{6.626\,070\,15 \times 10^{-34}}\;\text{m}^{-2}\,\text{s}.
 \label{eq:kilogram_inversion}
@@ -454,21 +460,21 @@ This is light seen as a particle. Since the metre and the second are already def
 
 \subsection{The kelvin}
 
-Before 2019 the kelvin was defined from the temperature of the triple point of water: $T_{\text{TPW}}$ was exact and $k_{\text{B}}$ was measured. Now the situation is reversed: the Boltzmann constant is exact,
+Before 2019 the kelvin was defined from the temperature of the triple point of water: $T_{\text{TPW}}$ was exact and $k_{\text{B}}$ was measured. Now it is the other way round. The Boltzmann constant is exact,
 \begin{equation}
 \boxed{k_{\text{B}} = 1.380\,649 \times 10^{-23}\text{ J}\,\text{K}^{-1}}
 \label{eq:boltzmann_def}
 \end{equation}
-and $T_{\text{TPW}}$ is measured. With the joule defined from kilogram, metre and second, fixing $k_{\text{B}}$ fixes the kelvin scale. Physically this makes the kelvin more fundamental, because its definition no longer depends on the properties of a particular substance (water) but on a universal constant connecting temperature and energy. The Boltzmann constant links temperature to microscopic thermal energy, $E_{\text{thermal}} \sim k_{\text{B}}T$, and for an ideal gas
+and $T_{\text{TPW}}$ is measured. The joule is defined from kilogram, metre and second, so fixing $k_{\text{B}}$ fixes the kelvin. Physically, this makes the kelvin more fundamental: its definition no longer depends on the properties of one substance (water), but on a universal constant that connects temperature and energy. The Boltzmann constant links temperature to the microscopic thermal energy, $E_{\text{thermal}} \sim k_{\text{B}}T$. For an ideal gas
 \begin{equation}
 \boxed{pV = Nk_{\text{B}}T = nRT}
 \label{eq:ideal_gas_laws}
 \end{equation}
 where $N = nN_{\text{A}}$ is the number of molecules, $n$ the number of moles and $R = N_{\text{A}}k_{\text{B}} = 8.314\,462\,618\ldots\text{ J}\,\text{K}^{-1}\,\text{mol}^{-1}$ the universal gas constant.
 
-Temperature also determines the colour of the light emitted by a black body, which is the principle of \textbf{colour temperature}: black bodies below about $4000\text{ K}$ appear reddish, whereas those above about $7500\text{ K}$ appear bluish.
+Temperature also sets the colour of the light emitted by a black body. This is the idea of \textbf{colour temperature}: black bodies below about $4000\text{ K}$ look reddish, and those above about $7500\text{ K}$ look bluish.
 
-The SI unit is the kelvin, but in everyday life (and in Italy) we are used to degrees Celsius. Reporting a temperature in Celsius is not wrong, as long as we are consistent and know how to convert:
+The SI unit is the kelvin, but in everyday life (and in Italy) we use degrees Celsius. Giving a temperature in Celsius is not wrong, as long as we are consistent and we know how to convert:
 \begin{equation}
 \boxed{T(^\circ\text{C}) = T(\text{K}) - 273.15}
 \label{eq:celsius_conversion}
@@ -477,16 +483,16 @@ The SI unit is the kelvin, but in everyday life (and in Italy) we are used to de
 T(^\circ\text{F}) = T(^\circ\text{C}) \times 1.8 + 32 = T(\text{K}) \times 1.8 - 459.67.
 \label{eq:fahrenheit_conversion}
 \end{equation}
-Some useful reference points: absolute zero ($0\text{ K} = -273\;^\circ\text{C}$), boiling nitrogen ($77\text{ K} = -196\;^\circ\text{C}$), the ice point ($273\text{ K} = 0\;^\circ\text{C}$), room temperature (about $300\text{ K} = 27\;^\circ\text{C}$), the steam point ($373\text{ K} = 100\;^\circ\text{C}$) and boiling mercury ($630\text{ K} = 357\;^\circ\text{C}$).
+Some useful reference points are absolute zero ($0\text{ K} = -273\;^\circ\text{C}$), boiling nitrogen ($77\text{ K} = -196\;^\circ\text{C}$), the ice point ($273\text{ K} = 0\;^\circ\text{C}$), room temperature (about $300\text{ K} = 27\;^\circ\text{C}$), the steam point ($373\text{ K} = 100\;^\circ\text{C}$) and boiling mercury ($630\text{ K} = 357\;^\circ\text{C}$).
 
 \subsection{The candela}
 
-The candela measures luminous intensity, which connects optical power to the response of the human eye: it is the luminous power per unit solid angle emitted in a particular direction. It is defined by fixing the luminous efficacy of monochromatic radiation at $540 \times 10^{12}\text{ Hz}$:
+The candela measures luminous intensity, which connects optical power to the response of the human eye. It is the luminous power per unit solid angle emitted in a given direction. It is defined by fixing the luminous efficacy of monochromatic radiation at $540 \times 10^{12}\text{ Hz}$:
 \begin{equation}
 \boxed{K_{\text{cd}} = 683\text{ lm}\,\text{W}^{-1} \quad \text{at } 540 \times 10^{12}\text{ Hz}}
 \label{eq:candela_def}
 \end{equation}
-This frequency lies in the visible spectrum near green, at a wavelength of about $555\text{ nm}$, where the human eye adapted to bright conditions is most sensitive. At $540\text{ THz}$, a radiant intensity of $1/683\text{ W}\,\text{sr}^{-1}$ corresponds to one candela. The lumen is related to the candela through the solid angle, $\text{lm} = \text{cd}\,\text{sr}$, where the steradian is dimensionless. For example, a $25\text{ W}$ compact fluorescent bulb emits around $1700\text{ lm}$; if this light is radiated equally in all directions, i.e.\ over $4\pi$ steradians, its intensity is
+This frequency is in the visible spectrum, near green, at a wavelength of about $555\text{ nm}$, where the human eye adapted to bright light is most sensitive. At $540\text{ THz}$, a radiant intensity of $1/683\text{ W}\,\text{sr}^{-1}$ corresponds to one candela. The lumen is related to the candela through the solid angle, $\text{lm} = \text{cd}\,\text{sr}$, and the steradian is dimensionless. For example, a $25\text{ W}$ compact fluorescent bulb emits about $1700\text{ lm}$. If it sends this light equally in all directions, that is over $4\pi$ steradians, its intensity is
 \begin{equation}
 I_v = \frac{1700\text{ lm}}{4\pi\text{ sr}} \approx 135\text{ cd}.
 \label{eq:candela_calc_example}
@@ -497,14 +503,14 @@ I_v = \frac{1700\text{ lm}}{4\pi\text{ sr}} \approx 135\text{ cd}.
 
 \subsection{Dimensions and derived units}
 
-Almost every physical quantity can be associated with both a unit and a physical dimension, but they are not the same thing. A \textbf{physical dimension} describes the nature of a quantity, while the \textbf{unit} is the reference we choose to express it. Velocity, for example, has dimension $\text{L}\,\text{T}^{-1}$ whatever unit system we use: in the SI we express it in $\text{m}\,\text{s}^{-1}$, but the same quantity could be written in $\text{km/h}$. The dimension is independent of the unit system.
+Almost every physical quantity has both a unit and a physical dimension, but these are two different things. The \textbf{physical dimension} describes the nature of a quantity; the \textbf{unit} is the reference we choose to express it. Velocity, for example, has dimension $\text{L}\,\text{T}^{-1}$ in any unit system: in the SI we write it in $\text{m}\,\text{s}^{-1}$, but we could also write it in $\text{km/h}$. The dimension does not depend on the unit system.
 
-The units of the derived quantities are fixed by the algebraic relations that connect them to the base quantities, and their dimensions are products of powers of the base dimensions. In general, the dimension of any quantity $Q$ is written as the \textbf{dimensional product}
+The algebraic relations that connect derived quantities to base quantities also fix their units, and their dimensions are products of powers of the base dimensions. In general, we write the dimension of any quantity $Q$ as the \textbf{dimensional product}
 \begin{equation}
 \boxed{\dim Q = \text{T}^{\alpha}\,\text{L}^{\beta}\,\text{M}^{\gamma}\,\text{I}^{\delta}\,\Theta^{\varepsilon}\,\text{N}^{\zeta}\,\text{J}^{\eta}}
 \label{eq:dimensional_product}
 \end{equation}
-where the \textbf{dimensional exponents} $\alpha, \dots, \eta$ are generally small integers, positive, negative or zero. Derived units are formed \emph{coherently} from products and powers of base units: velocity is distance over time ($\text{m}\,\text{s}^{-1}$), acceleration is change of velocity over time ($\text{m}\,\text{s}^{-2}$), force is mass times acceleration ($\text{N} = \text{kg}\,\text{m}\,\text{s}^{-2}$), pressure is force over area ($\text{Pa} = \text{N}\,\text{m}^{-2}$), energy is force times distance ($\text{J} = \text{N}\,\text{m}$) and power is energy over time ($\text{W} = \text{J}\,\text{s}^{-1}$). There are infinitely many possible coherent derived units, but only 22 have special names and symbols; some of them are collected in Table~\ref{tab:derived_units}.
+where the \textbf{dimensional exponents} $\alpha, \dots, \eta$ are usually small integers (positive, negative or zero). Derived units are built \emph{coherently} from products and powers of base units. Velocity is distance over time ($\text{m}\,\text{s}^{-1}$); acceleration is change of velocity over time ($\text{m}\,\text{s}^{-2}$); force is mass times acceleration ($\text{N} = \text{kg}\,\text{m}\,\text{s}^{-2}$); pressure is force over area ($\text{Pa} = \text{N}\,\text{m}^{-2}$); energy is force times distance ($\text{J} = \text{N}\,\text{m}$); power is energy over time ($\text{W} = \text{J}\,\text{s}^{-1}$). We can build infinitely many coherent derived units, but only 22 have special names and symbols. Table~\ref{tab:derived_units} collects some of them.
 
 \begin{table}[h]
 \centering
@@ -531,65 +537,70 @@ Magnetic field $B$ & tesla [T] & $\text{kg}\,\text{s}^{-2}\,\text{A}^{-1} = \tex
 
 \subsection{Dimensionless quantities and angles}
 
-Not every quantity has a dimension. When all the exponents in Equation~\eqref{eq:dimensional_product} vanish we have $\dim Q = 1$, and the quantity is said to have the \textbf{unit one}. This happens for numbers of entities, such as a number of cells or biomolecules, and for ratios of homogeneous quantities. The unit one is the neutral element of any system of units, present automatically without any formal decision. Many quantities we meet in the lab are dimensionless: the refractive index $n = c/v$, the strain $\Delta L/L$, the relative error $\Delta x/x$, the efficiency (output over input), reflectance and transmittance (ratios of powers), the absorbance (the logarithm of an intensity ratio), the numerical aperture $\text{NA} = n\sin\theta$, the magnification (image size over object size) and the friction coefficient.
+Some quantities have no dimension. When all the exponents in Equation~\eqref{eq:dimensional_product} are zero, $\dim Q = 1$ and we say that the quantity has the \textbf{unit one}. This happens for numbers of entities, such as a number of cells or biomolecules, and for ratios of homogeneous quantities. The unit one is the neutral element of any system of units: it is always there, without any formal decision. Many quantities we meet in the lab are dimensionless: the refractive index $n = c/v$, the strain $\Delta L/L$, the relative error $\Delta x/x$, the efficiency (output over input), reflectance and transmittance (ratios of powers), the absorbance (the logarithm of an intensity ratio), the numerical aperture $\text{NA} = n\sin\theta$, the magnification (image size over object size) and the friction coefficient.
 
-Angles are the most important example. In the SI, plane angles are measured in radians, the ratio between the length of an arc and the radius of the circle:
+Angles are the most important example. In the SI we measure plane angles in radians. An angle in radians is the ratio between the length of an arc and the radius of the circle:
 \begin{equation}
 \boxed{\theta = \frac{l}{r}}
 \label{eq:plane_angle_def}
 \end{equation}
-The largest possible arc is the whole circumference, $l_{\max} = 2\pi r$, so the maximum angle is $2\pi r / r = 2\pi\text{ rad}$. Being a ratio of two lengths, an angle is a pure number. In the same way the solid angle is the ratio of a spherical area to the square of the radius,
+The longest arc is the whole circumference, $l_{\max} = 2\pi r$, so the maximum angle is $2\pi r / r = 2\pi\text{ rad}$. Since it is a ratio of two lengths, an angle is a pure number. In the same way, the solid angle is the ratio between a spherical area and the square of the radius,
 \begin{equation}
 \boxed{\Omega = \frac{A}{r^2}}
 \label{eq:solid_angle_def}
 \end{equation}
-and a full sphere corresponds to $4\pi\text{ sr}$. For reasons of history and convention, plane and solid angles are treated as quantities with the unit one, and the symbols rad and sr are written explicitly only to emphasise that we are dealing with an angle.
+and a full sphere corresponds to $4\pi\text{ sr}$. For historical reasons and by convention, plane and solid angles are treated as quantities with the unit one. We write the symbols rad and sr only to make clear that we are dealing with an angle.
 
-Why radians and not degrees? Degrees are an arbitrary unit, with $360^\circ$ assigned to a full turn, and there is no direct linear relation between degrees and arc length. Radians, on the other hand, are directly proportional to the arc subtended on the unit circle and map uniformly onto the real numbers, which preserves continuity and proportionality in trigonometric functions. A sinusoidal signal $x(t) = A\cos(\omega t + \phi)$ makes this clear: with $\omega = 2\pi f$, one full oscillation is $2\pi$ radians, and differentiation is simply
+Why radians and not degrees? Degrees are an arbitrary unit: we assign $360^\circ$ to a full turn, and there is no direct linear relation between degrees and arc length. Radians are directly proportional to the arc on the unit circle and map uniformly onto the real numbers, so trigonometric functions keep continuity and proportionality. A sinusoidal signal $x(t) = A\cos(\omega t + \phi)$ shows this clearly. With $\omega = 2\pi f$, one full oscillation is $2\pi$ radians, and the derivative is simply
 \begin{equation}
 \frac{d}{dt}\cos(\omega t) = -\omega\sin(\omega t).
 \label{eq:trig_derivative}
 \end{equation}
-With the phase in degrees, an extra factor $\pi/180$ would appear every time we differentiate or integrate. The same holds for complex exponentials: Euler's formula
+If the phase were in degrees, an extra factor $\pi/180$ would appear every time we differentiate or integrate. The same is true for complex exponentials. Euler's formula
 \begin{equation}
 e^{i\theta} = \cos\theta + i\sin\theta
 \label{eq:euler_identity}
 \end{equation}
-is valid only for $\theta$ in radians. A $90^\circ$ rotation is $e^{i\pi/2} = i$, whereas $e^{i90} \neq i$. This is why, in signal analysis, radians make the relations between frequency, phase, differentiation, Fourier analysis and complex exponentials direct and compact.
+works only with $\theta$ in radians: a $90^\circ$ rotation is $e^{i\pi/2} = i$, while $e^{i90} \neq i$. For this reason, in signal analysis, radians keep the relations between frequency, phase, differentiation, Fourier analysis and complex exponentials direct and compact.
 
 \subsection{Dimensional analysis}
 \label{sec:dimensional_analysis}
 
-\textbf{Dimensional analysis} evaluates the fundamental dimensions involved in a measurement or in an operation combining several measurements, expressing each quantity as a product of powers of the base dimensions (e.g.\ $\text{M}\,\text{L}\,\text{T}^{-2}$). Two principles guide it. Every physical equation must have the same dimensions on both sides: force equals mass times acceleration, and indeed $\text{M} \times \text{L}\,\text{T}^{-2} = \text{M}\,\text{L}\,\text{T}^{-2}$. And homogeneous quantities keep the same dimension when we change unit. Checking the dimensions of a formula is the quickest way to catch a mistake; several examples are worked out in Appendix~\ref{app:ex_ch1}.
+\textbf{Dimensional analysis} looks at the fundamental dimensions involved in a measurement, or in an operation that combines several measurements. We write each quantity as a product of powers of the base dimensions (e.g.\ $\text{M}\,\text{L}\,\text{T}^{-2}$). Two principles guide it. First, every physical equation must have the same dimensions on both sides: force is mass times acceleration, and indeed $\text{M} \times \text{L}\,\text{T}^{-2} = \text{M}\,\text{L}\,\text{T}^{-2}$. Second, homogeneous quantities keep the same dimension when we change unit. Checking the dimensions of a formula is the quickest way to find a mistake; Appendix~\ref{app:ex_ch1} contains several worked examples.
 
 \section{Scientific Notation, Orders of Magnitude and Prefixes}
 \label{sec:notation}
 
 \subsection{Scientific notation and significant digits}
 
-Scientific notation is a compact way to express very large or very small values:
+Scientific notation is a compact way to write very large or very small values:
 \begin{equation}
 \boxed{x = a \times 10^n, \qquad 1 \le |a| < 10, \quad n \in \mathbb{Z}}
 \label{eq:scientific_notation_def}
 \end{equation}
-where $a$ is the \textbf{mantissa} (or coefficient) and the integer exponent $n$ tells us how many places the decimal point moves. Writing a number this way makes the order of magnitude immediately visible, simplifies calculations and, above all, removes any ambiguity about the significant digits. A useful habit is to convert first, and then check that the coefficient lies between 1 and 10: $56.0 \times 10^{-6}$, for instance, becomes $5.60 \times 10^{-5}$.
+Here $a$ is the \textbf{mantissa} (or coefficient), and the integer exponent $n$ tells us how many places the decimal point moves. Written in this way, a number shows its order of magnitude at first sight, calculations become simpler and, most importantly, the significant digits are no longer ambiguous. A good habit is to convert first and then check that the coefficient is between 1 and 10: for example, $56.0 \times 10^{-6}$ becomes $5.60 \times 10^{-5}$.
 
-A \textbf{significant digit} is a digit that carries meaningful information about the precision of a value: $12.34$ has four. Non-zero digits are always significant ($123$ has three), and so are zeros between non-zero digits ($1002$ has four). Leading zeros are not significant ($0.0045$ has two), while trailing zeros after the decimal point are ($2.500$ has four), so they should not be dropped casually. Trailing zeros in an integer are ambiguous: $1500$ may have two, three or four significant digits, and only scientific notation settles the question ($1.5 \times 10^3$ has two, $1.500 \times 10^3$ has four).
+A \textbf{significant digit} is a digit that carries real information about the precision of a value: $12.34$ has four. The rules are simple:
+non-zero digits are always significant ($123$ has three);
+zeros between non-zero digits are significant ($1002$ has four);
+leading zeros are not significant ($0.0045$ has two);
+trailing zeros after the decimal point are significant ($2.500$ has four), so we should not drop them carelessly.
+Trailing zeros in an integer are ambiguous: $1500$ may have two, three or four significant digits. Only scientific notation solves the problem: $1.5 \times 10^3$ has two, $1.500 \times 10^3$ has four.
 
-For measurements, the significant digits must be consistent with the uncertainty. Writing $(2.50 \pm 0.03)\text{ mm}$ is appropriate, whereas $(2.503746 \pm 0.03)\text{ mm}$ is not: the extra digits suggest a precision that the measurement does not have.
+For measurements, the significant digits must agree with the uncertainty. Writing $(2.50 \pm 0.03)\text{ mm}$ is correct, while $(2.503746 \pm 0.03)\text{ mm}$ is not: the extra digits suggest a precision that the measurement does not have.
 
 \subsection{Orders of magnitude}
 
-The \textbf{order of magnitude} of a number is the power of ten closest to its value. $2.4 \times 10^5$ has order of magnitude $10^5$, whereas $8.2 \times 10^5$ is closer to $10^6$ than to $10^5$. Thinking in orders of magnitude is extremely useful for sanity checks, rapid estimates, comparing scales and spotting unit errors. For example,
+The \textbf{order of magnitude} of a number is the power of ten closest to its value. $2.4 \times 10^5$ has order of magnitude $10^5$, while $8.2 \times 10^5$ is closer to $10^6$ than to $10^5$. Thinking in orders of magnitude is very useful for sanity checks, quick estimates, comparing scales and finding unit errors. For example,
 \begin{equation}
 \frac{138.4 \times 37900}{0.002345} = \frac{1.384 \times 10^2 \times 3.790 \times 10^4}{2.345 \times 10^{-3}} \sim \frac{10^2 \times 10^4}{10^{-3}} = 10^{2+4+3} = 10^9.
 \label{eq:order_practice_calc}
 \end{equation}
-Biology spans many orders of magnitude: an organ or tissue is $10^{-2}$--$10^{-1}\text{ m}$, a cell about $10^{-5}\text{ m}$, a bacterium $10^{-6}\text{ m}$, a virus $10^{-8}$--$10^{-7}\text{ m}$, a protein $10^{-9}$--$10^{-8}\text{ m}$ and the DNA diameter about $2 \times 10^{-9}\text{ m}$. Going up, a human is about $10^0\text{ m}$ and the Earth's diameter $10^7\text{ m}$, while a hair is $10^{-4}\text{ m}$ wide. Each step spans one to three orders of magnitude, and the choice of instrument (optical microscopy, electron microscopy, AFM, spectroscopy, sequencing\dots) depends on the scale we want to observe.
+Biology covers many orders of magnitude. An organ or tissue is $10^{-2}$--$10^{-1}\text{ m}$, a cell about $10^{-5}\text{ m}$, a bacterium $10^{-6}\text{ m}$, a virus $10^{-8}$--$10^{-7}\text{ m}$, a protein $10^{-9}$--$10^{-8}\text{ m}$, and the DNA diameter is about $2 \times 10^{-9}\text{ m}$. Going up, a human is about $10^0\text{ m}$ and the Earth's diameter is $10^7\text{ m}$, while a hair is $10^{-4}\text{ m}$ wide. Each step covers one to three orders of magnitude, and the scale we want to observe decides the instrument (optical microscopy, electron microscopy, AFM, spectroscopy, sequencing\dots).
 
 \subsection{Prefixes and unit conversion}
 
-To move between scales without carrying around powers of ten, the SI defines prefixes; the most common are listed in Table~\ref{tab:si_prefixes}.
+Prefixes let us move between scales without carrying powers of ten around. Table~\ref{tab:si_prefixes} lists the most common ones.
 
 \begin{table}[!htbp]
 \centering
@@ -609,9 +620,9 @@ deca & $\text{da}$ & $10^1$ & & pico & $\text{p}$ & $10^{-12}$ \\
 \end{tabular*}
 \end{table}
 
-Conversion factors are used to move between homogeneous units. In time, human development is measured in gigaseconds ($1\text{ Gs} = 10^9\text{ s}$), a neuronal action potential in milliseconds ($1\text{ ms} = 10^{-3}\text{ s}$) and fluorescence emission in nanoseconds ($1\text{ ns} = 10^{-9}\text{ s}$). In length, converting everything to metres makes scale differences immediately visible: a human is $1.7\text{ m}$, a cell $20\;\mu\text{m} = 2.0 \times 10^{-5}\text{ m}$, a bacterium $2\;\mu\text{m} = 2.0 \times 10^{-6}\text{ m}$, a protein $5\text{ nm} = 5.0 \times 10^{-9}\text{ m}$. To move between prefixes it is enough to compare their exponents: $3.2\text{ mm} = 3.2 \times 10^{-3}\text{ m} = 3.2 \times 10^3\;\mu\text{m} = 3200\;\mu\text{m}$.
+We use conversion factors to move between homogeneous units. For time, we measure human development in gigaseconds ($1\text{ Gs} = 10^9\text{ s}$), a neuronal action potential in milliseconds ($1\text{ ms} = 10^{-3}\text{ s}$) and fluorescence emission in nanoseconds ($1\text{ ns} = 10^{-9}\text{ s}$). For length, converting everything to metres makes the differences in scale easy to see: a human is $1.7\text{ m}$, a cell $20\;\mu\text{m} = 2.0 \times 10^{-5}\text{ m}$, a bacterium $2\;\mu\text{m} = 2.0 \times 10^{-6}\text{ m}$, a protein $5\text{ nm} = 5.0 \times 10^{-9}\text{ m}$. To go from one prefix to another, we just compare their exponents: $3.2\text{ mm} = 3.2 \times 10^{-3}\text{ m} = 3.2 \times 10^3\;\mu\text{m} = 3200\;\mu\text{m}$.
 
-When a unit is raised to a power, the conversion factor must be raised to the same power. To convert $20\text{ cm}^3$ into cubic metres, for instance,
+When a unit is raised to a power, we must raise the conversion factor to the same power. For example, to convert $20\text{ cm}^3$ into cubic metres,
 \begin{equation}
 20\text{ cm}^3 = 2 \times 10 \times 10^{-2} \times 10^{-2} \times 10^{-2}\text{ m}^3 = 2 \times 10^{-5}\text{ m}^3.
 \label{eq:volume_conversion_calc}
