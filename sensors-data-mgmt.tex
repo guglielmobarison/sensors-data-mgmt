@@ -263,7 +263,6 @@ Colour depends on wavelength. In bioimaging we mostly use visible and near-infra
     \label{fig:bioimaging_spectrum}
 \end{figure}
 
-\clearpage
 \begin{table}[!htbp]
 \centering
 \caption{Excitation and emission wavelengths of common fluorophores.}
@@ -325,7 +324,8 @@ Once the second is fixed, we define length through the distance that light trave
 \end{equation}
 With its prefixes, the same unit describes objects at very different scales, from viruses to planets (Figure~\ref{fig:dimensional_scaling}).
 
-\begin{figure}[!htbp]
+\clearpage
+\begin{figure}[h]
     \centering
     \begin{subfigure}[b]{0.45\textwidth}
         \centering
@@ -723,6 +723,7 @@ A violin plot shows the distribution of numerical data with a smooth curve: the 
 
 We can draw the single observations on top of the violin as \textbf{jittered} points (Figure~\ref{fig:violin_jitter}). Jitter is a small random horizontal shift, added only to reduce the overlap between points, so the horizontal position of a jittered point has no quantitative meaning.
 
+\clearpage
 \begin{figure}[h]
 \centering
 \includegraphics[page=20, width=0.4\linewidth, keepaspectratio]{\pdf}
@@ -730,7 +731,6 @@ We can draw the single observations on top of the violin as \textbf{jittered} po
 \label{fig:violin_jitter}
 \end{figure}
 
-\clearpage
 \subsection{Scatter plots}
 
 A scatter plot shows paired measurements of two quantitative variables: each point is one observation with coordinates $(x_1, x_2)$ (Figure~\ref{fig:scatter_plot_patterns}). It can show the direction of the relationship (positive or negative), how strong the association is, its form (linear or non-linear), clusters and outliers. We must always remember, however, that \emph{correlation does not imply causation}.
@@ -1036,6 +1036,7 @@ Y \approx \log B - k_2 x\log e,
 \end{equation}
 which is a second straight line with slope proportional to $-k_2$. Between the two there is a transition region. In the example of Figure~\ref{fig:biexponential_semilog_decomposition}, $y = 90e^{-0.75x} + 18e^{-0.15x}$, the fast component dominates up to about $x \approx 2.7$; then comes the transition, and the slow component clearly dominates only from about $x \gtrsim 5$.
 
+\clearpage
 \begin{figure}[!htbp]
 \centering
 \includegraphics[page=29, width=\linewidth, keepaspectratio]{\pdf}
@@ -1089,6 +1090,7 @@ A function is \textbf{differentiable} at $x_0$ if this derivative exists. We can
 \label{eq:tangent_line_equation}
 \end{equation}
 
+\clearpage
 \begin{figure}[!htbp]
 \centering
 \includegraphics[page=31, width=0.62\linewidth, keepaspectratio]{\pdf}
@@ -1412,10 +1414,9 @@ Why is this useful for sensors? Imagine we apply a sinusoidal stimulus $x(t) = A
 \label{eq:steady_state_sinusoidal_response}
 \end{equation}
 
-\clearpage
 \begin{figure}[h]
 \centering
-\includegraphics[page=42, width=0.72\linewidth, keepaspectratio]{\pdf}
+\includegraphics[page=42, width=0.45\linewidth, keepaspectratio]{\pdf}
 \caption{A stable LTI sensor responds to a sinusoidal input $x(t) = A_x\sin(2\pi ft)$ with a sinusoid of the same frequency, but with a different amplitude and phase, $y(t) = A_y\sin(2\pi ft + \phi)$.}
 \label{fig:sinusoidal_response}
 \end{figure}
@@ -1461,7 +1462,7 @@ The impulse response and the transfer function are two equivalent descriptions o
 
 \begin{figure}[h]
 \centering
-\includegraphics[page=40, width=\linewidth, keepaspectratio]{\pdf}
+\includegraphics[page=40, width=0.8\linewidth, keepaspectratio]{\pdf}
 \caption{Impulse response $h(t) = \frac{K}{\tau}e^{-t/\tau}$ and step response $y(t) = K\Delta x(1 - e^{-t/\tau})$ of a first-order sensor.}
 \label{fig:first_order_transient_responses}
 \end{figure}
@@ -1599,9 +1600,10 @@ The \textbf{input range} is the interval of stimulus values, $x_{\min} \le x \le
 \end{equation}
 The operating range says which inputs we can measure, while span and FSO describe how wide the input and output intervals are.
 
+
 \begin{figure}[!htbp]
 \centering
-\includegraphics[page=43, width=0.65\linewidth, keepaspectratio]{\pdf}
+\includegraphics[page=43, width=0.55\linewidth, keepaspectratio]{\pdf}
 \caption{Input range (span) and full-scale output (FSO) of a sensor.}
 \label{fig:range_span_fso}
 \end{figure}
@@ -2174,7 +2176,6 @@ Exercise~\ref{ex:pixel_localisation} applies it to the localisation of a fluores
 
 Four other distributions are especially important. The \textbf{binomial distribution} counts successes: it gives the number of successes in a fixed number of independent trials, each with the same probability of success (for example, the number of heads in 20 coin tosses). The \textbf{Poisson distribution} counts events: it gives the number of independent events that happen in a fixed time interval or region, with a constant average rate (for example, the number of photons detected in one second). Its mean and variance are both equal to its parameter $\lambda$, so its standard deviation is $\sqrt{\lambda}$. Both are discrete distributions, and both approach a bell shape, i.e.\ a Gaussian, when the number of trials or the mean count grows (Figures~\ref{fig:binomial_gauss} and~\ref{fig:poisson_gauss}).
 
-\clearpage
 \begin{figure}[!htbp]
 \centering
 \includegraphics[page=53, width=\linewidth, keepaspectratio]{\pdf}
@@ -2205,6 +2206,7 @@ where $\sigma = \sqrt{\sigma_2}$ is exactly the standard deviation. $\gamma_1 = 
 \end{equation}
 so that $\gamma_2 = 0$ for a normal distribution, $\gamma_2 > 0$ for heavier tails that decay more slowly, and $\gamma_2 < 0$ for lighter tails that decay faster. Kurtosis tells us how quickly the density decreases away from the central region. So skewness measures asymmetry, and kurtosis measures how important the tails are compared with a Gaussian. For the exam we only need a qualitative description of the two.
 
+\clearpage
 \begin{figure}[!htbp]
 \centering
 \includegraphics[page=55, width=\linewidth, keepaspectratio]{\pdf}
@@ -2279,6 +2281,7 @@ An important consequence is that the probability of getting a standardised devia
 \end{equation}
 each one computed as $\frac{1}{\sqrt{2\pi}}\int_{-k}^{+k}e^{-z^2/2}\,dz$. The deviation $d = x - x^*$ is related to the standardised one by $z = d/\sigma$. So, for a normal distribution, about 68.3\%, 95.5\% and 99.7\% of the values are within one, two and three standard deviations of the mean, whatever the value of $\sigma$ (Figure~\ref{fig:normal_two_sigmas}). Geometrically, $\pm\sigma$ are the inflection points of the bell, where $f_X(\mu \pm \sigma) = 0.242/\sigma$ (Figure~\ref{fig:normal_sigma}).
 
+\clearpage
 \begin{figure}[!htbp]
 \centering
 \includegraphics[page=105, width=\linewidth, keepaspectratio]{\pdf}
@@ -2305,6 +2308,7 @@ The standard normal distribution is symmetric about the vertical axis, so $P(Z \
 \end{equation}
 as Figure~\ref{fig:phi_symmetry} shows.
 
+\clearpage
 \begin{figure}[!htbp]
 \centering
 \includegraphics[page=106, width=0.75\linewidth, keepaspectratio]{\pdf}
@@ -2591,6 +2595,7 @@ If the variance is \emph{unknown}, we use instead
 \end{equation}
 After we set the significance level ($\alpha = 0.10, 0.05, 0.01, \dots$), we find the critical region $C = \{\bar{X}\colon |\bar{X} - \mu_0| \ge c\}$ such that the probability of rejecting $H_0$ when it is true is not larger than the chosen level. Finding $C$ is the same as finding the cut-off $c$ we found for confidence intervals: $c = z_\alpha\sigma/\sqrt{N}$ for known variance and $c = t_{N-1,\alpha}\,s/\sqrt{N}$ for unknown variance (Table~\ref{tab:ci_summary}).
 
+\clearpage
 \begin{figure}[!htbp]
 \centering
 \includegraphics[page=57, width=\linewidth, keepaspectratio]{\pdf}
@@ -2710,7 +2715,7 @@ where none of the variables is zero. Its partial derivatives are $\partial F/\pa
 \end{equation}
 So for products of powers the \emph{relative} uncertainties combine in quadrature, each weighted by its exponent. Table~\ref{tab:propagation_examples} collects the most common cases.
 
-\clearpage
+
 \begin{table}[h]
 \centering
 \caption{Examples of uncertainty propagation for independent variables.}
@@ -2770,7 +2775,7 @@ The \textbf{polarisation} is the direction in which the electric field oscillate
 
 \begin{figure}[!htbp]
 \centering
-\includegraphics[page=58, width=0.8\linewidth, keepaspectratio]{\pdf}
+\includegraphics[page=58, width=0.9\linewidth, keepaspectratio]{\pdf}
 \caption{Top: a sine wave with its period, frequency and amplitude, and pairs of waves in phase, $180^\circ$ and $40^\circ$ out of phase. Bottom: linear, circular and elliptical polarisation of the electric field.}
 \label{fig:phase_polarisation}
 \end{figure}
@@ -2825,7 +2830,7 @@ where the integer $m$ is the \textbf{diffraction order}. The zero order is alway
 
 A \textbf{diffraction grating} extends this idea. It has many parallel grooves at a fixed distance $p$, the \textbf{grating period} (often given as lines per millimetre). Light from neighbouring grooves interferes constructively when the difference in path length is a whole number of wavelengths. For light arriving perpendicular to the grating, the bright maxima are again given by Equation~\eqref{eq:grating_equation}, with the angles $\vartheta_m$ measured from the normal to the grating. At the zero order all wavelengths overlap at $\vartheta = 0$, so the central maximum looks white. Each higher order $m = \pm1, \pm2, \dots$ spreads white light into a spectrum. Inside the same order, red light appears farther from the central maximum than blue light, because its wavelength is longer and, by Equation~\eqref{eq:grating_equation}, $\sin\vartheta_{\max}$ grows with $\lambda$ (Figure~\ref{fig:diffraction_grating}). This is very useful. If we have a light source and we do not know which wavelengths it contains, we can put a diffraction grating in front of it and spread the light on a screen or on a detector. We will come back to this in Section~\ref{sec:camera_specs}.
 
-\begin{figure}[!htbp]
+\begin{figure}[h]
 \centering
 \includegraphics[page=62, width=\linewidth, keepaspectratio]{\pdf}
 \caption{A diffraction grating spreads white light into its spectrum. Each order after the zero order contains all colours, with red diffracted at larger angles than blue.}
@@ -3033,6 +3038,7 @@ A depletion region forms at the junction between two semiconductor regions, one 
 
 When we put the two materials in contact to form a \textbf{p--n junction}, the free charges diffuse across the interface: the free electrons of the n side move toward the p side and recombine with the holes. Near the junction only fixed ions remain, negative on the p side and positive on the n side, with very few mobile carriers (Figure~\ref{fig:depletion_region}). These fixed charges of opposite sign create a \textbf{built-in electric field} $\vec{E}$. The process reaches an equilibrium in which a voltage difference, the \textbf{built-in voltage}, balances the diffusion. This is very useful. When an absorbed photon creates an electron--hole pair in this region, the field immediately pushes the electron and the hole toward opposite contacts. This separation reduces the chance of recombination, and the motion of the charges produces a photocurrent.
 
+\clearpage
 \begin{figure}[!htbp]
 \centering
 \includegraphics[page=74, width=0.38\linewidth, keepaspectratio]{\pdf}
@@ -3166,6 +3172,7 @@ Conventional CCD cameras get a low read noise by reading out slowly: a faster re
 
 In a \textbf{CMOS camera} each pixel has its own readout amplifier transistor, which does a first stage of conversion, and each column has its own analog-to-digital converter. For this reason, in CMOS cameras we speak of \textbf{active pixels}. CMOS sensors are easier and cheaper to make, and they are better in readout speed and digitisation; all smartphone cameras are CMOS sensors. Early CMOS sensors had more noise than CCD sensors, but recent CMOS sensors perform as well or even better. Inside each pixel there are microlenses that collect as many photons as possible. In the most advanced sensors there is also a \textbf{trench structure} between the photodiodes, which stops a photoelectron generated in one pixel from leaking into, or exciting, a neighbouring pixel (crosstalk; Figure~\ref{fig:cmos_trench}).
 
+\clearpage
 \begin{figure}[!htbp]
 \centering
 \includegraphics[page=84, width=0.65\linewidth, keepaspectratio]{\pdf}
@@ -3509,7 +3516,6 @@ Distance measurements are used in engineering, environmental monitoring and life
 \end{equation}
 where $c$ is the speed of light. LiDAR often uses near-infrared lasers (e.g.\ $905$ or $1550\text{ nm}$). The reflected light is detected with the very fast photodetectors we met in Section~\ref{sec:photodiodes}, APDs or, for very weak signals, SPADs, both with response times around or below one nanosecond. The distance resolution depends on the pulse duration and on the timing resolution, while the spatial sampling density depends on the scanning and pulse repetition rates (Figure~\ref{fig:lidar_tof}).
 
-\clearpage
 \begin{figure}[h]
 \centering
 \includegraphics[page=100, width=0.25\linewidth, keepaspectratio]{\pdf}
@@ -3549,6 +3555,7 @@ so the system must resolve times of a few nanoseconds. Exercise~\ref{ex:lidar_un
 
 In the animal kingdom there are many examples of animals that use sound waves to get information about location. \textbf{Echolocation} (biosonar) is an active sensing mechanism that uses reflected sound waves to get spatial information about the environment. Bats and toothed whales (e.g.\ dolphins) use it to navigate, detect obstacles and find prey. Dolphins emit short, high-frequency acoustic clicks. The sound waves travel through water and are reflected by the objects around, and the returning echoes give information about the distance, direction and characteristics of the objects (Figure~\ref{fig:echolocation}). Artificial \textbf{SONAR} (Sound Navigation and Ranging), as in submarines, and ultrasonic distance sensors use the same physical principle. Sperm whales produce the strongest sounds in nature. Their very short acoustic pulses can reach instantaneous intensities millions of times larger than those at a loud rock concert, but they last only about $100\,\mu\text{s}$.
 
+\clearpage
 \begin{figure}[!htbp]
 \centering
 \includegraphics[page=103, width=0.5\linewidth, keepaspectratio]{\pdf}
@@ -3599,6 +3606,7 @@ The human body interacts with electric fields because it conducts electricity an
 \end{equation}
 and from it identifies proximity or occupancy.
 
+\clearpage
 \begin{figure}[!htbp]
 \centering
 \includegraphics[page=104, width=0.7\linewidth, keepaspectratio]{\pdf}
