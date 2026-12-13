@@ -5,7 +5,7 @@
 \chapter{Exercises}
 \label{app:exercises}
 
-This appendix collects the exercises proposed during the lectures, in the slides and in the exercise sheets, grouped by chapter. Each solution points back to the sections and equations of the theory it uses.
+This appendix collects the exercises proposed during the lectures, in the slides and in the exercise sheets, grouped by chapter. The last section contains the exam simulation. Each solution points back to the sections and equations of the theory it uses.
 
 % -----------------------------------------------------------------------------
 % APPENDIX: exercises on Chapter 1
@@ -1529,3 +1529,249 @@ For a time-of-flight LiDAR, the distance is calculated from the measured round-t
 a $1\text{ ns}$ uncertainty in the measured round-trip time corresponds to a $15\text{ cm}$ uncertainty in distance, neglecting other error sources.
 
 \textbf{(c)} In GNSS the signal propagates one way and $\rho = c\Delta t$ (Equation~\eqref{eq:pseudorange}), so $1\text{ ns}$ corresponds to about $30\text{ cm}$; in LiDAR the signal makes a round trip and the measured time is divided by two, so the same $1\text{ ns}$ corresponds to about $15\text{ cm}$.
+
+% -----------------------------------------------------------------------------
+% APPENDIX: exam simulation
+% -----------------------------------------------------------------------------
+\section{Exam Simulation}
+\label{app:ex_exam}
+
+This section contains the complete exam simulation for Module B: four open questions (4 points each) and three exercises (4, 5 and 5 points). The solutions follow the instructor's answer key, with some extra explanations and the references to the theory.
+
+\subsection{Open question 1: traceability of a length measurement}
+\label{ex:exam_traceability}
+
+\emph{Two laboratories, one in Italy and one in the United States, use different microscopes to image the same cell. Each laboratory first measures the cell's diameter in pixels on its camera image, then converts that measurement to micrometres. How does each laboratory establish that a length measured with its microscope is traceable to the SI metre? Explain the role of measurement standards and calibration in this chain, and why that common reference allows the two results to be compared.}
+
+\paragraph{Answer} Each laboratory must link its result to the SI metre through an unbroken, documented chain of calibrations (Section~\ref{sec:traceability} and Figure~\ref{fig:traceability_pyramid}). We can follow the chain from the top.
+\begin{enumerate}[label=(\arabic*)]
+    \item The metre is defined by fixing the value of the speed of light $c$, together with the definition of the second (Equation~\eqref{eq:speed_of_light_def}): one metre is the distance that light travels in vacuum in $1/299\,792\,458$ of a second. The definition is the same in both laboratories.
+    \item The National Metrology Institutes, INRiM in Italy and NIST in the United States, realise the metre and maintain the national length standards. International comparisons check that these realisations are equivalent (Section~\ref{sec:standards}).
+    \item The national standards are used to calibrate reference standards, and these in turn calibrate working standards. For a microscope, the working standard can be a calibration slide with a certified distance between its marks, stated with its uncertainty.
+    \item Each laboratory images its slide under the same conditions used for the cell (objective, magnification, camera settings) and counts how many pixels correspond to the certified distance. This gives the pixel size in the sample plane, in $\mu$m per pixel, which converts the cell diameter from pixels to micrometres. The factor is valid only for that configuration, and each laboratory uses its own, so the two cameras and magnifications can be different.
+\end{enumerate}
+
+\textbf{Role of standards and calibration.} The standards carry the unit from its definition down to the laboratory. Calibration is the comparison that connects one level to the next, and the last one connects the microscope to the slide. Each step must be documented and adds its own uncertainty, which goes into the uncertainty of the final result (Equation~\eqref{eq:combined_standard_uncertainty}). Calibration must also be repeated at suitable intervals, because the instrument can drift.
+
+\textbf{Why the results can be compared.} The two chains are different, but they start from the same definition of the metre, so a micrometre in Italy is the same length as a micrometre in the United States. We can then compare the two diameters and check whether their difference is consistent with the two uncertainties. Traceable does not mean error-free: the results do not have to be identical, and they can still differ because of focus, of the criterion used to find the cell edge, or of changes in the cell itself.
+
+\subsection{Open question 2: a constant shift between two colour channels}
+\label{ex:exam_colour_shift}
+
+\emph{A researcher uses a fluorescence microscope to study whether two proteins occupy the same location in a cell. One protein is labelled red and the other green. To test the microscope, she first images a tiny, stationary particle (bead) that emits both colours from the exact same location. In each pair of images, the red spot from the particle always appears slightly to the right of the green spot from that same particle. The distance between the spots stays almost the same across repeated measurements. What does this pattern tell her about the precision and alignment of the two colour images? If she averages the displacements measured over many image pairs, can she reduce the mean distance between the two spots? Explain what averaging can reduce and how she should interpret a similar separation between the two proteins.}
+
+\paragraph{Answer} The bead works as a reference, because we know the true distance between its red and green positions: it is zero. Any displacement that we measure is therefore an error, and we can separate its random part from its systematic part (Section~\ref{sec:error_sources}).
+
+\textbf{Precision and alignment.} The displacement is almost the same every time, so the spread is small and the precision is high. Its mean, however, is different from zero and always points in the same direction, so the trueness is low: there is a systematic error, a misalignment between the two colour channels. This is the case of high precision and low trueness in Figure~\ref{fig:target_bullseye_metrology}.
+
+\textbf{What averaging can do.} We can write the displacement measured in the $i$-th image pair as
+\begin{equation*}
+d_i = b + \varepsilon_i,
+\end{equation*}
+where $b$ is the constant shift between the channels and $\varepsilon_i$ is the random error, with zero mean. If we average $N$ independent pairs, the random part tends to cancel and its contribution to the uncertainty decreases as $s/\sqrt{N}$ (Equation~\eqref{eq:sem_definition}), but the mean tends to $b$ and not to zero. So averaging does not reduce the mean distance between the spots. It only gives a more precise estimate of the shift, which is useful, because the shift can then be corrected.
+
+\textbf{Interpreting the two proteins.} If the red and green proteins appear separated by a similar distance in the same direction, the shift of the microscope alone can explain it. The separation is not evidence that the proteins are in different places. She should first use the beads to measure $b$, subtract it from the measured displacement of the proteins (that is, align the two channels), and check the correction on other beads. Then she should compare the protein separation that is left with the remaining alignment uncertainty. If the two are comparable, she cannot conclude that the proteins occupy different locations. Even when the corrected separation is compatible with zero, she can only say that the proteins are at the same location within the uncertainty of the measurement. Since the shift may change across the field of view, it is safer to measure it with beads in several positions.
+
+\subsection{Open question 3: a low-pass system and rapid calcium signals}
+\label{ex:exam_calcium_lowpass}
+
+\emph{In live-cell imaging, a calcium-sensitive indicator changes brightness as the concentration of free calcium ions inside a cell changes. A photodetector converts this fluorescence into a voltage, and the readout electronics behave as a first-order low-pass system. Describe how the output responds to a sudden, sustained increase in fluorescence. Now consider two fluorescence signals whose intensities oscillate with the same amplitude, one well below the system's cut-off frequency and the other well above it. How would their recorded amplitudes and peak timing differ, and what would this mean for interpreting rapid calcium signals? Explain.}
+
+\paragraph{Answer} The first part asks for the step response of the system, the second for its frequency response. Exercise~\ref{ex:fluorescence_dynamics} computes both for a similar system.
+
+\textbf{Sudden, sustained increase.} This is a step input. The output does not jump: it starts from its initial value and rises exponentially towards the new steady state, without overshoot (Equation~\eqref{eq:step_response_yinf}). If $\Delta y_\infty$ is the total change of the output,
+\begin{equation*}
+\Delta y(t) = \Delta y_\infty\left(1 - e^{-t/\tau}\right),
+\end{equation*}
+so the output completes 63.2\% of the change after one time constant $\tau$ and about 95\% after $3\tau$.
+
+\textbf{Two oscillating signals.} For a sinusoidal component of frequency $f$, the gain relative to the static one and the phase are given by Equation~\eqref{eq:magnitude_and_phase_first_order}. Since $2\pi\tau = 1/f_c$ (Equation~\eqref{eq:cutoff_tau}), we can write them as
+\begin{equation*}
+|H| = \frac{1}{\sqrt{1 + (f/f_c)^2}}, \qquad \phi = -\arctan\frac{f}{f_c}.
+\end{equation*}
+\begin{itemize}
+    \item \emph{Well below the cut-off} ($f \ll f_c$): $|H| \approx 1$ and $\phi \approx 0$. The amplitude is recorded almost unchanged. The peaks come late by a time close to $\tau$, which is negligible compared with the period.
+    \item \emph{Well above the cut-off} ($f \gg f_c$): $|H| \approx f_c/f \ll 1$ and $\phi \to -90^\circ$. The recorded amplitude is much smaller, and the peaks are late by almost a quarter of a period, a much larger fraction of the cycle than in the first case.
+\end{itemize}
+For example, at $f = 10f_c$ the recorded amplitude is about 10\% of the one we would record at low frequency, and the phase is about $-84^\circ$.
+
+\textbf{Rapid calcium signals.} A fast calcium oscillation can look small and late in the recording even when the real change in the cell is large. A small recorded amplitude is therefore not proof of a small calcium change, and the peak time in the recording is not exactly the time of the calcium peak. A short transient contains many frequencies, each attenuated and shifted by a different amount, so it appears lower, broader and delayed (Section~\ref{sec:dynamic_error}). To follow rapid signals we need a cut-off frequency well above the frequencies of interest, i.e.\ a small $\tau$. If the transfer function is known, we can also try to reconstruct the input with Equation~\eqref{eq:input_reconstruction}, although the derivative in that formula amplifies the noise. The indicator also takes time to bind and release calcium, and this can add its own delay.
+
+\subsection{Open question 4: CMOS camera or SPAD array?}
+\label{ex:exam_cmos_spad}
+
+\emph{A researcher wants to map the brightness of a fluorescent label across a cell. She then wants to measure the label's fluorescence lifetime, the characteristic time over which its fluorescence intensity decays after a short laser pulse. Mapping this lifetime at each position in the cell is called fluorescence lifetime imaging microscopy (FLIM). She has access to a scientific CMOS camera and a single-photon avalanche diode (SPAD) array with dedicated timing electronics. How does each detector record fluorescence at each pixel? Based on that information, which detector would you choose for the brightness map and which for the lifetime map? Explain your reasoning.}
+
+\paragraph{Answer} \textbf{Scientific CMOS camera.} During the exposure, each pixel collects the charge generated by the absorbed photons. This charge is then converted into a voltage by the amplifier of the pixel and into a digital value by the converter of its column (Section~\ref{sec:cameras}). Many columns are read in parallel, so imaging is fast. The result is one number per pixel, related to the \emph{total} light that arrived during the exposure. The information on \emph{when} each photon arrived within the exposure is lost.
+
+\textbf{SPAD array.} Each pixel works above the breakdown voltage, in Geiger mode, where a single absorbed photon can start an avalanche and produce a pulse (Figure~\ref{fig:spad_operating_modes}). The pixels are read individually, and the timing electronics record the position and the arrival time of each detected photon with subnanosecond precision (Table~\ref{tab:spad_array_sipm}). Counting the detections of each pixel also gives an intensity image. After each detection the avalanche is stopped and the pixel is reset; during this dead time it is blind, and photons that arrive together give at most one pulse.
+
+\textbf{Brightness map: CMOS camera.} Here we need the amount of light at each position, and the arrival times are not needed. The camera integrates many photons per pixel and has many small pixels, so it gives a large field of view with fine sampling, with a low read noise and a simple readout. A SPAD array could also do it by counting photons, but with bright signals it would lose counts because of the dead time. For a quantitative map, the pixel-dependent offset and gain of the camera should be corrected (Section~\ref{sec:cmos_characterization}).
+
+\textbf{Lifetime map: SPAD array.} Fluorescence lifetimes are typically of the order of nanoseconds, while a camera exposure usually lasts micro- to milliseconds: the whole decay takes place inside a single exposure, and the camera only sees its total. With the SPAD array we measure, for each photon, the delay from the laser pulse. Repeating over many pulses, we build a histogram of the delays in each pixel and fit it with the exponential decay
+\begin{equation*}
+I(t) = I_0e^{-t/\tau_{\text{fl}}},
+\end{equation*}
+which is Equation~\eqref{eq:exp_decay_integrated} with $k = 1/\tau_{\text{fl}}$. The fitted $\tau_{\text{fl}}$ in each pixel gives the lifetime map. Many pulses are needed because each pixel detects at most a few photons per pulse, and a histogram with few counts gives an uncertain fit.
+
+\subsection{Exercise 1: detector calibration and pixel dwell time}
+\label{ex:exam_dwell_time}
+
+A researcher uses a fluorescence microscope to measure how sharply fluorescence changes across the edge of a labelled cell. The microscope scans one pixel at a time. The pixel dwell time is the interval during which the microscope collects fluorescence at one pixel before moving to the next. During this interval, a photodetector converts the collected fluorescence power $P$ into an output voltage $V$. The detector has a linear steady-state response. During calibration, its output is $V_0 = 0.20\text{ V}$ with no light ($P = 0$) and $V = 1.20\text{ V}$ at an optical power of $P = 10.0\text{ nW}$. The readout electronics behave as a first-order low-pass system with a time constant $\tau$ of $2.0\text{ ms}$.
+\begin{enumerate}[label=(\alph*)]
+    \item Assume that the steady-state output voltage varies linearly with the incident optical power over the range $0$--$20\text{ nW}$. Determine the calibration relationship between $P$ and the steady-state voltage $V$. What does the $0.20\text{ V}$ reading represent, and what is the sensitivity $S$ of the detector in V/nW?
+    \item The researcher pauses the scan at a point inside the cell and waits for the detector output to stabilise. The voltage reads $0.80\text{ V}$. Using the calibration from part (a), determine the fluorescence power reaching the detector and explain how you can account for the dark output.
+    \item The microscope moves from a dark pixel outside the cell to the first fluorescent pixel inside it. The optical power immediately rises from zero to $10.0\text{ nW}$ and stays at that level. The detector voltage starts at $0.20\text{ V}$ and gradually increases. The microscope records the voltage after one time constant. What voltage does it record? Using the calibration from part (a), what optical power would the researcher infer from that reading, and why is it lower than $10.0\text{ nW}$?
+    \item When the microscope moves from a dark pixel outside the cell to the first pixel inside it, the fluorescence power reaching the detector rises abruptly from zero to $20.0\text{ nW}$ and stays constant. Assume the calibration remains linear up to this power. What minimum pixel dwell time is needed for the output voltage to complete 95\% of its rise before it is recorded? Explain how a shorter dwell time could affect the appearance of the cell boundary.
+\end{enumerate}
+
+\paragraph{Solution} Parts (a) and (b) use the static response of the detector (Section~\ref{sec:static_response}), because the output is stable. Parts (c) and (d) also need its dynamic response (Section~\ref{sec:rc_filter}), because the output is read while it is still changing.
+
+\textbf{(a)} A linear response has the form of Equation~\eqref{eq:taylor_linearization} with reference point $P = 0$, i.e.\ $V = V_0 + SP$. Two calibration points are enough to find the two parameters. The point without light gives the intercept, $V_0 = 0.20\text{ V}$, and the slope is the sensitivity (Equation~\eqref{eq:sensitivity_definition}):
+\begin{equation*}
+S = \frac{\Delta V}{\Delta P} = \frac{(1.20 - 0.20)\text{ V}}{(10.0 - 0)\text{ nW}} = 0.100\text{ V/nW}.
+\end{equation*}
+The calibration relationship is therefore
+\begin{equation*}
+V(P) = 0.20\text{ V} + (0.100\text{ V/nW})\,P, \qquad 0 \le P \le 20\text{ nW}.
+\end{equation*}
+The $0.20\text{ V}$ reading is the dark output, or offset, of the detector: the voltage that it gives even when no light arrives. It is present in every reading and does not come from fluorescence.
+
+\textbf{(b)} We know the output and look for the input, so we invert the calibration (Equation~\eqref{eq:inverse_transfer_function}):
+\begin{equation*}
+P = \frac{V - V_0}{S} = \frac{(0.80 - 0.20)\text{ V}}{0.100\text{ V/nW}} = 6.0\text{ nW}.
+\end{equation*}
+We account for the dark output by subtracting it from the reading \emph{before} dividing by the sensitivity. Without the subtraction we would get $0.80/0.100 = 8.0\text{ nW}$, which is $V_0/S = 2.0\text{ nW}$ too high. This is an offset error, the same at any power (Section~\ref{sec:error_sources}).
+
+\textbf{(c)} The input is a step of $\Delta P = 10.0\text{ nW}$. The step response~\eqref{eq:first_order_step_response} describes the \emph{change} of the output, so we add it to the initial value $V_0$:
+\begin{equation*}
+V(t) = V_0 + S\,\Delta P\left(1 - e^{-t/\tau}\right) = 0.20\text{ V} + (1.00\text{ V})\left(1 - e^{-t/\tau}\right).
+\end{equation*}
+After one time constant, $t = \tau = 2.0\text{ ms}$,
+\begin{equation*}
+V(\tau) = 0.20 + 1.00\left(1 - e^{-1}\right) = 0.20 + 0.632 \approx 0.83\text{ V}.
+\end{equation*}
+Be careful here: the factor $0.632$ multiplies the rise of $1.00\text{ V}$, not the final voltage of $1.20\text{ V}$. Inverting the static calibration as in part (b), the researcher would infer
+\begin{equation*}
+P_{\text{inferred}} = \frac{V(\tau) - V_0}{S} = \frac{0.632\text{ V}}{0.100\text{ V/nW}} \approx 6.3\text{ nW},
+\end{equation*}
+about 37\% less than the true power. The calibration is correct, but it holds only at steady state, and after one time constant the output has completed only 63.2\% of its rise. This is a dynamic measurement error (Section~\ref{sec:dynamic_error}), the same that we found for the Pt100 in Exercise~\ref{ex:recover_input}.
+
+\textbf{(d)} The voltage now goes from $0.20\text{ V}$ to $0.20 + 0.100 \times 20.0 = 2.20\text{ V}$, a rise of $2.00\text{ V}$. We require the completed fraction of the rise to be at least 95\%:
+\begin{equation*}
+1 - e^{-t/\tau} \ge 0.95 \quad \Longrightarrow \quad e^{-t/\tau} \le 0.05 \quad \Longrightarrow \quad t \ge \tau\ln 20 \approx 3.0\,\tau \approx 6.0\text{ ms}.
+\end{equation*}
+The minimum dwell time is about $6.0\text{ ms}$ per pixel, and at that moment the voltage is $0.20 + 0.95 \times 2.00 = 2.10\text{ V}$. The size of the step cancels out: the time depends only on $\tau$ and on the fraction that we require, so it would be the same for a step of $10\text{ nW}$.
+
+With a shorter dwell time the microscope moves on before the output has settled. The first pixels inside the cell look darker than they are, and the signal reaches its full value only a few pixels later. When the scan leaves the cell the opposite happens: the voltage needs time to go back to $V_0$, so the first pixels outside still look bright. A sharp boundary then appears blurred and shifted along the scan direction, and the researcher could mistake the slow response of the electronics for a gradual change of fluorescence at the cell edge.
+
+\subsection{Exercise 2: checking the distance calibration of a microscope}
+\label{ex:exam_distance_calibration}
+
+A researcher uses a reference slide to check the distance calibration of a fluorescence microscope. The supplier of the slide specifies a reference distance of $d_{\text{ref}} = 2.04\;\mu\text{m}$ between the centres of the two fluorescent spots. For this exercise, assume that the uncertainty in this reference value is negligible. The researcher acquires 10 independent images of the same pair of spots and measures their centre-to-centre distance $d$ in each image:
+\begin{center}
+\begin{tabular}{lcccccccccc}
+\toprule
+Image & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 \\
+\midrule
+$d$ ($\mu$m) & 2.00 & 2.06 & 1.98 & 2.02 & 1.94 & 2.08 & 2.03 & 1.99 & 2.04 & 2.06 \\
+\bottomrule
+\end{tabular}
+\end{center}
+Assume that the random measurement errors are approximately normally distributed and that the population standard deviation is unknown. Assume that $\alpha$ denotes the probability in each tail.
+\begin{enumerate}[label=(\alph*)]
+    \item Use the ten measurements to estimate the distance between the centres of the two spots. Calculate the sample standard deviation and explain what it tells you about how much the measured distance varies from one image to the next.
+    \item Calculate the standard error of the mean and construct a two-sided 95\% confidence interval for the mean distance measured by the microscope. Use the statistical tables to select the appropriate critical value and briefly justify your choice (population variance is unknown).
+    \item The researcher observes that the sample mean is below the reference distance $d_{\text{ref}}$. Based on the confidence interval from part (b), is this difference sufficient evidence of a calibration bias at this distance? Explain.
+\end{enumerate}
+
+\paragraph{Solution} \textbf{(a)} The best estimate of the distance is the sample mean (Equation~\eqref{eq:arithmetic_mean}):
+\begin{equation*}
+\bar{d} = \frac{1}{N}\sum_{i=1}^{N}d_i = \frac{20.20\;\mu\text{m}}{10} = 2.020\;\mu\text{m}.
+\end{equation*}
+For the dispersion we compute the deviations from the mean, in units of $0.01\;\mu\text{m}$:
+\begin{equation*}
+-2,\ 4,\ -4,\ 0,\ -8,\ 6,\ 1,\ -3,\ 2,\ 4.
+\end{equation*}
+They add up to zero, as they must (Equation~\eqref{eq:sum_deviations_zero}), and their squares add up to 166, i.e.\ $0.0166\;\mu\text{m}^2$. By Equation~\eqref{eq:sample_variance}, with $N - 1 = 9$ because the mean is estimated from the same data,
+\begin{equation*}
+s = \sqrt{\frac{\sum_i(d_i - \bar{d})^2}{N - 1}} = \sqrt{\frac{0.0166\;\mu\text{m}^2}{9}} \approx 0.043\;\mu\text{m}.
+\end{equation*}
+The standard deviation describes the spread of the \emph{single} measurements: one image typically gives a distance that differs from the mean by about $43\text{ nm}$, i.e.\ about 2\% of the distance. All the images show the same pair of spots, so $s$ describes the repeatability of one measurement. It says nothing about a possible bias.
+
+\textbf{(b)} The standard error of the mean (Equation~\eqref{eq:sem_definition}) is
+\begin{equation*}
+\text{SEM} = \frac{s}{\sqrt{N}} = \frac{0.0429\;\mu\text{m}}{\sqrt{10}} \approx 0.0136\;\mu\text{m}.
+\end{equation*}
+To choose the critical value we note that $\sigma$ is unknown and is replaced by $s$, computed from only 10 measurements. The errors are approximately normal, so we use Student's $t$ with $\nu = N - 1 = 9$ degrees of freedom instead of the normal distribution (case 2 of Section~\ref{sec:confidence_intervals}). For a 95\% interval $1 - 2\alpha = 0.95$, so each tail has $\alpha = 0.025$, and the table gives $t_{9,0.025} = 2.262$. This is larger than $z_{0.025} = 1.96$, because it includes the extra uncertainty of estimating $\sigma$. The margin of error is
+\begin{equation*}
+c = t_{9,0.025}\,\frac{s}{\sqrt{N}} = 2.262 \times 0.0136\;\mu\text{m} \approx 0.031\;\mu\text{m},
+\end{equation*}
+and the interval of Equation~\eqref{eq:ci_unknown_sigma} is
+\begin{equation*}
+\bar{d} \pm c = (2.020 \pm 0.031)\;\mu\text{m} \quad \Longrightarrow \quad \text{CI} = [1.989,\ 2.051]\;\mu\text{m}.
+\end{equation*}
+
+\textbf{(c)} No. The observed difference is $\bar{d} - d_{\text{ref}} = 2.020 - 2.040 = -0.020\;\mu\text{m}$, but $d_{\text{ref}} = 2.04\;\mu\text{m}$ lies inside the 95\% confidence interval. A mean this far below the reference can be explained by random errors alone, so the data do not give sufficient evidence of a calibration bias at this distance.
+
+We reach the same conclusion with a two-sided test of $H_0\colon \mu = d_{\text{ref}}$ at overall significance level $2\alpha = 0.05$ (Equation~\eqref{eq:t_test} and Table~\ref{tab:one_two_sided}):
+\begin{equation*}
+t = \frac{\bar{d} - d_{\text{ref}}}{s/\sqrt{N}} = \frac{-0.020}{0.0136} \approx -1.47, \qquad |t| = 1.47 < t_{9,0.025} = 2.262,
+\end{equation*}
+so we do not reject $H_0$. This does not prove that the microscope has no bias: the interval is also compatible with a bias between about $-0.05$ and $+0.01\;\mu\text{m}$. More images would make the interval narrower and could reveal a small bias. The conclusion also holds only at this distance, since a scale-factor error grows with the measured length (Section~\ref{sec:error_sources}). Compare with Exercise~\ref{ex:t_test_calibration}, where the same kind of test does detect a shift.
+
+\subsection{Exercise 3: velocity of a vesicle along a microtubule}
+\label{ex:exam_vesicle_velocity}
+
+A researcher tracks a fluorescent vesicle moving along a microtubule aligned with the $x$-axis. In two consecutive images, the measured positions of the vesicle's centre are $x_1 = (2.40 \pm 0.06)\;\mu\text{m}$ and $x_2 = (4.20 \pm 0.08)\;\mu\text{m}$. The time between the two acquisitions is $\Delta t = (0.60 \pm 0.02)\text{ s}$. All quoted uncertainties are standard uncertainties. Assume that the two position measurements and the time interval are independent.
+\begin{enumerate}[label=(\alph*)]
+    \item Calculate the vesicle's displacement between the two images and propagate the uncertainties in both position measurements. Report the displacement with its standard uncertainty.
+    \item Use the displacement from part (a) and the measured time interval to calculate the vesicle's average velocity along the $x$-axis. Propagate both uncertainties and report the velocity with its standard uncertainty. Which measurement contributes more to the uncertainty in velocity: the displacement or the time interval? Justify your answer by comparing their relative uncertainties.
+\end{enumerate}
+
+\paragraph{Solution} Displacement and velocity are both indirect measurements, so we compute them from the measured quantities and propagate the uncertainties (Section~\ref{sec:indirect}).
+
+\textbf{(a)} The displacement is
+\begin{equation*}
+\Delta x = x_2 - x_1 = 4.20 - 2.40 = 1.80\;\mu\text{m}.
+\end{equation*}
+It is a linear combination of $x_2$ and $x_1$ with coefficients $+1$ and $-1$. For independent variables we use Equation~\eqref{eq:propagation_linear}, where the coefficients are squared, so the minus sign disappears:
+\begin{equation*}
+s_{\Delta x} = \sqrt{(+1)^2s_{x_2}^2 + (-1)^2s_{x_1}^2} = \sqrt{0.08^2 + 0.06^2}\;\mu\text{m} = \sqrt{0.0100}\;\mu\text{m} = 0.10\;\mu\text{m}.
+\end{equation*}
+The result is
+\begin{equation*}
+\Delta x = (1.80 \pm 0.10)\;\mu\text{m}.
+\end{equation*}
+We subtract the positions, but their variances add up, as in Exercise~\ref{ex:background_correction}.
+
+\textbf{(b)} The average velocity is
+\begin{equation*}
+v = \frac{\Delta x}{\Delta t} = \frac{1.80\;\mu\text{m}}{0.60\text{ s}} = 3.00\;\mu\text{m/s}.
+\end{equation*}
+This is a product of powers, $v = \Delta x\,(\Delta t)^{-1}$, and $\Delta x$ is independent of $\Delta t$ because the positions are. The relative uncertainties then combine in quadrature (Equation~\eqref{eq:propagation_powers} and Table~\ref{tab:propagation_examples}). They are
+\begin{equation*}
+\frac{s_{\Delta x}}{\Delta x} = \frac{0.10}{1.80} \approx 0.056 = 5.6\%, \qquad \frac{s_{\Delta t}}{\Delta t} = \frac{0.02}{0.60} \approx 0.033 = 3.3\%,
+\end{equation*}
+so
+\begin{equation*}
+\frac{s_v}{v} = \sqrt{\left(\frac{0.10}{1.80}\right)^2 + \left(\frac{0.02}{0.60}\right)^2} \approx 0.065, \qquad s_v = 3.00 \times 0.0648 \approx 0.19\;\mu\text{m/s}.
+\end{equation*}
+Rounding the value to the same decimal position as its uncertainty (Section~\ref{sec:reporting}),
+\begin{equation*}
+v = (3.00 \pm 0.19)\;\mu\text{m/s},
+\end{equation*}
+with a relative standard uncertainty of about 6.5\%.
+
+Alternatively, we can use the general propagation formula~\eqref{eq:propagation_general} with the partial derivatives of $v = \Delta x/\Delta t$:
+\begin{equation*}
+\frac{\partial v}{\partial\Delta x} = \frac{1}{\Delta t}, \qquad \frac{\partial v}{\partial\Delta t} = -\frac{\Delta x}{(\Delta t)^2},
+\end{equation*}
+so that
+\begin{align*}
+s_v &= \sqrt{\left(\frac{s_{\Delta x}}{\Delta t}\right)^2 + \left(\frac{\Delta x}{(\Delta t)^2}\,s_{\Delta t}\right)^2} \\
+&= \sqrt{\left(\frac{0.10}{0.60}\right)^2 + \left(\frac{1.80}{0.60^2} \times 0.02\right)^2}\;\mu\text{m/s} = \sqrt{0.167^2 + 0.100^2}\;\mu\text{m/s} \approx 0.19\;\mu\text{m/s}.
+\end{align*}
+The two terms under the root are the contributions of the displacement and of the time interval, in the same units.
+
+The displacement contributes more, because its relative uncertainty is larger (5.6\% against 3.3\%). We must compare relative uncertainties because $0.10\;\mu\text{m}$ and $0.02\text{ s}$ have different units. In the quadrature sum the contributions are squared, so the difference becomes larger: the displacement accounts for $0.0556^2/0.0648^2 \approx 74\%$ of the variance of $v$, and the time interval for the remaining 26\%. To improve the velocity measurement, the researcher should first localise the vesicle more precisely, or track it over a longer distance.
